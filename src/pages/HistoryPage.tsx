@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, Landmark, Sparkles, Compass, Layers, ShieldCheck, Map } from 'lucide-react';
 import { HISTORY_MILESTONES, SACRED_FORMS, TEMPLE_IMAGES } from '../data/templeData';
 import {
@@ -9,6 +11,9 @@ import {
   MASTER_PLAN_ZONES,
 } from '../data/architectureData';
 import { StackedDeck } from '../components/StackedDeck';
+
+gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const PILLAR_IMAGES = [
   TEMPLE_IMAGES.gopuramGateway,
@@ -25,18 +30,79 @@ const CRAFT_IMAGES = [
 ];
 
 export const HistoryPage: React.FC = () => {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLDivElement>(null);
+  const heroImgRef = useRef<HTMLImageElement>(null);
   const [selectedGopuram, setSelectedGopuram] = useState(GOPURAM_SPECS[0].id);
   const activeGopuram = GOPURAM_SPECS.find((g) => g.id === selectedGopuram) || GOPURAM_SPECS[0];
 
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !rootRef.current) return;
+
+    const ctx = gsap.context(() => {
+      if (progressBarRef.current) {
+        gsap.to(progressBarRef.current, {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: { trigger: rootRef.current, start: 'top top', end: 'bottom bottom', scrub: 0.15 },
+        });
+      }
+
+      if (heroRef.current && heroImgRef.current) {
+        gsap.fromTo(
+          heroImgRef.current,
+          { yPercent: -4, scale: 1.08 },
+          {
+            yPercent: 14,
+            scale: 1.15,
+            ease: 'none',
+            scrollTrigger: { trigger: heroRef.current, start: 'top 180px', end: 'bottom top', scrub: 0.2 },
+          }
+        );
+      }
+
+      gsap.utils.toArray<HTMLElement>('.history-reveal').forEach((sec) => {
+        gsap.fromTo(
+          sec,
+          { y: 26, opacity: 0.25 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.55,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: { trigger: sec, start: 'top 90%', once: true },
+          }
+        );
+      });
+    }, rootRef);
+
+    const timer = window.setTimeout(() => ScrollTrigger.refresh(), 220);
+    return () => {
+      window.clearTimeout(timer);
+      ctx.revert();
+    };
+  }, []);
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-20">
+    <div ref={rootRef} className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-20 relative">
+      {/* GSAP Scroll Progress Bar */}
+      <div
+        ref={progressBarRef}
+        className="fixed top-0 left-0 right-0 h-[3.5px] bg-gradient-to-r from-temple-gold via-temple-gold-bright to-temple-crimson origin-left scale-x-0 z-50 pointer-events-none shadow-[0_0_8px_rgba(229,184,75,0.6)] will-change-transform"
+        aria-hidden="true"
+      />
+
       {/* Hero Banner */}
-      <div className="relative rounded-2xl overflow-hidden border gold-ceremonial-border bg-[#040a1a]">
+      <div ref={heroRef} className="history-hero relative rounded-2xl overflow-hidden border gold-ceremonial-border bg-[#040a1a]">
         <img
+          ref={heroImgRef}
           src={TEMPLE_IMAGES.sanctumGopuramDusk}
           alt="Yadadri Krishna Sila Maharaja Gopuram illuminated at twilight"
           decoding="async"
-          className="w-full h-64 sm:h-[380px] object-cover"
+          className="history-hero-img w-full h-64 sm:h-[380px] object-cover will-change-transform"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#040a1a]/92 via-[#040a1a]/55 to-transparent flex items-end">
           <div className="p-6 sm:p-10 max-w-3xl space-y-3">
@@ -92,7 +158,7 @@ export const HistoryPage: React.FC = () => {
       </section>
 
       {/* 2. Interactive Seven Gopurams Explorer */}
-      <section className="rounded-2xl glass-panel border gold-ceremonial-border p-6 sm:p-8 space-y-6">
+      <section className="history-reveal rounded-2xl glass-panel border gold-ceremonial-border p-6 sm:p-8 space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold flex items-center gap-1.5">
@@ -205,7 +271,7 @@ export const HistoryPage: React.FC = () => {
       </section>
 
       {/* 4. Master Plan Precinct Breakdown */}
-      <section className="space-y-6">
+      <section className="history-reveal space-y-6">
         <div>
           <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold flex items-center gap-1.5">
             <Map className="w-3.5 h-3.5" /> Yadadri Temple Town
@@ -262,7 +328,7 @@ export const HistoryPage: React.FC = () => {
       </section>
 
       {/* Then vs Now Comparison */}
-      <section className="space-y-6">
+      <section className="history-reveal space-y-6">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Preserving Memory</p>
           <h2 className="font-headline text-3xl sm:text-4xl font-bold text-temple-text">Old Heritage &amp; Rebuilt Yadadri</h2>

@@ -84,9 +84,10 @@ html[data-theme="dark"] {
   --glass-card-border: rgba(148, 178, 240, 0.20);
   --glass-card-hover-border: rgba(229, 184, 75, 0.50);
 
-  --glass-stack-bg: linear-gradient(140deg, rgba(13, 31, 74, 0.98) 0%, rgba(5, 13, 34, 0.99) 100%);
-  --glass-stack-border: rgba(243, 206, 104, 0.30);
-  --glass-stack-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 20px 42px -20px rgba(0, 0, 0, 0.78);
+  --glass-stack-bg: linear-gradient(140deg, #0e2252 0%, #071330 100%);
+  --glass-stack-border: rgba(243, 206, 104, 0.34);
+  --glass-stack-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 20px 42px -18px rgba(0, 0, 0, 0.82);
+  --stack-shade: #03091a;
 
   --glass-nav-bg: rgba(5, 14, 36, 0.92);
   --glass-nav-auth-bg: linear-gradient(90deg, rgba(10, 26, 66, 0.94) 0%, rgba(18, 38, 88, 0.94) 50%, rgba(10, 26, 66, 0.94) 100%);
@@ -148,9 +149,10 @@ html[data-theme="light"] {
   --glass-card-border: rgba(154, 103, 8, 0.22);
   --glass-card-hover-border: rgba(154, 103, 8, 0.55);
 
-  --glass-stack-bg: linear-gradient(140deg, rgba(255, 252, 245, 0.99) 0%, rgba(246, 238, 222, 0.99) 100%);
-  --glass-stack-border: rgba(154, 103, 8, 0.32);
-  --glass-stack-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 18px 36px -18px rgba(72, 48, 12, 0.24);
+  --glass-stack-bg: linear-gradient(140deg, #fffcf5 0%, #f5ecda 100%);
+  --glass-stack-border: rgba(154, 103, 8, 0.34);
+  --glass-stack-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 18px 36px -16px rgba(72, 48, 12, 0.28);
+  --stack-shade: #422d0b;
 
   --glass-nav-bg: rgba(252, 247, 236, 0.95);
   --glass-nav-auth-bg: linear-gradient(90deg, rgba(252, 246, 232, 0.96) 0%, rgba(246, 234, 208, 0.96) 50%, rgba(252, 246, 232, 0.96) 100%);
@@ -248,8 +250,6 @@ html[data-theme="light"] {
 
 .glass-stack-card {
   background: var(--glass-stack-bg);
-  backdrop-filter: blur(12px) saturate(130%);
-  -webkit-backdrop-filter: blur(12px) saturate(130%);
   border: 1px solid var(--glass-stack-border);
   box-shadow: var(--glass-stack-shadow);
 }

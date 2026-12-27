@@ -41,6 +41,7 @@ import {
 import { ANNOUNCEMENTS_TICKER, HORIZONTAL_JOURNEY } from '../data/architectureData';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export const HomePage: React.FC = () => {
   const { t } = useApp();
@@ -78,37 +79,111 @@ export const HomePage: React.FC = () => {
     if (prefersReduced || !rootRef.current) return;
 
     const ctx = gsap.context(() => {
-      // Lightweight top golden reading progress bar (no pinning, zero scroll lag)
+      // Top golden reading progress bar (no pinning, zero scroll lag)
       if (progressBarRef.current) {
         gsap.to(progressBarRef.current, {
           scaleX: 1,
           ease: 'none',
-          scrollTrigger: { trigger: rootRef.current, start: 'top top', end: 'bottom bottom', scrub: true },
+          scrollTrigger: { trigger: rootRef.current, start: 'top top', end: 'bottom bottom', scrub: 0.15 },
         });
       }
+
+      // Hero background gentle GPU parallax (works on mobile & desktop)
+      gsap.fromTo(
+        '.hero-bg-img',
+        { yPercent: 0, scale: 1.05 },
+        {
+          yPercent: 14,
+          scale: 1.12,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.hero-section',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.25,
+          },
+        }
+      );
+
+      // Quote banner background gentle GPU parallax
+      gsap.fromTo(
+        '.quote-banner-bg',
+        { yPercent: -10, scale: 1.14 },
+        {
+          yPercent: 10,
+          scale: 1.14,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.quote-banner-section',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.25,
+          },
+        }
+      );
 
       // Crisp hero entrance (transform-only, fast & GPU-composited)
       const heroTl = gsap.timeline({ defaults: { ease: 'power2.out', clearProps: 'transform' } });
       heroTl
-        .fromTo('.hero-badge', { y: 10 }, { y: 0, duration: 0.38 })
-        .fromTo('.hero-title', { y: 14 }, { y: 0, duration: 0.45 }, '-=0.25')
-        .fromTo('.hero-sub', { y: 10 }, { y: 0, duration: 0.38 }, '-=0.3')
-        .fromTo('.hero-actions > *', { y: 8 }, { y: 0, stagger: 0.04, duration: 0.32 }, '-=0.25');
+        .fromTo('.hero-badge', { y: 12 }, { y: 0, duration: 0.4 })
+        .fromTo('.hero-title', { y: 16 }, { y: 0, duration: 0.46 }, '-=0.25')
+        .fromTo('.hero-sub', { y: 12 }, { y: 0, duration: 0.4 }, '-=0.3')
+        .fromTo('.hero-actions > *', { y: 10 }, { y: 0, stagger: 0.05, duration: 0.34 }, '-=0.25');
 
-      // One-shot gentle section lifts (never scrubs or pins so native scroll stays silky smooth!)
+      // Clearly visible one-shot section lifts (safe starting opacity so content never hides)
       gsap.utils.toArray<HTMLElement>('.gsap-section').forEach((sec) => {
         gsap.fromTo(
           sec,
-          { y: 14 },
+          { y: 28, opacity: 0.22 },
           {
             y: 0,
-            duration: 0.45,
+            opacity: 1,
+            duration: 0.55,
             ease: 'power2.out',
-            clearProps: 'transform',
-            scrollTrigger: { trigger: sec, start: 'top 92%', once: true },
+            clearProps: 'transform,opacity',
+            scrollTrigger: { trigger: sec, start: 'top 90%', once: true },
           }
         );
       });
+
+      // Staggered card reveals (Timings, Travel Routes, Nearby Stops)
+      gsap.utils.toArray<HTMLElement>('.gsap-stagger').forEach((grid) => {
+        const cards = grid.querySelectorAll<HTMLElement>('.gsap-card');
+        if (!cards.length) return;
+        gsap.fromTo(
+          cards,
+          { y: 24, opacity: 0.2, scale: 0.97 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.48,
+            stagger: 0.06,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: { trigger: grid, start: 'top 88%', once: true },
+          }
+        );
+      });
+
+      // Sacred Architectural Voyage cards — lively vertical scroll reveal on mobile/tablet
+      if (window.innerWidth < 1024) {
+        gsap.utils.toArray<HTMLElement>('.journey-card').forEach((card) => {
+          gsap.fromTo(
+            card,
+            { y: 28, opacity: 0.2, scale: 0.96 },
+            {
+              y: 0,
+              opacity: 1,
+              scale: 1,
+              duration: 0.5,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: { trigger: card, start: 'top 92%', once: true },
+            }
+          );
+        });
+      }
 
       // Distance counter animation
       gsap.utils.toArray<HTMLElement>('.distance-counter').forEach((el) => {
@@ -126,12 +201,28 @@ export const HomePage: React.FC = () => {
       });
     }, rootRef);
 
-    const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 160);
+    // Keep ScrollTrigger positions accurate as lazy images settle on mobile
+    let resizeRaf = 0;
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => ScrollTrigger.refresh());
+    });
+    if (rootRef.current) ro.observe(rootRef.current);
+
+    const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 220);
     return () => {
       window.clearTimeout(refreshTimer);
+      cancelAnimationFrame(resizeRaf);
+      ro.disconnect();
       ctx.revert();
     };
   }, []);
+
+  // Re-sync ScrollTrigger heights whenever user switches filter tabs
+  useEffect(() => {
+    const tId = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+    return () => window.clearTimeout(tId);
+  }, [timingFilter, festFilter]);
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -143,7 +234,7 @@ export const HomePage: React.FC = () => {
       {/* GSAP Scroll Progress Bar */}
       <div
         ref={progressBarRef}
-        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-temple-gold via-temple-gold-bright to-temple-crimson origin-left scale-x-0 z-50 pointer-events-none"
+        className="fixed top-0 left-0 right-0 h-[3.5px] bg-gradient-to-r from-temple-gold via-temple-gold-bright to-temple-crimson origin-left scale-x-0 z-50 pointer-events-none shadow-[0_0_8px_rgba(229,184,75,0.6)] will-change-transform"
         aria-hidden="true"
       />
 
@@ -152,7 +243,7 @@ export const HomePage: React.FC = () => {
         <img
           src={TEMPLE_IMAGES.sanctumGopuramDusk}
           alt="Sri Lakshmi Narasimha Swamy Temple Yadadri Maharaja Gopuram"
-          className="hero-bg-img absolute inset-0 w-full h-full object-cover object-center"
+          className="hero-bg-img absolute inset-0 w-full h-full object-cover object-center will-change-transform"
           fetchPriority="high"
           decoding="async"
         />
@@ -369,7 +460,7 @@ export const HomePage: React.FC = () => {
           {HORIZONTAL_JOURNEY.map((card) => (
             <article
               key={card.id}
-              className="lg:snap-start lg:shrink-0 w-full lg:w-[400px] rounded-2xl overflow-hidden glass-panel border gold-ceremonial-border flex flex-col group"
+              className="journey-card lg:snap-start lg:shrink-0 w-full lg:w-[400px] rounded-2xl overflow-hidden glass-panel border gold-ceremonial-border flex flex-col group"
             >
               <div className="relative h-52 sm:h-56 overflow-hidden bg-temple-inverse">
                 <img
@@ -599,13 +690,13 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ==================== ARCHITECTURAL QUOTE BANNER ==================== */}
-      <section className="relative my-16 h-[300px] sm:h-[340px] overflow-hidden flex items-center justify-center bg-temple-surface">
+      <section className="quote-banner-section relative my-16 h-[300px] sm:h-[340px] overflow-hidden flex items-center justify-center bg-temple-surface">
         <img
           src={TEMPLE_IMAGES.sanctumDhwajaDusk}
           alt="Dhwaja Stambham and Swarna Vimana"
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="quote-banner-bg absolute inset-0 w-full h-full object-cover object-center will-change-transform"
         />
         <div className="absolute inset-0" style={{ background: 'var(--hero-scrim)' }} />
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-4">
@@ -667,7 +758,7 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
 
-        <StackedDeck key={festFilter} baseTop={84} stepOffset={10} gapClass="gap-6 md:gap-10">
+        <StackedDeck key={festFilter} baseTop={92} stepOffset={8} gapClass="gap-6 md:gap-10">
           {filteredFestivals.map((fest, i) => (
             <article
               key={fest.id}
