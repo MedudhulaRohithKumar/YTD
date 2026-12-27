@@ -55,6 +55,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         { label: 'Temple Festivals', to: '/', hash: 'festivals' },
         { label: "Do's & Don'ts", to: '/', hash: 'dos-donts' },
         { label: 'Tenders & Notifications', to: '/tenders' },
+        { label: 'Devotee Registration', to: '/register' },
         { label: 'Devotee Account', to: '/account' },
       ],
     },
@@ -186,13 +187,21 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 </button>
               ))}
             </div>
-            <Link
-              to="/account"
-              className="inline-flex items-center gap-1.5 font-semibold text-temple-text hover:text-temple-gold transition-colors"
-            >
-              <User className="w-3.5 h-3.5 text-temple-gold" />
-              <span>{user ? user.name.split(' ')[0] : t.devoteeLogin}</span>
-            </Link>
+            <div className="inline-flex items-center gap-3">
+              <Link
+                to="/register"
+                className="hidden sm:inline-flex font-semibold text-temple-gold hover:text-temple-gold-bright transition-colors"
+              >
+                Register
+              </Link>
+              <Link
+                to="/account"
+                className="inline-flex items-center gap-1.5 font-semibold text-temple-text hover:text-temple-gold transition-colors"
+              >
+                <User className="w-3.5 h-3.5 text-temple-gold" />
+                <span>{user ? user.name.split(' ')[0] : t.devoteeLogin}</span>
+              </Link>
+            </div>
           </div>
         </div>
       </div>
@@ -227,7 +236,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             {renderDropdown(dropdowns.offerings)}
             <button
               type="button"
-              onClick={() => handleNavClick('/', 'timings')}
+              onClick={() => handleNavClick('/timings')}
               className="text-[15px] font-semibold text-temple-muted hover:text-temple-gold transition-colors cursor-pointer"
             >
               {t.navTimings}
@@ -342,7 +351,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             <h3 className="font-headline text-lg font-bold text-temple-gold mb-4">Heritage & Info</h3>
             <ul className="space-y-2.5 text-sm text-temple-muted">
               <li><Link to="/history" className="hover:text-temple-gold transition-colors">Mythology & Architecture</Link></li>
-              <li><button type="button" onClick={() => handleNavClick('/', 'timings')} className="hover:text-temple-gold transition-colors cursor-pointer">Daily Ritual Timings</button></li>
+              <li><Link to="/timings" className="hover:text-temple-gold transition-colors">Daily Ritual Timings</Link></li>
               <li><button type="button" onClick={() => handleNavClick('/', 'heritage')} className="hover:text-temple-gold transition-colors cursor-pointer">Divine Idol Darshan</button></li>
               <li><button type="button" onClick={() => handleNavClick('/', 'festivals')} className="hover:text-temple-gold transition-colors cursor-pointer">Annual Brahmotsavams</button></li>
               <li><Link to="/tenders" className="hover:text-temple-gold transition-colors">Tenders & Notifications</Link></li>

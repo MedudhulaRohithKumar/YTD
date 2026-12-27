@@ -1,7 +1,7 @@
 import type { APIGatewayProxyEventV2, APIGatewayProxyStructuredResultV2 } from 'aws-lambda';
 import crypto from 'crypto';
 import { query, withTransaction } from './db';
-import { hashOtp, signToken, verifyToken } from './auth';
+import { hashOtp, hashPassword, signToken, verifyPassword, verifyToken } from './auth';
 
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || '*';
 const LADDU_PRICE_INR = 30;
@@ -134,6 +134,108 @@ export async function handler(event: APIGatewayProxyEventV2): Promise<APIGateway
         params
       );
       return json(200, { tenders: rows });
+    }
+
+    // Auth: Register new devotee with scrypt password hash & optional family members
+    if (method === 'POST' && path === '/api/auth/register') {
+      const body = parseBody<any>(event);
+      const phone = String(body.phone || '').trim();
+      const name = String(body.name || '').trim();
+      const password = String(body.password || '');
+      if (!name || phone.length < 8) return json(400, { error: 'Full name and valid mobile number are required.' });
+      if (password.length < 6) return json(400, { error: 'Password must be at least 6 characters.' });
+
+      const existing = await query('SELECT id FROM devotees WHERE phone = $1', [phone]);
+      if (existing.length > 0) {
+        return json(409, { error: 'An account with this mobile number already exists.' });
+      }
+      const pwHash = hashPassword(password);
+      const userOut = await withTransaction(async (client) => {
+        const res = await client.query<{
+          id: string;
+          full_name: string;
+          phone: string;
+          email: string | null;
+          gotram: string | null;
+          nakshatram: string | null;
+          id_last4: string | null;
+        }>(
+          `INSERT INTO devotees (full_name, phone, email, password_hash, dob, city, state, gotram, nakshatram, id_type, id_last4)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+           RETURNING id, full_name, phone, email, gotram, nakshatram, id_last4`,
+          [
+            name,
+            phone,
+            body.email || null,
+            pwHash,
+            body.dob || null,
+            body.city || null,
+            body.state || null,
+            body.gotram || null,
+            body.nakshatram || null,
+            body.idType || 'Aadhaar Card',
+            body.idLast4 ? String(body.idLast4).slice(-4) : null,
+          ]
+        );
+        const d = res.rows[0];
+        if (Array.isArray(body.familyMembers)) {
+          for (const fm of body.familyMembers) {
+            if (fm?.name?.trim()) {
+              await client.query(
+                'INSERT INTO family_members (devotee_id, full_name, relation, age) VALUES ($1,$2,$3,$4)',
+                [d.id, String(fm.name).trim(), String(fm.relation || 'Member'), Number(fm.age || 0)]
+              );
+            }
+          }
+        }
+        return d;
+      });
+      const token = signToken({ sub: userOut.id, phone: userOut.phone, name: userOut.full_name });
+      return json(201, {
+        token,
+        user: {
+          name: userOut.full_name,
+          phone: userOut.phone,
+          email: userOut.email || '',
+          gotram: userOut.gotram || '',
+          nakshatram: userOut.nakshatram || '',
+          idLast4: userOut.id_last4 || '0000',
+        },
+      });
+    }
+
+    // Auth: Password Login
+    if (method === 'POST' && path === '/api/auth/login') {
+      const body = parseBody<{ phone?: string; password?: string }>(event);
+      const phone = String(body.phone || '').trim();
+      const [d] = await query<{
+        id: string;
+        full_name: string;
+        phone: string;
+        email: string | null;
+        password_hash: string | null;
+        gotram: string | null;
+        nakshatram: string | null;
+        id_last4: string | null;
+      }>(
+        'SELECT id, full_name, phone, email, password_hash, gotram, nakshatram, id_last4 FROM devotees WHERE phone = $1',
+        [phone]
+      );
+      if (!d || !verifyPassword(String(body.password || ''), d.password_hash)) {
+        return json(401, { error: 'Invalid mobile number or password.' });
+      }
+      const token = signToken({ sub: d.id, phone: d.phone, name: d.full_name });
+      return json(200, {
+        token,
+        user: {
+          name: d.full_name,
+          phone: d.phone,
+          email: d.email || '',
+          gotram: d.gotram || '',
+          nakshatram: d.nakshatram || '',
+          idLast4: d.id_last4 || '0000',
+        },
+      });
     }
 
     // Auth: Request OTP challenge

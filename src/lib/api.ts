@@ -71,6 +71,31 @@ export const portalApi = {
     return request<{ tenders: unknown[] }>(`/api/tenders?${qs.toString()}`);
   },
 
+  register: (payload: {
+    name: string;
+    phone: string;
+    email?: string;
+    password: string;
+    dob?: string;
+    city?: string;
+    state?: string;
+    gotram?: string;
+    nakshatram?: string;
+    idType?: string;
+    idLast4?: string;
+    familyMembers?: { name: string; relation: string; age: number }[];
+  }) =>
+    request<{ token: string; user: any }>('/api/auth/register', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  loginWithPassword: (phone: string, password: string) =>
+    request<{ token: string; user: any }>('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ phone, password }),
+    }),
+
   requestOtp: (phone: string) =>
     request<{ sent: boolean; demoOtp?: string }>('/api/auth/request-otp', {
       method: 'POST',
@@ -86,11 +111,27 @@ export const portalApi = {
       body: JSON.stringify(payload),
     }),
 
+  addFamilyMember: (member: { name: string; relation: string; age: number }) =>
+    request<{ familyMembers: any[] }>('/api/family', {
+      method: 'POST',
+      body: JSON.stringify(member),
+    }),
+
+  deleteFamilyMember: (id: string) =>
+    request<{ familyMembers: any[] }>(`/api/family/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    }),
+
   listBookings: () => request<{ bookings: any[] }>('/api/bookings'),
 
   createBooking: (input: ApiBookingInput) =>
     request<{ booking: any }>('/api/bookings', {
       method: 'POST',
       body: JSON.stringify(input),
+    }),
+
+  cancelBooking: (id: string) =>
+    request<{ booking: any }>(`/api/bookings/${encodeURIComponent(id)}/cancel`, {
+      method: 'POST',
     }),
 };

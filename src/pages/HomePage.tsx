@@ -17,6 +17,7 @@ import {
   MapPin,
   Maximize2,
   ChevronRight,
+  UserPlus,
 } from 'lucide-react';
 import { HeroAuraCanvas } from '../components/HeroAuraCanvas';
 import { SacredQuest3D } from '../components/SacredQuest3D';
@@ -35,6 +36,7 @@ import {
   GalleryPhoto,
   getTempleLiveStatus,
 } from '../data/templeData';
+import { ANNOUNCEMENTS_TICKER, HORIZONTAL_JOURNEY } from '../data/architectureData';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -42,15 +44,18 @@ export const HomePage: React.FC = () => {
   const { t } = useApp();
   const rootRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
-  const [heroPaused, setHeroPaused] = useState(false);
+  const journeyPinRef = useRef<HTMLElement>(null);
+  const journeyTrackRef = useRef<HTMLDivElement>(null);
+  const journeyProgressRef = useRef<HTMLDivElement>(null);
+  const [tickerPaused, setTickerPaused] = useState(false);
   const [timingFilter, setTimingFilter] = useState<'all' | 'morning' | 'afternoon' | 'evening'>('all');
   const [festFilter, setFestFilter] = useState<'All' | 'Major' | 'Monthly' | 'Seasonal'>('All');
   const [activePhoto, setActivePhoto] = useState<GalleryPhoto | null>(null);
-  const [activeFormIdx, setActiveFormIdx] = useState(4); // Default Lakshmi Narasimha
+  const [activeFormIdx, setActiveFormIdx] = useState(4);
   const live = getTempleLiveStatus();
 
   const filteredTimings =
-    timingFilter === 'all' ? DAILY_TIMINGS : DAILY_TIMINGS.filter((item) => item.period === timingFilter);
+    timingFilter === 'all' ? DAILY_TIMINGS.slice(0, 8) : DAILY_TIMINGS.filter((item) => item.period === timingFilter);
   const filteredFestivals =
     festFilter === 'All' ? FESTIVALS : FESTIVALS.filter((f) => f.category === festFilter);
 
@@ -58,95 +63,108 @@ export const HomePage: React.FC = () => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || !rootRef.current) return;
 
+    const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
-      // Scroll progress ribbon
+      // Top golden reading progress bar
       if (progressBarRef.current) {
         gsap.to(progressBarRef.current, {
           scaleX: 1,
           ease: 'none',
-          scrollTrigger: {
-            trigger: rootRef.current,
-            start: 'top top',
-            end: 'bottom bottom',
-            scrub: 0.25,
-          },
+          scrollTrigger: { trigger: rootRef.current, start: 'top top', end: 'bottom bottom', scrub: 0.2 },
         });
       }
 
-      // Hero Entrance Timeline (keep all CTAs/metrics 100% legible even under fast StrictMode mount)
+      // Crisp hero entrance (transform-only so text & buttons are always legible)
       const heroTl = gsap.timeline({ defaults: { ease: 'power3.out', clearProps: 'transform' } });
       heroTl
         .fromTo('.hero-badge', { y: 14 }, { y: 0, duration: 0.5 })
         .fromTo('.hero-title', { y: 20 }, { y: 0, duration: 0.65 }, '-=0.35')
         .fromTo('.hero-sub', { y: 14 }, { y: 0, duration: 0.5 }, '-=0.45')
-        .fromTo('.hero-actions > *', { y: 12 }, { y: 0, stagger: 0.06, duration: 0.45 }, '-=0.35')
-        .fromTo('.hero-metrics > *', { y: 16 }, { y: 0, stagger: 0.05, duration: 0.45 }, '-=0.3');
+        .fromTo('.hero-actions > *', { y: 12 }, { y: 0, stagger: 0.06, duration: 0.45 }, '-=0.35');
 
-      // Hero background parallax scrub
+      // Scrubbed hero Ken Burns parallax
       gsap.to('.hero-bg-img', {
-        yPercent: 16,
-        scale: 1.09,
+        yPercent: 15,
+        scale: 1.08,
         ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero-section',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
+        scrollTrigger: { trigger: '.hero-section', start: 'top top', end: 'bottom top', scrub: true },
       });
 
-      // Subtle scroll lift for sections without hiding content behind opacity: 0
+      // SIGNATURE: Pinned GSAP Horizontal Scrolling Journey on desktop (>=1024px)
+      mm.add('(min-width: 1024px)', () => {
+        const pinEl = journeyPinRef.current;
+        const trackEl = journeyTrackRef.current;
+        if (!pinEl || !trackEl) return;
+
+        const getScrollDistance = () => Math.max(0, trackEl.scrollWidth - pinEl.clientWidth + 48);
+
+        gsap.to(trackEl, {
+          x: () => -getScrollDistance(),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: pinEl,
+            start: 'top 68px',
+            end: () => `+=${getScrollDistance()}`,
+            pin: true,
+            scrub: 0.85,
+            invalidateOnRefresh: true,
+            anticipatePin: 1,
+            onUpdate: (self) => {
+              if (journeyProgressRef.current) {
+                journeyProgressRef.current.style.transform = `scaleX(${self.progress})`;
+              }
+            },
+          },
+        });
+      });
+
+      // Subtle scroll-scrubbed opposing horizontal photo ribbons
+      gsap.to('.ribbon-left', {
+        xPercent: -10,
+        ease: 'none',
+        scrollTrigger: { trigger: '.gallery-ribbon-wrap', start: 'top bottom', end: 'bottom top', scrub: 0.8 },
+      });
+      gsap.fromTo(
+        '.ribbon-right',
+        { xPercent: -10 },
+        {
+          xPercent: 2,
+          ease: 'none',
+          scrollTrigger: { trigger: '.gallery-ribbon-wrap', start: 'top bottom', end: 'bottom top', scrub: 0.8 },
+        }
+      );
+
+      // Gentle vertical lifts for sections & card grids (never stuck invisible)
       gsap.utils.toArray<HTMLElement>('.gsap-section').forEach((sec) => {
         gsap.fromTo(
           sec,
-          { y: 26 },
+          { y: 24 },
           {
             y: 0,
-            duration: 0.7,
+            duration: 0.65,
             ease: 'power2.out',
             clearProps: 'transform',
-            scrollTrigger: {
-              trigger: sec,
-              start: 'top 92%',
-              once: true,
-            },
+            scrollTrigger: { trigger: sec, start: 'top 92%', once: true },
           }
         );
       });
 
-      // Stagger lift for card grids (always legible, smooth GPU translate)
       gsap.utils.toArray<HTMLElement>('.gsap-stagger').forEach((grid) => {
         const cards = grid.querySelectorAll('.gsap-card');
         if (cards.length) {
           gsap.fromTo(
             cards,
-            { y: 22 },
+            { y: 20 },
             {
               y: 0,
-              duration: 0.55,
+              duration: 0.5,
               stagger: 0.05,
               ease: 'power2.out',
               clearProps: 'transform',
-              scrollTrigger: {
-                trigger: grid,
-                start: 'top 94%',
-                once: true,
-              },
+              scrollTrigger: { trigger: grid, start: 'top 94%', once: true },
             }
           );
         }
-      });
-
-      // Parallax gallery accent banner
-      gsap.to('.banner-parallax-img', {
-        yPercent: -14,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.banner-parallax',
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true,
-        },
       });
 
       // Distance counter animation
@@ -155,23 +173,29 @@ export const HomePage: React.FC = () => {
         const obj = { val: 0 };
         gsap.to(obj, {
           val: target,
-          duration: 1.3,
+          duration: 1.25,
           ease: 'power2.out',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 92%',
-            once: true,
-          },
+          scrollTrigger: { trigger: el, start: 'top 92%', once: true },
           onUpdate: () => {
             el.textContent = `${Math.round(obj.val)}`;
           },
         });
       });
 
+      // Architectural parallax divider
+      gsap.to('.banner-parallax-img', {
+        yPercent: -14,
+        ease: 'none',
+        scrollTrigger: { trigger: '.banner-parallax', start: 'top bottom', end: 'bottom top', scrub: true },
+      });
+
       ScrollTrigger.refresh();
     }, rootRef);
 
-    return () => ctx.revert();
+    return () => {
+      mm.revert();
+      ctx.revert();
+    };
   }, []);
 
   const scrollToSection = (id: string) => {
@@ -188,40 +212,27 @@ export const HomePage: React.FC = () => {
         aria-hidden="true"
       />
 
-      {/* ==================== HERO SECTION (Three.js + GSAP Parallax) ==================== */}
-      <section className="hero-section relative min-h-[86vh] flex items-center overflow-hidden bg-temple-inverse">
+      {/* ==================== HERO SECTION (Clean Dusk Architecture, Zero Clutter) ==================== */}
+      <section className="hero-section relative min-h-[84vh] flex items-end sm:items-center overflow-hidden bg-temple-inverse">
         <img
-          src={TEMPLE_IMAGES.heroDusk}
-          alt="Sri Lakshmi Narasimha Swamy Temple, Yadadri illuminated in gold at dusk"
-          className="hero-bg-img absolute inset-0 w-full h-full object-cover object-center scale-105"
+          src={TEMPLE_IMAGES.sanctumGopuramDusk}
+          alt="Sri Lakshmi Narasimha Swamy Temple Yadadri Maharaja Gopuram illuminated at twilight"
+          className="hero-bg-img absolute inset-0 w-full h-full object-cover object-center scale-102"
           fetchPriority="high"
         />
-        {/* Royal indigo atmospheric scrim preserving gold glow */}
         <div
           className="absolute inset-0 z-[1]"
           style={{
             background:
-              'linear-gradient(105deg, rgba(4,10,26,0.92) 0%, rgba(8,22,54,0.72) 52%, rgba(8,22,54,0.42) 100%), linear-gradient(0deg, #081636 0%, transparent 28%)',
+              'linear-gradient(100deg, rgba(4,10,26,0.92) 0%, rgba(8,22,54,0.68) 48%, rgba(4,10,26,0.28) 100%)',
           }}
         />
+        <HeroAuraCanvas paused={false} />
 
-        {/* Ambient Three.js Sudarshana Halo & Floating Diya Sparks */}
-        <HeroAuraCanvas paused={heroPaused} />
-
-        {/* Pause ambient motion toggle (WCAG 2.2.2) */}
-        <button
-          type="button"
-          onClick={() => setHeroPaused((p) => !p)}
-          className="absolute top-5 right-5 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-temple-inverse/75 backdrop-blur border border-temple-gold/35 text-xs text-temple-muted hover:text-temple-gold cursor-pointer"
-        >
-          {heroPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
-          <span>{heroPaused ? 'Play Aura' : 'Pause Aura'}</span>
-        </button>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-20 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 w-full">
           <div className="max-w-3xl space-y-6">
             <div className="hero-badge flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-temple-inverse/80 border border-temple-gold/45 text-xs font-semibold text-temple-gold-bright uppercase tracking-wider">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-temple-inverse/80 backdrop-blur border border-temple-gold/45 text-xs font-semibold text-temple-gold-bright uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5" />
                 {t.heroEyebrow}
               </span>
@@ -231,7 +242,7 @@ export const HomePage: React.FC = () => {
               </span>
             </div>
 
-            <h1 className="hero-title font-display text-4xl sm:text-5xl lg:text-[58px] leading-[1.1] font-bold gold-sheen-text text-temple-text">
+            <h1 className="hero-title font-display text-4xl sm:text-5xl lg:text-[60px] leading-[1.08] font-bold gold-sheen-text text-temple-text">
               {t.heroTitle}
               <span className="block font-headline italic font-semibold text-2xl sm:text-3xl lg:text-4xl text-temple-gold-bright mt-2 tracking-wide">
                 {t.heroSubtitleLine}
@@ -253,75 +264,188 @@ export const HomePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => scrollToSection('heritage')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md border border-temple-gold/55 bg-temple-inverse/60 backdrop-blur text-temple-gold-bright font-semibold text-sm sm:text-base hover:bg-temple-gold/15 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md border border-temple-gold/55 bg-temple-inverse/65 backdrop-blur text-temple-gold-bright font-semibold text-sm sm:text-base hover:bg-temple-gold/15 transition-colors cursor-pointer"
               >
                 <span>{t.heroSecondary}</span>
               </button>
               <Link
-                to="/ehundi"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-md bg-temple-crimson/90 text-white font-semibold text-sm hover:bg-temple-crimson transition-colors"
+                to="/timings"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-md border border-temple-outline-dim bg-temple-low/75 backdrop-blur text-temple-text font-semibold text-sm hover:border-temple-gold hover:text-temple-gold-bright transition-colors"
               >
-                <Heart className="w-4 h-4" />
-                <span>{t.ctaEHundi}</span>
+                <Clock className="w-4 h-4 text-temple-gold" />
+                <span>Timings</span>
               </Link>
             </div>
           </div>
 
-          {/* Floating Hero Quick-Metrics Strip */}
-          <div className="hero-metrics grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-14">
-            <div className="rounded-xl p-4 surface-glass border gold-ceremonial-border">
-              <p className="text-[11px] uppercase tracking-widest text-temple-muted">Live IST Clock</p>
-              <p className="font-mono text-xl font-bold text-temple-gold-bright mt-1 tabular-nums">{live.istTime}</p>
-              <p className="text-xs text-temple-muted mt-0.5 truncate">{live.detail}</p>
-            </div>
-            <div className="rounded-xl p-4 surface-glass border gold-ceremonial-border">
-              <p className="text-[11px] uppercase tracking-widest text-temple-muted">Sarva Darshan Wait</p>
-              <p className="font-mono text-xl font-bold text-success mt-1">{live.queueWait}</p>
-              <p className="text-xs text-temple-muted mt-0.5">Seeghra ₹150 cuts wait 50%</p>
-            </div>
-            <div className="rounded-xl p-4 surface-glass border gold-ceremonial-border">
-              <p className="text-[11px] uppercase tracking-widest text-temple-muted">Temple Complex</p>
-              <p className="font-mono text-xl font-bold text-temple-text mt-1">7 Gopurams</p>
-              <p className="text-xs text-temple-muted mt-0.5">100% Krishna Sila granite</p>
-            </div>
-            <div className="rounded-xl p-4 surface-glass border gold-ceremonial-border">
-              <p className="text-[11px] uppercase tracking-widest text-temple-muted">Hilltop & Foothill</p>
-              <p className="font-mono text-xl font-bold text-temple-text mt-1">481 Rooms</p>
-              <p className="text-xs text-temple-muted mt-0.5">294 Uphill • 187 Downhill</p>
-            </div>
+          {/* Crisp Bottom Metrics Strip */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-14">
+            {[
+              { k: 'Live IST Time', v: live.istTime, s: live.detail, cls: 'text-temple-gold-bright' },
+              { k: 'Sarva Darshan Wait', v: live.queueWait, s: 'Seeghra ₹150 cuts wait 50%', cls: 'text-success' },
+              { k: 'Architecture', v: '7 Gopurams', s: '83 ft Maharaja Tower • Zero steel', cls: 'text-temple-text' },
+              { k: 'Pilgrim Capacity', v: '481 Rooms', s: '294 Uphill • 187 Downhill', cls: 'text-temple-text' },
+            ].map((m) => (
+              <div key={m.k} className="rounded-xl p-4 surface-glass border gold-ceremonial-border">
+                <p className="text-[11px] uppercase tracking-widest text-temple-muted">{m.k}</p>
+                <p className={`font-mono text-xl font-bold mt-1 tabular-nums ${m.cls}`}>{m.v}</p>
+                <p className="text-xs text-temple-muted mt-0.5 truncate">{m.s}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ==================== QUICK SERVICES BAR ==================== */}
-      <section className="gsap-section max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 gsap-stagger">
+      {/* ==================== HORIZONTAL ANNOUNCEMENT TICKER ==================== */}
+      <div className="bg-temple-inverse border-y border-temple-gold/25 overflow-hidden relative">
+        <div className="max-w-7xl mx-auto flex items-center">
+          <div className="shrink-0 z-10 bg-temple-gold text-temple-on-gold px-4 py-2.5 text-[11px] font-bold uppercase tracking-widest flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Updates</span>
+          </div>
+          <div className="flex-1 overflow-hidden whitespace-nowrap py-2.5">
+            <div className={`inline-flex gap-10 px-6 ${tickerPaused ? '' : 'ticker-track'}`}>
+              {[...ANNOUNCEMENTS_TICKER, ...ANNOUNCEMENTS_TICKER].map((msg, i) => (
+                <span key={i} className="text-xs font-mono text-temple-muted inline-flex items-center gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-temple-gold" />
+                  {msg}
+                </span>
+              ))}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setTickerPaused((p) => !p)}
+            aria-label={tickerPaused ? 'Resume announcements ticker' : 'Pause announcements ticker'}
+            className="shrink-0 z-10 bg-temple-inverse border-l border-temple-outline-dim px-3.5 py-2.5 text-temple-gold hover:bg-temple-low cursor-pointer"
+          >
+            {tickerPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* ==================== QUICK SERVICES STRIP ==================== */}
+      <section className="gsap-section max-w-7xl mx-auto px-4 sm:px-6 pt-12">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 gsap-stagger">
           {[
             { label: 'Darshan Booking', desc: 'Sarva • Seeghra • VIP', to: '/darshan', icon: Calendar, color: 'text-temple-gold' },
             { label: 'Arjitha Sevas', desc: 'Abhishekam • Homam', to: '/sevas', icon: Sparkles, color: 'text-warning' },
-            { label: 'Accommodation', desc: 'Uphill & Downhill stays', to: '/accommodation', icon: Building2, color: 'text-temple-blue' },
+            { label: 'Temple Timings', desc: 'Live IST schedule', to: '/timings', icon: Clock, color: 'text-success' },
+            { label: 'Accommodation', desc: 'Uphill & Downhill', to: '/accommodation', icon: Building2, color: 'text-temple-blue' },
             { label: 'e-Hundi', desc: 'Annadanam & offerings', to: '/ehundi', icon: Heart, color: 'text-temple-crimson-soft' },
-            { label: 'Tenders & Notices', desc: 'Auctions & advisories', to: '/tenders', icon: ScrollText, color: 'text-success' },
+            { label: 'Register', desc: 'Save family & gotram', to: '/register', icon: UserPlus, color: 'text-temple-gold-bright' },
           ].map((svc) => (
             <Link
               key={svc.label}
               to={svc.to}
-              className="gsap-card group rounded-xl p-4 bg-temple-low/95 border border-temple-outline-dim hover:border-temple-gold/65 hover:-translate-y-1 transition-all duration-200 flex flex-col gap-2"
+              className="gsap-card group rounded-xl p-4 bg-temple-low/90 border border-temple-outline-dim hover:border-temple-gold/65 hover:-translate-y-1 transition-all duration-200 flex flex-col gap-2"
             >
-              <span className={`inline-flex items-center justify-center w-10 h-10 rounded-lg bg-temple-container ${svc.color}`}>
-                <svc.icon className="w-5 h-5" />
+              <span className={`inline-flex items-center justify-center w-9 h-9 rounded-lg bg-temple-container ${svc.color}`}>
+                <svc.icon className="w-4 h-4" />
               </span>
               <span className="font-semibold text-sm text-temple-text group-hover:text-temple-gold-bright transition-colors">
                 {svc.label}
               </span>
-              <span className="text-xs text-temple-muted">{svc.desc}</span>
+              <span className="text-[11px] text-temple-muted">{svc.desc}</span>
             </Link>
           ))}
         </div>
       </section>
 
+      {/* ==================== PINNED GSAP HORIZONTAL SCROLL JOURNEY ==================== */}
+      <section
+        id="journey"
+        ref={journeyPinRef}
+        className="mt-20 py-12 bg-temple-inverse/70 border-y border-temple-gold/25 overflow-hidden"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-1.5">
+            <p className="text-xs font-mono uppercase tracking-[0.24em] text-temple-gold">
+              Scroll to Explore • Yadadri Journey
+            </p>
+            <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text gold-sheen-text">
+              A Sacred Architectural Voyage
+            </h2>
+          </div>
+          <div className="flex flex-col items-start sm:items-end gap-2">
+            <span className="text-xs font-mono text-temple-muted">
+              Scroll down to glide through 6 chapters →
+            </span>
+            <div className="w-48 h-1 rounded-full bg-temple-container overflow-hidden">
+              <div
+                ref={journeyProgressRef}
+                className="h-full bg-gradient-to-r from-temple-gold to-temple-crimson-soft origin-left scale-x-0"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div
+          ref={journeyTrackRef}
+          className="flex gap-6 px-4 sm:px-6 lg:pl-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] overflow-x-auto lg:overflow-visible snap-x snap-mandatory lg:snap-none pb-4 lg:pb-0 no-scrollbar"
+        >
+          {HORIZONTAL_JOURNEY.map((card) => (
+            <article
+              key={card.id}
+              className="snap-start shrink-0 w-[84vw] sm:w-[430px] lg:w-[460px] rounded-2xl overflow-hidden border gold-ceremonial-border surface-glass flex flex-col group"
+            >
+              <div className="relative h-60 sm:h-64 overflow-hidden">
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-temple-lowest via-temple-lowest/25 to-transparent" />
+                <span className="absolute top-4 left-4 font-mono text-xs font-bold px-2.5 py-1 rounded bg-temple-inverse/85 border border-temple-gold/45 text-temple-gold-bright">
+                  {card.step} / 06
+                </span>
+                <div className="absolute bottom-3 right-4 text-right">
+                  <p className="text-[10px] font-mono uppercase tracking-widest text-temple-muted">{card.statLabel}</p>
+                  <p className="font-mono text-lg font-bold text-temple-gold-bright">{card.statValue}</p>
+                </div>
+              </div>
+              <div className="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div className="space-y-2">
+                  <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-temple-crimson-soft">{card.eyebrow}</p>
+                  <h3 className="font-headline text-2xl sm:text-3xl font-bold text-temple-text leading-tight">
+                    {card.title}
+                  </h3>
+                  <p className="text-sm text-temple-muted leading-relaxed">{card.description}</p>
+                </div>
+                <Link
+                  to={card.to.startsWith('/#') ? '/' : card.to}
+                  onClick={() => {
+                    if (card.to === '/#heritage') {
+                      setTimeout(() => scrollToSection('heritage'), 60);
+                    }
+                  }}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-temple-gold hover:text-temple-gold-bright pt-2 border-t border-temple-outline-dim"
+                >
+                  <span>{card.ctaLabel}</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ==================== #heritage DIVINE IDOL DARSHAN ==================== */}
+      <section id="heritage" className="gsap-section max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-12 scroll-mt-24">
+        <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
+          <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Sacred Sanctum Experience</p>
+          <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text gold-sheen-text">
+            {t.sectionQuestTitle}
+          </h2>
+          <p className="text-sm sm:text-base text-temple-muted">{t.sectionQuestSub}</p>
+        </div>
+        <SacredQuest3D />
+      </section>
+
+      <div className="temple-divider max-w-6xl mx-auto my-12" />
+
       {/* ==================== PANCHA NARASIMHA KSHETRAM ==================== */}
-      <section className="gsap-section max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-10">
+      <section className="gsap-section max-w-7xl mx-auto px-4 sm:px-6 py-12">
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
           <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Pancha Narasimha Kshetram</p>
           <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text gold-sheen-text">
@@ -360,9 +484,9 @@ export const HomePage: React.FC = () => {
               <img
                 src={TEMPLE_IMAGES.narasimhaIdol}
                 alt="Sri Lakshmi Narasimha Swamy sanctum idol"
-                className="w-full h-full object-cover object-[50%_28%]"
+                className="w-full h-full object-cover object-[50%_26%]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-temple-lowest via-temple-lowest/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-temple-lowest via-temple-lowest/35 to-transparent" />
               <div className="absolute bottom-4 left-6 right-6">
                 <p className="text-xs font-mono tracking-widest text-temple-gold-bright">{SACRED_FORMS[activeFormIdx].sanskrit}</p>
                 <h3 className="font-headline text-3xl sm:text-4xl font-bold text-temple-text">
@@ -386,7 +510,7 @@ export const HomePage: React.FC = () => {
                 to="/history"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-temple-gold hover:text-temple-gold-bright pt-1"
               >
-                <span>Read the complete Yadarishi legend & history</span>
+                <span>Explore complete Architecture &amp; Sthala Puranam</span>
                 <ChevronRight className="w-4 h-4" />
               </Link>
             </div>
@@ -396,29 +520,36 @@ export const HomePage: React.FC = () => {
 
       <div className="temple-divider max-w-6xl mx-auto my-12" />
 
-      {/* ==================== #timings DAILY RITUAL TIMELINE ==================== */}
+      {/* ==================== #timings QUICK PREVIEW + DEDICATED PAGE LINK ==================== */}
       <section id="timings" className="gsap-section max-w-7xl mx-auto px-4 sm:px-6 py-12 scroll-mt-24">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div className="space-y-2 max-w-2xl">
             <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Agama Schedule • Daily</p>
-            <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text">
-              {t.sectionTimingsTitle}
-            </h2>
+            <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text">{t.sectionTimingsTitle}</h2>
             <p className="text-sm sm:text-base text-temple-muted">{t.sectionTimingsSub}</p>
           </div>
-          <div className="inline-flex p-1 rounded-lg bg-temple-lowest border border-temple-outline-dim self-start">
-            {(['all', 'morning', 'afternoon', 'evening'] as const).map((p) => (
-              <button
-                key={p}
-                type="button"
-                onClick={() => setTimingFilter(p)}
-                className={`px-3.5 py-2 rounded-md text-xs font-semibold capitalize transition-colors cursor-pointer ${
-                  timingFilter === p ? 'bg-temple-gold text-temple-on-gold' : 'text-temple-muted hover:text-temple-text'
-                }`}
-              >
-                {p}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex p-1 rounded-lg bg-temple-lowest border border-temple-outline-dim">
+              {(['all', 'morning', 'afternoon', 'evening'] as const).map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  onClick={() => setTimingFilter(p)}
+                  className={`px-3 py-1.5 rounded-md text-xs font-semibold capitalize transition-colors cursor-pointer ${
+                    timingFilter === p ? 'bg-temple-gold text-temple-on-gold' : 'text-temple-muted hover:text-temple-text'
+                  }`}
+                >
+                  {p}
+                </button>
+              ))}
+            </div>
+            <Link
+              to="/timings"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-temple-gold text-temple-on-gold text-xs font-bold hover:bg-temple-gold-bright"
+            >
+              <span>Full Timings Page</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </div>
 
@@ -471,11 +602,11 @@ export const HomePage: React.FC = () => {
       {/* ==================== PARALLAX ARCHITECTURAL BANNER ==================== */}
       <section className="banner-parallax relative my-16 h-[320px] sm:h-[380px] overflow-hidden flex items-center justify-center">
         <img
-          src={TEMPLE_IMAGES.colonnade}
-          alt="Krishna Sila carved colonnade pillars inside Yadadri temple"
+          src={TEMPLE_IMAGES.sanctumDhwajaDusk}
+          alt="Dhwaja Stambham and Swarna Vimana at dusk"
           className="banner-parallax-img absolute inset-0 w-full h-[135%] object-cover object-center -top-[10%]"
         />
-        <div className="absolute inset-0 bg-temple-inverse/70 backdrop-blur-[1px]" />
+        <div className="absolute inset-0 bg-temple-inverse/70" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-4">
           <p className="text-xs font-mono uppercase tracking-[0.26em] text-temple-gold">Krishna Sila Craftsmanship</p>
           <blockquote className="font-headline italic text-2xl sm:text-4xl font-semibold text-temple-text gold-sheen-text leading-snug">
@@ -483,63 +614,60 @@ export const HomePage: React.FC = () => {
           </blockquote>
           <Link
             to="/history"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-temple-gold/55 text-temple-gold-bright text-sm font-semibold hover:bg-temple-gold/15 transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-md border border-temple-gold/55 text-temple-gold-bright text-sm font-semibold hover:bg-temple-gold/15 transition-colors"
           >
-            <span>Explore Reconstruction Timeline</span>
+            <span>Explore Full Architecture Deep-Dive</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </section>
 
-      {/* ==================== #heritage DIVINE IDOL DARSHAN ==================== */}
-      <section id="heritage" className="gsap-section max-w-7xl mx-auto px-4 sm:px-6 py-12 scroll-mt-24">
-        <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
-          <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Sacred Sanctum Experience</p>
-          <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text gold-sheen-text">
-            {t.sectionQuestTitle}
-          </h2>
-          <p className="text-sm sm:text-base text-temple-muted">{t.sectionQuestSub}</p>
-        </div>
-        <SacredQuest3D />
-      </section>
-
-      <div className="temple-divider max-w-6xl mx-auto my-12" />
-
-      {/* ==================== AUTHENTIC YADADRI PHOTO GALLERY ==================== */}
-      <section className="gsap-section max-w-7xl mx-auto px-4 sm:px-6 py-12">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      {/* ==================== DUAL HORIZONTAL GSAP GALLERY RIBBONS ==================== */}
+      <section className="gallery-ribbon-wrap py-12 overflow-hidden space-y-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Yadadri Visual Archive</p>
             <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text mt-1">
               {t.sectionGalleryTitle}
             </h2>
           </div>
-          <p className="text-xs text-temple-muted">Click any photograph to view full resolution</p>
+          <p className="text-xs text-temple-muted">Ribbons glide as you scroll • Click any photo to enlarge</p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 gsap-stagger">
-          {GALLERY_PHOTOS.slice(0, 8).map((photo, idx) => (
+        <div className="ribbon-left flex gap-4 w-max px-4">
+          {GALLERY_PHOTOS.slice(0, 6).map((photo) => (
             <button
               key={photo.id}
               type="button"
               onClick={() => setActivePhoto(photo)}
-              className={`gsap-card group relative rounded-xl overflow-hidden border border-temple-outline-dim hover:border-temple-gold/70 text-left cursor-pointer ${
-                idx === 0 || idx === 5 ? 'sm:col-span-2 h-64 sm:h-72' : 'h-64 sm:h-72'
-              }`}
+              className="group relative w-[290px] sm:w-[360px] h-52 sm:h-60 rounded-xl overflow-hidden border border-temple-outline-dim hover:border-temple-gold/70 shrink-0 text-left cursor-pointer"
             >
-              <img
-                src={photo.src}
-                alt={photo.title}
-                loading="lazy"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-temple-inverse/90 via-transparent to-transparent opacity-90 group-hover:opacity-100 transition-opacity" />
+              <img src={photo.src} alt={photo.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-t from-temple-inverse/90 via-transparent to-transparent" />
               <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-temple-inverse/75 border border-temple-gold/30 flex items-center justify-center text-temple-gold opacity-0 group-hover:opacity-100 transition-opacity">
                 <Maximize2 className="w-4 h-4" />
               </div>
               <div className="absolute bottom-3 left-4 right-4">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-temple-gold-bright">{photo.category}</span>
-                <p className="font-headline text-xl font-bold text-temple-text leading-snug">{photo.title}</p>
+                <p className="font-headline text-lg font-bold text-temple-text">{photo.title}</p>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        <div className="ribbon-right flex gap-4 w-max px-4">
+          {[...GALLERY_PHOTOS.slice(4), ...GALLERY_PHOTOS.slice(0, 2)].map((photo, idx) => (
+            <button
+              key={`${photo.id}-${idx}`}
+              type="button"
+              onClick={() => setActivePhoto(photo)}
+              className="group relative w-[290px] sm:w-[360px] h-52 sm:h-60 rounded-xl overflow-hidden border border-temple-outline-dim hover:border-temple-gold/70 shrink-0 text-left cursor-pointer"
+            >
+              <img src={photo.src} alt={photo.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-t from-temple-inverse/90 via-transparent to-transparent" />
+              <div className="absolute bottom-3 left-4 right-4">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-temple-gold-bright">{photo.category}</span>
+                <p className="font-headline text-lg font-bold text-temple-text">{photo.title}</p>
               </div>
             </button>
           ))}
@@ -600,7 +728,7 @@ export const HomePage: React.FC = () => {
       {/* ==================== #pilgrimage HOW TO REACH ==================== */}
       <section id="pilgrimage" className="gsap-section max-w-7xl mx-auto px-4 sm:px-6 py-12 scroll-mt-24">
         <div className="mb-10 space-y-2">
-          <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Pilgrim Transit & Circuit</p>
+          <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Pilgrim Transit &amp; Circuit</p>
           <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text">{t.sectionReachTitle}</h2>
         </div>
 
@@ -643,7 +771,7 @@ export const HomePage: React.FC = () => {
       {/* ==================== #dos-donts PILGRIM GUIDELINES ==================== */}
       <section id="dos-donts" className="gsap-section max-w-7xl mx-auto px-4 sm:px-6 py-12 scroll-mt-24">
         <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
-          <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Tradition & Dress Code</p>
+          <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Tradition &amp; Dress Code</p>
           <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text">{t.sectionGuideTitle}</h2>
         </div>
 
@@ -674,6 +802,35 @@ export const HomePage: React.FC = () => {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ==================== DEVOTEE REGISTRATION CALLOUT ==================== */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-6">
+        <div className="rounded-2xl p-6 sm:p-10 border gold-ceremonial-border surface-glass flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Devotee Portal</p>
+            <h2 className="font-headline text-3xl sm:text-4xl font-bold text-temple-text">
+              Register Your Family for Effortless Darshan
+            </h2>
+            <p className="text-sm text-temple-muted">
+              Save Gotram, Janma Nakshatram, ID preferences, and family members once to generate Darshan passes, Seva sankalpams, and e-Hundi receipts in seconds.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <Link
+              to="/register"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-temple-gold text-temple-on-gold font-bold text-sm hover:bg-temple-gold-bright"
+            >
+              <UserPlus className="w-4 h-4" /> Create Account
+            </Link>
+            <Link
+              to="/account"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-temple-gold/50 text-temple-gold font-semibold text-sm hover:bg-temple-gold/10"
+            >
+              <span>Devotee Login</span>
+            </Link>
           </div>
         </div>
       </section>

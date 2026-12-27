@@ -76,11 +76,16 @@ export const AccountPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-6 rounded-2xl border gold-ceremonial-border surface-glass p-6 sm:p-8 space-y-6">
+      <div className="lg:col-span-6 rounded-2xl border gold-ceremonial-border surface-glass p-6 sm:p-8 space-y-6">
           <div>
-            <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Secure Demo Sign-In</p>
+            <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Devotee Authentication</p>
             <h1 className="font-headline text-3xl font-bold text-temple-text mt-1">Devotee Login</h1>
-            <p className="text-xs text-temple-muted mt-1">Enter any 4-digit code at step 2 to explore your dashboard.</p>
+            <p className="text-xs text-temple-muted mt-1">
+              New pilgrim?{' '}
+              <a href="#/register" className="text-temple-gold font-semibold hover:underline">
+                Create a Devotee Account →
+              </a>
+            </p>
           </div>
 
           {step === 'phone' ? (

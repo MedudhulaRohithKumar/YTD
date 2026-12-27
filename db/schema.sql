@@ -13,12 +13,25 @@ CREATE TABLE IF NOT EXISTS devotees (
   full_name       VARCHAR(120) NOT NULL,
   phone           VARCHAR(20) NOT NULL UNIQUE,
   email           VARCHAR(160),
+  password_hash   VARCHAR(256),
+  dob             DATE,
+  city            VARCHAR(80),
+  state           VARCHAR(80),
   gotram          VARCHAR(80),
   nakshatram      VARCHAR(80),
   id_type         VARCHAR(40) DEFAULT 'Aadhaar Card',
   id_last4        CHAR(4),
   created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS family_members (
+  id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  devotee_id      UUID NOT NULL REFERENCES devotees(id) ON DELETE CASCADE,
+  full_name       VARCHAR(120) NOT NULL,
+  relation        VARCHAR(40) NOT NULL,
+  age             SMALLINT NOT NULL DEFAULT 0,
+  created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE IF NOT EXISTS otp_challenges (

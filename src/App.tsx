@@ -10,6 +10,8 @@ import { EHundiPage } from './pages/EHundiPage';
 import { HistoryPage } from './pages/HistoryPage';
 import { TendersPage } from './pages/TendersPage';
 import { AccountPage } from './pages/AccountPage';
+import { TimingsPage } from './pages/TimingsPage';
+import { RegisterPage } from './pages/RegisterPage';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -29,6 +31,7 @@ export function App() {
         <Layout>
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/timings" element={<TimingsPage />} />
             <Route path="/darshan" element={<DarshanPage />} />
             <Route path="/sevas" element={<SevasPage />} />
             <Route path="/accommodation" element={<AccommodationPage />} />
@@ -36,6 +39,7 @@ export function App() {
             <Route path="/history" element={<HistoryPage />} />
             <Route path="/tenders" element={<TendersPage />} />
             <Route path="/account" element={<AccountPage />} />
+            <Route path="/register" element={<RegisterPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Layout>

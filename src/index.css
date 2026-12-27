@@ -163,6 +163,27 @@ dialog[open] {
   .pulse-dot {
     animation: pulse-dot 2.2s ease-in-out infinite;
   }
+
+  .ticker-track {
+    animation: ticker-scroll 42s linear infinite;
+  }
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @keyframes slow-spin {
