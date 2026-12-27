@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Heart, Flame, ShieldCheck, IndianRupee } from 'lucide-react';
 import { TEMPLE_IMAGES } from '../data/templeData';
 import { BookingRecord, useApp } from '../context/AppContext';
@@ -33,13 +34,26 @@ const FUNDS = [
 
 export const EHundiPage: React.FC = () => {
   const { addBooking, user, showToast } = useApp();
-  const [fundId, setFundId] = useState('ehundi');
+  const [searchParams] = useSearchParams();
+  const initialFund = searchParams.get('fund');
+  const [fundId, setFundId] = useState(
+    FUNDS.some((f) => f.id === initialFund) ? (initialFund as string) : 'ehundi'
+  );
   const [amount, setAmount] = useState<number>(1116);
   const [donorName, setDonorName] = useState(user?.name || '');
   const [gotram, setGotram] = useState(user?.gotram || '');
   const [email, setEmail] = useState(user?.email || '');
   const [anonymous, setAnonymous] = useState(false);
   const [pass, setPass] = useState<BookingRecord | null>(null);
+
+  useEffect(() => {
+    const param = searchParams.get('fund');
+    if (param && FUNDS.some((f) => f.id === param)) {
+      setFundId(param);
+      const found = FUNDS.find((f) => f.id === param)!;
+      setAmount(found.presets[1]);
+    }
+  }, [searchParams]);
 
   const activeFund = FUNDS.find((f) => f.id === fundId) || FUNDS[0];
 
@@ -70,15 +84,15 @@ export const EHundiPage: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-10">
-      <div className="relative rounded-2xl overflow-hidden border gold-ceremonial-border">
-        <img src={TEMPLE_IMAGES.prakaramLamps} alt="Ceremonial golden lamp arches" className="w-full h-52 sm:h-64 object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-temple-inverse/95 via-temple-inverse/82 to-transparent flex items-center">
+      <div className="relative rounded-2xl overflow-hidden border gold-ceremonial-border bg-[#040a1a]">
+        <img src={TEMPLE_IMAGES.prakaramLamps} alt="Ceremonial golden lamp arches" decoding="async" className="w-full h-52 sm:h-64 object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#040a1a]/92 via-[#040a1a]/78 to-transparent flex items-center">
           <div className="p-6 sm:p-10 max-w-2xl space-y-2">
-            <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-crimson-soft">e-Donation • Endowments Trust</p>
-            <h1 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text gold-sheen-text">
+            <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#ff9f98]">e-Donation • Endowments Trust</p>
+            <h1 className="font-headline text-3xl sm:text-5xl font-bold photo-overlay-text">
               e-Hundi &amp; Annadanam
             </h1>
-            <p className="text-sm sm:text-base text-temple-muted">
+            <p className="text-sm sm:text-base photo-overlay-muted">
               Make sacred offerings toward daily worship, Nitya Annadanam, Gosala preservation, and heritage maintenance.
             </p>
           </div>

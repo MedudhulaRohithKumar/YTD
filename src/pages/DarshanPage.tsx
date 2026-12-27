@@ -62,15 +62,15 @@ export const DarshanPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-10">
       {/* Header Banner */}
-      <div className="relative rounded-2xl overflow-hidden border gold-ceremonial-border">
-        <img src={TEMPLE_IMAGES.maharajaGopuram} alt="Maharaja Gopuram entrance" className="w-full h-52 sm:h-64 object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-temple-inverse/95 via-temple-inverse/80 to-transparent flex items-center">
+      <div className="relative rounded-2xl overflow-hidden border gold-ceremonial-border bg-[#040a1a]">
+        <img src={TEMPLE_IMAGES.maharajaGopuram} alt="Maharaja Gopuram entrance" decoding="async" className="w-full h-52 sm:h-64 object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#040a1a]/92 via-[#040a1a]/75 to-transparent flex items-center">
           <div className="p-6 sm:p-10 max-w-2xl space-y-2">
-            <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Online Ticketing • Demo Portal</p>
-            <h1 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text gold-sheen-text">
+            <p className="text-xs font-mono uppercase tracking-[0.22em] photo-overlay-gold">Online Ticketing • Demo Portal</p>
+            <h1 className="font-headline text-3xl sm:text-5xl font-bold photo-overlay-text">
               Darshanam Booking
             </h1>
-            <p className="text-sm sm:text-base text-temple-muted">
+            <p className="text-sm sm:text-base photo-overlay-muted">
               Reserve Free Sarva Darshan advisories, Seeghra ₹150, Athi Seeghra ₹100 (with Laddu), or VIP Break Darshan ₹300 slots.
             </p>
           </div>

@@ -1,45 +1,31 @@
-# AWS Amplify Hosting Guide — Yadagirigutta Temple Portal
+# Full-Stack Deployment on AWS Amplify Gen 2
 
-Deploy the **Sri Lakshmi Narasimha Swamy Devasthanam — Yadagirigutta** React/Vite application on **AWS Amplify Hosting** (no AWS Lambda required).
+This repository (`MedudhulaRohithKumar/YTD`) now contains a complete **AWS Amplify Gen 2** backend (`amplify/`) alongside the React + Vite frontend (`src/`).
 
-## Files Added
-- `amplify.yml` — Amplify CI/CD build configuration outputting `dist/`
-- `customHttp.yml` — Security headers and long-term caching for Vite bundles & temple images
+## What AWS Amplify Automatically Deploys
 
----
+1. **Frontend Hosting & CDN** — Vite production build served from `dist/` with SPA headers from [customHttp.yml](./customHttp.yml).
+2. **Authentication (`amplify/auth/resource.ts`)** — Amazon Cognito User Pool with email verification, strong password policy, `ADMINS` / `DEVOTEES` groups, and custom Sankalpam attributes (`gotram`, `nakshatram`, `city`, `state`, `idType`, `idLast4`).
+3. **Database & API (`amplify/data/resource.ts`)** — AWS AppSync GraphQL API + Amazon DynamoDB tables:
+   - Owner-scoped private models: `DevoteeProfile`, `FamilyMember`, `Booking`, `EHundiOffering`
+   - Public-read catalog models: `TempleTiming`, `SevaItem`, `AccommodationBlock`, `TenderNotice`
+4. **Server-Side Pricing Verification (`amplify/functions/booking-service/`)** — AWS Lambda mutation `createVerifiedBooking` validates official Darshan, Seva, Accommodation, and e-Hundi tariffs server-side and generates `YGD-XXX-NNNNN` pass IDs.
 
-## Option A: Git-Connected Continuous Deployment (Recommended)
+## One-Time Setup in AWS Amplify Console
 
-1. Push this project folder to a GitHub repository (if you'd like, I can create and push it to your connected GitHub account).
-2. Open the **AWS Amplify Console** → **Create new app** → choose **GitHub**.
-3. Select the repository and branch (e.g., `main`).
-4. Amplify auto-detects `amplify.yml` (`npm ci` → `npm run build` → `dist/`).
-5. Click **Save and deploy**. Amplify provides an HTTPS URL automatically (`https://<branch>.<app-id>.amplifyapp.com`).
-
-### SPA Routing Rewrite Rule (Recommended)
-This app uses `HashRouter` (so all routes work out of the box), and adding a rewrite rule in **Amplify Console → Hosting → Rewrites and redirects** ensures deep links always resolve cleanly:
-
-| Source address | Target address | Type |
-| --- | --- | --- |
-| `</^[^.]+$|\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json|webp)$)([^.]+$)/>` | `/index.html` | `200 (Rewrite)` |
-
----
-
-## Option B: Manual Deploy (No Git Required)
-
-1. Build locally:
+1. Open **AWS Amplify Console** → **Create new app** → **GitHub** → select `MedudhulaRohithKumar/YTD` (`main` branch).
+2. **Backend Build:** Amplify automatically detects [amplify.yml](./amplify.yml) and runs:
+   - `backend`: `npx ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID`
+   - `frontend`: `npm run build`
+3. **IAM Service Role:** When prompted, let Amplify create/attach the standard `AmplifySSRLoggingRole` / Gen 2 deploy role (needs permissions for CloudFormation, Cognito, AppSync, DynamoDB, and Lambda).
+4. **Deploy:** Click **Save and deploy**. Both the backend stack and frontend site deploy together in ~4–6 minutes.
+5. **Local Cloud Sandbox (optional):**
    ```bash
-   npm run build
+   npm install --save-dev @aws-amplify/backend @aws-amplify/backend-cli typescript
+   npm install aws-amplify
+   npx ampx sandbox
    ```
-2. Zip the contents of `dist/` (so `index.html` is at the zip root):
-   ```bash
-   cd dist && zip -r ../yadagirigutta-amplify.zip . && cd ..
-   ```
-3. In **AWS Amplify Console** → **Create new app** → **Deploy without Git provider** → upload `yadagirigutta-amplify.zip`.
 
----
-
-## Optional: Database / Backend Note
-
-- Out of the box, the Amplify frontend runs completely standalone using `localStorage` for demo bookings, e-Passes, and OTP sign-in.
-- If you later want **Aurora PostgreSQL / RDS** persistence **without** Lambda, you can either use **AWS Amplify Gen 2 Data** (managed AppSync + DynamoDB) or connect an **AWS App Runner / Elastic Beanstalk** Node.js API backed by Aurora PostgreSQL and set `VITE_API_BASE_URL` in **Amplify → Environment variables**.
+> **Note:** In local offline previews (when `amplify_outputs.json` is not present), the frontend cleanly falls back to `localStorage` demo persistence with zero runtime errors.
+>
+> **Alternative Self-Hosted Backend:** An optional standalone REST API + Aurora PostgreSQL / SAM stack also lives under `backend/`, `db/`, and `template.yaml` (see [AWS_DEPLOYMENT.md](./AWS_DEPLOYMENT.md)).

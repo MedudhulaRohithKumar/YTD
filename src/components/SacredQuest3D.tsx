@@ -288,7 +288,7 @@ export const SacredQuest3D: React.FC = () => {
 
         {/* Top Action Controls */}
         <div className="absolute top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-temple-inverse/80 backdrop-blur border border-temple-gold/45 text-xs font-mono text-temple-gold-bright">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#040a1a]/80 backdrop-blur border border-[#e5b84b]/45 text-xs font-mono photo-overlay-gold">
             <Sparkles className="w-3.5 h-3.5" />
             {activeStop.subtitle}
           </span>
@@ -296,7 +296,7 @@ export const SacredQuest3D: React.FC = () => {
             <button
               type="button"
               onClick={offerPushpanjali}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-temple-gold text-temple-on-gold font-bold text-xs shadow-lg shadow-temple-gold/25 hover:bg-temple-gold-bright transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#e5b84b] text-[#1f1400] font-bold text-xs shadow-lg shadow-black/25 hover:bg-[#f5d678] transition-colors cursor-pointer"
             >
               <Flower2 className="w-3.5 h-3.5" />
               <span>Offer Pushpanjali</span>
@@ -306,8 +306,8 @@ export const SacredQuest3D: React.FC = () => {
               onClick={() => setAartiWarm((v) => !v)}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full backdrop-blur border text-xs font-semibold transition-colors cursor-pointer ${
                 aartiWarm
-                  ? 'bg-temple-crimson/80 border-temple-gold/60 text-temple-gold-bright'
-                  : 'bg-temple-inverse/80 border-temple-outline-dim text-temple-muted'
+                  ? 'bg-[#c81e2b]/85 border-[#e5b84b]/60 photo-overlay-gold'
+                  : 'bg-[#040a1a]/80 border-white/25 text-[#cbd6f6]'
               }`}
             >
               <Flame className="w-3.5 h-3.5" />
@@ -327,11 +327,11 @@ export const SacredQuest3D: React.FC = () => {
                 onClick={() => handleSelectStop(idx)}
                 className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold backdrop-blur-md transition-all cursor-pointer border ${
                   activeIndex === idx
-                    ? 'bg-temple-gold text-temple-on-gold border-temple-gold shadow-lg shadow-temple-gold/25'
-                    : 'bg-temple-inverse/80 text-temple-text border-temple-gold/25 hover:border-temple-gold/70'
+                    ? 'bg-[#e5b84b] text-[#1f1400] border-[#e5b84b] shadow-lg shadow-black/25'
+                    : 'bg-[#040a1a]/80 text-[#f5f7ff] border-[#e5b84b]/30 hover:border-[#e5b84b]/75'
                 }`}
               >
-                {done && <CheckCircle2 className="w-3.5 h-3.5 text-success shrink-0" />}
+                {done && <CheckCircle2 className="w-3.5 h-3.5 text-[#4ade80] shrink-0" />}
                 <span>
                   {idx + 1}. {stop.title}
                 </span>

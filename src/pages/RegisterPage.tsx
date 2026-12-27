@@ -121,15 +121,16 @@ export const RegisterPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Visual & Benefits Column */}
         <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
-          <div className="relative rounded-2xl overflow-hidden border gold-ceremonial-border">
+          <div className="relative rounded-2xl overflow-hidden border gold-ceremonial-border bg-[#040a1a]">
             <img
               src={TEMPLE_IMAGES.narasimhaIdol}
               alt="Sri Lakshmi Narasimha Swamy presiding idol"
+              decoding="async"
               className="w-full h-72 object-cover object-[50%_25%]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-temple-inverse via-temple-inverse/35 to-transparent p-6 flex flex-col justify-end">
-              <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Devotee Registration</p>
-              <h1 className="font-headline text-3xl font-bold text-temple-text gold-sheen-text mt-1">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#040a1a]/92 via-[#040a1a]/30 to-transparent p-6 flex flex-col justify-end">
+              <p className="text-xs font-mono uppercase tracking-[0.22em] photo-overlay-gold">Devotee Registration</p>
+              <h1 className="font-headline text-3xl font-bold photo-overlay-text mt-1">
                 Create Your Pilgrim Account
               </h1>
             </div>

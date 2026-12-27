@@ -25,19 +25,20 @@ export const TimingsPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-12">
       {/* Hero Banner */}
-      <div className="relative rounded-2xl overflow-hidden border gold-ceremonial-border">
+      <div className="relative rounded-2xl overflow-hidden border gold-ceremonial-border bg-[#040a1a]">
         <img
           src={TEMPLE_IMAGES.sanctumDhwajaDusk}
           alt="Dhwaja Stambham and Swarna Vimana at twilight"
+          decoding="async"
           className="w-full h-56 sm:h-72 object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-temple-inverse/95 via-temple-inverse/80 to-transparent flex items-center">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#040a1a]/92 via-[#040a1a]/75 to-transparent flex items-center">
           <div className="p-6 sm:p-10 max-w-2xl space-y-3">
-            <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Pancharatra Agama Daily Timetable</p>
-            <h1 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text gold-sheen-text">
+            <p className="text-xs font-mono uppercase tracking-[0.22em] photo-overlay-gold">Pancharatra Agama Daily Timetable</p>
+            <h1 className="font-headline text-3xl sm:text-5xl font-bold photo-overlay-text">
               Temple Timings &amp; Rituals
             </h1>
-            <p className="text-sm sm:text-base text-temple-muted">
+            <p className="text-sm sm:text-base photo-overlay-muted">
               Complete daily schedule from Suprabhatam (04:00 AM) to Shayanotsavam (09:45 PM), live highlighted in Indian Standard Time (IST).
             </p>
           </div>

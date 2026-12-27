@@ -6,26 +6,26 @@ gsap.registerPlugin(ScrollTrigger);
 
 export interface StackedDeckProps {
   children: React.ReactNode[];
-  /** Base sticky top offset in px (below sticky header). Default: 96 */
+  /** Base sticky top offset in px (below sticky header). Default: 84 */
   baseTop?: number;
-  /** Vertical stagger per stacked card in px. Default: 18 */
+  /** Vertical stagger per stacked card in px. Default: 12 */
   stepOffset?: number;
-  /** Gap between cards in normal flow (controls scroll travel). Default: 'gap-10' */
+  /** Gap between cards in normal flow (controls scroll travel). Default: 'gap-8 md:gap-12' */
   gapClass?: string;
   className?: string;
 }
 
 /**
- * GSAP ScrollTrigger + CSS sticky stacked-card scroller.
- * Each card sticks cleanly near the top while subsequent cards slide smoothly over it;
- * covered cards scale down slightly and darken for tactile editorial depth.
- * Falls back cleanly to a normal vertical stack under prefers-reduced-motion.
+ * GPU-friendly GSAP ScrollTrigger + responsive sticky stacked-card scroller.
+ * - Desktop/Tablet (>=768px): Cards stick cleanly near the top while subsequent cards
+ *   slide smoothly over them with pure transform/opacity depth (no expensive CSS filter!).
+ * - Mobile (<768px): Clean normal vertical stack so tall cards never clip, overlap, or trap scroll.
  */
 export const StackedDeck: React.FC<StackedDeckProps> = ({
   children,
-  baseTop = 96,
-  stepOffset = 18,
-  gapClass = 'gap-10 sm:gap-14',
+  baseTop = 84,
+  stepOffset = 12,
+  gapClass = 'gap-6 md:gap-12',
   className = '',
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -33,54 +33,55 @@ export const StackedDeck: React.FC<StackedDeckProps> = ({
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLElement>('.stacked-deck-item', el);
-      cards.forEach((card, index) => {
-        const inner = card.querySelector<HTMLElement>('.stacked-deck-inner');
-        const nextCard = cards[index + 1];
-        if (!inner || !nextCard) return;
+      mm.add('(min-width: 768px)', () => {
+        const cards = gsap.utils.toArray<HTMLElement>('.stacked-deck-item', el);
+        cards.forEach((card, index) => {
+          const inner = card.querySelector<HTMLElement>('.stacked-deck-inner');
+          const nextCard = cards[index + 1];
+          if (!inner || !nextCard) return;
 
-        // Slight depth scaling + subtle dimming as the next card slides over this one
-        const targetScale = 0.94;
-        gsap.fromTo(
-          inner,
-          { scale: 1, filter: 'brightness(1)' },
-          {
-            scale: targetScale,
-            filter: 'brightness(0.72)',
-            ease: 'none',
-            scrollTrigger: {
-              trigger: nextCard,
-              start: 'top 78%',
-              end: () => `top ${Math.min(340, baseTop + (index + 1) * stepOffset + 24)}px`,
-              scrub: 0.45,
-              invalidateOnRefresh: true,
-            },
-          }
-        );
+          gsap.fromTo(
+            inner,
+            { scale: 1, opacity: 1 },
+            {
+              scale: 0.96,
+              opacity: 0.86,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: nextCard,
+                start: 'top 80%',
+                end: () => `top ${Math.min(280, baseTop + Math.min(index + 1, 4) * stepOffset + 20)}px`,
+                scrub: 0.3,
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+        });
       });
     }, containerRef);
 
-    return () => ctx.revert();
+    return () => {
+      mm.revert();
+      ctx.revert();
+    };
   }, [children.length, baseTop, stepOffset]);
 
   return (
-    <div ref={containerRef} className={`flex flex-col ${gapClass} relative pb-10 ${className}`}>
+    <div ref={containerRef} className={`flex flex-col ${gapClass} relative pb-4 ${className}`}>
       {children.map((child, i) => (
         <div
           key={i}
-          className="stacked-deck-item sticky will-change-transform"
+          className="stacked-deck-item md:sticky"
           style={{
-            top: `${baseTop + Math.min(i, 5) * stepOffset}px`,
+            top: `${baseTop + Math.min(i, 4) * stepOffset}px`,
             zIndex: i + 1,
           }}
         >
-          <div className="stacked-deck-inner origin-top will-change-transform transition-shadow duration-300">
-            {child}
-          </div>
+          <div className="stacked-deck-inner origin-top">{child}</div>
         </div>
       ))}
     </div>

@@ -31,21 +31,22 @@ export const HistoryPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-20">
       {/* Hero Banner */}
-      <div className="relative rounded-2xl overflow-hidden border gold-ceremonial-border">
+      <div className="relative rounded-2xl overflow-hidden border gold-ceremonial-border bg-[#040a1a]">
         <img
           src={TEMPLE_IMAGES.sanctumGopuramDusk}
           alt="Yadadri Krishna Sila Maharaja Gopuram illuminated at twilight"
-          className="w-full h-64 sm:h-[400px] object-cover"
+          decoding="async"
+          className="w-full h-64 sm:h-[380px] object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-temple-inverse via-temple-inverse/60 to-transparent flex items-end">
+        <div className="absolute inset-0 bg-gradient-to-t from-[#040a1a]/92 via-[#040a1a]/55 to-transparent flex items-end">
           <div className="p-6 sm:p-10 max-w-3xl space-y-3">
-            <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">
+            <p className="text-xs font-mono uppercase tracking-[0.22em] photo-overlay-gold">
               Sthala Puranam &amp; Sacred Architecture
             </p>
-            <h1 className="font-headline text-3xl sm:text-5xl lg:text-6xl font-bold text-temple-text gold-sheen-text leading-tight">
+            <h1 className="font-headline text-3xl sm:text-5xl lg:text-6xl font-bold photo-overlay-text leading-tight">
               History &amp; Krishna Sila Architecture
             </h1>
-            <p className="text-sm sm:text-base text-temple-muted">
+            <p className="text-sm sm:text-base photo-overlay-muted">
               Scroll through layered stacked decks covering Sage Yadarishi’s cave penance, zero-steel granite joinery, four classical temple traditions, and the 1,900-acre Yadadri master plan.
             </p>
           </div>
@@ -66,15 +67,15 @@ export const HistoryPage: React.FC = () => {
           <p className="text-xs text-temple-muted">Traditional Agama joinery without rebar or cement concrete</p>
         </div>
 
-        <StackedDeck baseTop={94} stepOffset={18} gapClass="gap-12 sm:gap-16">
+        <StackedDeck baseTop={84} stepOffset={12} gapClass="gap-6 md:gap-12">
           {ARCHITECTURE_PILLARS.map((p, i) => (
             <article
               key={p.title}
               className="rounded-2xl overflow-hidden glass-stack-card grid grid-cols-1 lg:grid-cols-12"
             >
-              <div className="lg:col-span-5 relative h-56 sm:h-72 lg:h-[320px] overflow-hidden">
-                <img src={PILLAR_IMAGES[i]} alt={p.title} className="w-full h-full object-cover" />
-                <span className="absolute top-4 left-4 font-mono text-xs font-bold px-2.5 py-1 rounded bg-temple-inverse/80 backdrop-blur-sm border border-temple-gold/45 text-temple-gold-bright">
+              <div className="lg:col-span-5 relative h-52 sm:h-68 lg:h-[300px] overflow-hidden bg-[#040a1a]">
+                <img src={PILLAR_IMAGES[i]} alt={p.title} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                <span className="absolute top-4 left-4 font-mono text-xs font-bold px-2.5 py-1 rounded bg-[#040a1a]/80 backdrop-blur-sm border border-[#e5b84b]/45 photo-overlay-gold">
                   Pillar 0{i + 1} / 04
                 </span>
               </div>
@@ -171,7 +172,7 @@ export const HistoryPage: React.FC = () => {
           </p>
         </div>
 
-        <StackedDeck baseTop={94} stepOffset={18} gapClass="gap-12 sm:gap-16">
+        <StackedDeck baseTop={84} stepOffset={12} gapClass="gap-6 md:gap-12">
           {CRAFT_TRADITIONS.map((c, i) => (
             <article
               key={c.dynasty}
@@ -234,15 +235,15 @@ export const HistoryPage: React.FC = () => {
           <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text">Through the Ages</h2>
         </div>
 
-        <StackedDeck baseTop={94} stepOffset={16} gapClass="gap-12 sm:gap-16">
+        <StackedDeck baseTop={84} stepOffset={12} gapClass="gap-6 md:gap-12">
           {HISTORY_MILESTONES.map((m, idx) => (
             <article
               key={m.era}
               className="rounded-2xl overflow-hidden glass-stack-card grid grid-cols-1 lg:grid-cols-12"
             >
-              <div className="lg:col-span-5 relative h-56 sm:h-72 lg:h-[310px] overflow-hidden">
-                <img src={m.image} alt={m.title} loading="lazy" className="w-full h-full object-cover" />
-                <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-temple-inverse/80 backdrop-blur-sm border border-temple-gold/45 text-temple-gold-bright font-mono text-xs font-semibold">
+              <div className="lg:col-span-5 relative h-52 sm:h-68 lg:h-[290px] overflow-hidden bg-[#040a1a]">
+                <img src={m.image} alt={m.title} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#040a1a]/80 backdrop-blur-sm border border-[#e5b84b]/45 photo-overlay-gold font-mono text-xs font-semibold">
                   <Landmark className="w-3.5 h-3.5" /> {m.era}
                 </span>
               </div>

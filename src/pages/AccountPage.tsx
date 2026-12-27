@@ -110,11 +110,11 @@ export const AccountPage: React.FC = () => {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <div className="lg:col-span-6 relative rounded-2xl overflow-hidden border gold-ceremonial-border hidden lg:block">
-        <img src={TEMPLE_IMAGES.narasimhaIdol} alt="Sri Lakshmi Narasimha Swamy presiding idol" className="w-full h-[520px] object-cover object-[50%_24%]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-temple-inverse via-temple-inverse/35 to-transparent p-8 flex flex-col justify-end space-y-2">
-          <p className="font-headline text-3xl font-bold text-temple-gold-bright">Devotee Portal</p>
-          <p className="text-sm text-temple-muted">
+      <div className="lg:col-span-6 relative rounded-2xl overflow-hidden border gold-ceremonial-border hidden lg:block bg-[#040a1a]">
+        <img src={TEMPLE_IMAGES.narasimhaIdol} alt="Sri Lakshmi Narasimha Swamy presiding idol" decoding="async" className="w-full h-[520px] object-cover object-[50%_24%]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#040a1a]/92 via-[#040a1a]/30 to-transparent p-8 flex flex-col justify-end space-y-2">
+          <p className="font-headline text-3xl font-bold photo-overlay-gold">Devotee Portal</p>
+          <p className="text-sm photo-overlay-muted">
             Sign in to jump straight to your personal Dashboard — manage Darshan e-Passes, Arjitha Sevas, rooms, family members, and e-Hundi receipts.
           </p>
         </div>

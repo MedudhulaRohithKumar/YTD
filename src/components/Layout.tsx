@@ -14,10 +14,13 @@ import {
   LogOut,
   Users,
   Home,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { LangCode } from '../i18n/translations';
 import { getTempleLiveStatus } from '../data/templeData';
+import { TempleLogo } from './TempleLogo';
 
 interface DropdownDef {
   id: string;
@@ -26,7 +29,7 @@ interface DropdownDef {
 }
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { lang, setLang, t, user, logout, toast } = useApp();
+  const { lang, setLang, t, theme, toggleTheme, user, logout, toast } = useApp();
   const location = useLocation();
   const navigate = useNavigate();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -49,8 +52,9 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       id: 'offerings',
       label: t.navOfferings,
       items: [
-        { label: 'E-Donation (E-Hundi)', to: '/ehundi' },
-        { label: 'E-Donation (Annadanam)', to: '/ehundi' },
+        { label: 'Srivari e-Hundi', to: '/ehundi?fund=ehundi' },
+        { label: 'Nitya Annadanam Trust', to: '/ehundi?fund=annadanam' },
+        { label: 'Sri Narasimha Gosala', to: '/ehundi?fund=gosala' },
       ],
     },
     heritage: {
@@ -214,13 +218,23 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <span>{t.helpline}</span>
             </a>
           </div>
-          <div className="flex flex-wrap items-center gap-3 sm:gap-5">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <span className="hidden md:inline-flex items-center gap-1.5 font-mono tabular-nums text-temple-muted">
               <Clock className="w-3.5 h-3.5 text-temple-gold" />
               <span>{live.isOpen ? `Open Now • ${live.istTime}` : t.openHours}</span>
             </span>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to Suprabhatam Daylight theme' : 'Switch to Twilight Sanctum theme'}
+              title={theme === 'dark' ? 'Switch to Light (Ivory Sandstone)' : 'Switch to Dark (Twilight Navy)'}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full glass-card border border-temple-gold/35 text-xs font-semibold text-temple-gold-bright hover:border-temple-gold cursor-pointer"
+            >
+              {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+              <span className="hidden sm:inline">{theme === 'dark' ? 'Daylight' : 'Twilight'}</span>
+            </button>
             <div
-              className="inline-flex items-center gap-1 lg:border-l lg:border-temple-outline-dim lg:pl-4"
+              className="inline-flex items-center gap-1 lg:border-l lg:border-temple-outline-dim lg:pl-3"
               role="group"
               aria-label="Language selector"
             >
@@ -266,19 +280,17 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       {/* Sticky Main Header — Distinct Glassy Member Navigation After Login */}
       <header
         ref={navRef}
-        className={`sticky top-0 z-40 transition-all duration-300 no-print ${
+        className={`sticky top-0 z-40 transition-colors duration-200 no-print ${
           user ? 'glass-nav-auth' : 'glass-nav'
-        } ${scrolled ? 'py-2.5' : 'py-3.5'}`}
+        } ${scrolled ? 'py-2' : 'py-3'}`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
           <Link
             to={user ? '/dashboard' : '/'}
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            onClick={() => window.scrollTo({ top: 0 })}
             className="flex items-center gap-3 min-w-0 group"
           >
-            <span className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-temple-gold text-temple-on-gold shrink-0 shadow-lg shadow-temple-gold/25 group-hover:scale-105 transition-transform">
-              <span className="material-symbols-outlined text-2xl" aria-hidden="true">temple_hindu</span>
-            </span>
+            <TempleLogo size="md" className="group-hover:scale-105 transition-transform" />
             <div className="flex flex-col min-w-0">
               <span className="font-headline text-lg sm:text-[21px] font-bold text-temple-text leading-tight truncate group-hover:text-temple-gold-bright transition-colors">
                 {t.brandTitle}
@@ -463,9 +475,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <span className="inline-flex items-center justify-center w-10 h-10 rounded-md bg-temple-gold text-temple-on-gold">
-                <span className="material-symbols-outlined text-2xl" aria-hidden="true">temple_hindu</span>
-              </span>
+              <TempleLogo size="md" />
               <div>
                 <p className="font-headline text-xl font-bold text-temple-text leading-tight">Yadagirigutta</p>
                 <p className="text-[11px] uppercase tracking-widest text-temple-gold">Devasthanam • Telangana</p>
@@ -486,7 +496,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <li><Link to="/darshan" className="hover:text-temple-gold transition-colors">Special &amp; VIP Break Darshan</Link></li>
               <li><Link to="/sevas" className="hover:text-temple-gold transition-colors">Arjitha Sevas &amp; Schedules</Link></li>
               <li><Link to="/accommodation" className="hover:text-temple-gold transition-colors">Rooms &amp; Cottages Booking</Link></li>
-              <li><Link to="/ehundi" className="hover:text-temple-gold transition-colors">e-Hundi &amp; Nitya Annadanam</Link></li>
+              <li><Link to="/ehundi?fund=ehundi" className="hover:text-temple-gold transition-colors">e-Hundi &amp; Nitya Annadanam</Link></li>
               <li><Link to={user ? '/dashboard' : '/account'} className="hover:text-temple-gold transition-colors">{user ? 'My Dashboard' : 'Devotee Account & e-Passes'}</Link></li>
             </ul>
           </div>
@@ -524,9 +534,9 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           </div>
         </div>
         <div className="border-t border-temple-outline-dim/60 py-5 px-4 sm:px-6">
-          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-temple-muted/80">
-            <p>© 2026 Sri Lakshmi Narasimha Swamy Devasthanam Portal • Built with React, GSAP &amp; AWS Amplify</p>
-            <p>Temple photographs via Wikimedia Commons (CC BY / CC BY-SA) • Official schedules referenced from Yadagirigutta Devasthanam portal.</p>
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-temple-muted">
+            <p>© 2026 Sri Lakshmi Narasimha Swamy Devasthanam Portal • React, GSAP &amp; AWS Amplify Gen 2</p>
+            <p>Telangana State Emblem (CC0) &amp; Wikimedia Commons photos • Schedules referenced from Yadagirigutta Devasthanam.</p>
           </div>
         </div>
       </footer>

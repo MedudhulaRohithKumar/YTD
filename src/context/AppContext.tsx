@@ -49,10 +49,15 @@ export interface BookingApiMeta {
   idLast4?: string;
 }
 
+export type ThemeMode = 'dark' | 'light';
+
 interface AppContextValue {
   lang: LangCode;
   setLang: (lang: LangCode) => void;
   t: Translations;
+  theme: ThemeMode;
+  setTheme: (theme: ThemeMode) => void;
+  toggleTheme: () => void;
   user: DevoteeUser | null;
   login: (user: DevoteeUser) => void;
   logout: () => void;
@@ -101,6 +106,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return saved && TRANSLATIONS[saved] ? saved : 'en';
   });
 
+  const [theme, setThemeState] = useState<ThemeMode>(() => {
+    const saved = localStorage.getItem('ygd_theme');
+    return saved === 'light' ? 'light' : 'dark';
+  });
+
   const [user, setUser] = useState<DevoteeUser | null>(() => {
     try {
       const saved = localStorage.getItem('ygd_user');
@@ -127,9 +137,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     document.documentElement.lang = next;
   };
 
+  const applyTheme = (next: ThemeMode) => {
+    setThemeState(next);
+    localStorage.setItem('ygd_theme', next);
+    document.documentElement.setAttribute('data-theme', next);
+    document.documentElement.classList.toggle('light', next === 'light');
+    window.dispatchEvent(new Event('themechange'));
+  };
+
+  const toggleTheme = () => {
+    applyTheme(theme === 'dark' ? 'light' : 'dark');
+  };
+
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.classList.toggle('light', theme === 'light');
+  }, [theme]);
 
   useEffect(() => {
     if (!isApiConfigured || !user || !getAuthToken()) return;
@@ -263,6 +290,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         lang,
         setLang,
         t: TRANSLATIONS[lang],
+        theme,
+        setTheme: applyTheme,
+        toggleTheme,
         user,
         login,
         logout,

@@ -21,15 +21,15 @@ export const TendersPage: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-10">
-      <div className="relative rounded-2xl overflow-hidden border gold-ceremonial-border">
-        <img src={TEMPLE_IMAGES.dhwajaStambham} alt="Devasthanam courtyard" className="w-full h-48 sm:h-56 object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-temple-inverse/95 via-temple-inverse/82 to-transparent flex items-center">
+      <div className="relative rounded-2xl overflow-hidden border gold-ceremonial-border bg-[#040a1a]">
+        <img src={TEMPLE_IMAGES.dhwajaStambham} alt="Devasthanam courtyard" decoding="async" className="w-full h-48 sm:h-56 object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#040a1a]/92 via-[#040a1a]/78 to-transparent flex items-center">
           <div className="p-6 sm:p-10 max-w-2xl space-y-2">
-            <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Endowments Department Notices</p>
-            <h1 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text gold-sheen-text">
+            <p className="text-xs font-mono uppercase tracking-[0.22em] photo-overlay-gold">Endowments Department Notices</p>
+            <h1 className="font-headline text-3xl sm:text-5xl font-bold photo-overlay-text">
               Tenders &amp; Notifications
             </h1>
-            <p className="text-sm text-temple-muted">
+            <p className="text-sm photo-overlay-muted">
               Official e-Procurement notices, Kalyana Katta auctions, supply tenders, and pilgrim advisories.
             </p>
           </div>
