@@ -80,7 +80,7 @@ export const AccommodationPage: React.FC = () => {
           { label: 'Tariff Range', value: '₹50 – ₹2,000', sub: 'Per 24-hour allotment' },
           { label: 'Security & Water', value: '24 × 7', sub: 'CCTV • SPF Patrol • RO' },
         ].map((st) => (
-          <div key={st.label} className="rounded-xl p-4 bg-temple-low/75 border border-temple-outline-dim">
+          <div key={st.label} className="rounded-xl p-4 glass-panel">
             <p className="text-[11px] uppercase tracking-widest text-temple-muted">{st.label}</p>
             <p className="font-mono text-2xl font-bold text-temple-gold-bright mt-1 tabular-nums">{st.value}</p>
             <p className="text-xs text-temple-muted mt-0.5">{st.sub}</p>
@@ -89,7 +89,7 @@ export const AccommodationPage: React.FC = () => {
       </div>
 
       {/* Filter Tabs */}
-      <div className="inline-flex p-1 rounded-lg bg-temple-lowest border border-temple-outline-dim">
+      <div className="inline-flex p-1 rounded-lg glass-panel">
         {(['All', 'Uphill', 'Downhill'] as const).map((loc) => (
           <button
             key={loc}
@@ -109,12 +109,12 @@ export const AccommodationPage: React.FC = () => {
         {filtered.map((block) => (
           <article
             key={block.id}
-            className="rounded-xl overflow-hidden border border-temple-outline-dim bg-temple-low/70 hover:border-temple-gold/60 transition-all flex flex-col"
+            className="rounded-xl overflow-hidden glass-card flex flex-col"
           >
             <div className="relative h-44 overflow-hidden">
               <img src={block.image} alt={block.name} loading="lazy" className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-temple-low via-transparent to-transparent" />
-              <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-temple-inverse/85 border border-temple-gold/40 text-[11px] font-semibold text-temple-gold-bright">
+              <div className="absolute inset-0 bg-gradient-to-t from-temple-low/90 via-transparent to-transparent" />
+              <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-temple-inverse/80 backdrop-blur-sm border border-temple-gold/40 text-[11px] font-semibold text-temple-gold-bright">
                 {block.location} • {block.acType}
               </span>
             </div>
@@ -140,7 +140,7 @@ export const AccommodationPage: React.FC = () => {
                 </p>
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {block.amenities.map((a) => (
-                    <span key={a} className="px-2 py-0.5 rounded bg-temple-container text-[11px] text-temple-muted">
+                    <span key={a} className="px-2 py-0.5 rounded bg-temple-container/75 text-[11px] text-temple-muted">
                       {a}
                     </span>
                   ))}
@@ -178,7 +178,7 @@ export const AccommodationPage: React.FC = () => {
                   value={checkIn}
                   onChange={(e) => setCheckIn(e.target.value)}
                   required
-                  className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="w-full rounded-lg glass-input px-3 py-2.5 text-temple-text"
                 />
               </label>
               <label className="block space-y-1 text-sm">
@@ -186,7 +186,7 @@ export const AccommodationPage: React.FC = () => {
                 <select
                   value={nights}
                   onChange={(e) => setNights(Number(e.target.value))}
-                  className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="w-full rounded-lg glass-input px-3 py-2.5 text-temple-text"
                 >
                   {[1, 2, 3].map((n) => (
                     <option key={n} value={n}>{n} {n === 1 ? 'Night' : 'Nights'}</option>
@@ -198,7 +198,7 @@ export const AccommodationPage: React.FC = () => {
                 <select
                   value={tier}
                   onChange={(e) => setTier(e.target.value as 'Non-AC' | 'AC')}
-                  className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="w-full rounded-lg glass-input px-3 py-2.5 text-temple-text"
                 >
                   <option value="Non-AC">Standard Non-AC (₹{selected.priceMin}/night)</option>
                   {(selected.acCount > 0 || selected.acType === 'AC' || selected.priceMax > selected.priceMin) && (
@@ -214,11 +214,11 @@ export const AccommodationPage: React.FC = () => {
                   onChange={(e) => setGuestName(e.target.value)}
                   required
                   placeholder="Full name as on ID"
-                  className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="w-full rounded-lg glass-input px-3 py-2.5 text-temple-text"
                 />
               </label>
             </div>
-            <div className="p-4 rounded-xl bg-temple-inverse/80 border border-temple-gold/35 flex items-center justify-between">
+            <div className="p-4 rounded-xl glass-card border-temple-gold/35 flex items-center justify-between">
               <div className="text-xs text-temple-muted">
                 <p className="font-semibold text-temple-text flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5 text-success" /> Demo Allotment Preview</p>
                 <p>₹{ratePerNight} × {nights} night(s)</p>

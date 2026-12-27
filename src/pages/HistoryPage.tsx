@@ -70,15 +70,11 @@ export const HistoryPage: React.FC = () => {
           {ARCHITECTURE_PILLARS.map((p, i) => (
             <article
               key={p.title}
-              className="rounded-2xl overflow-hidden border gold-ceremonial-border shadow-2xl shadow-black/75 grid grid-cols-1 lg:grid-cols-12"
-              style={{
-                background:
-                  'linear-gradient(135deg, rgba(14, 34, 82, 0.98) 0%, rgba(5, 14, 36, 0.99) 100%)',
-              }}
+              className="rounded-2xl overflow-hidden glass-stack-card grid grid-cols-1 lg:grid-cols-12"
             >
               <div className="lg:col-span-5 relative h-56 sm:h-72 lg:h-[320px] overflow-hidden">
                 <img src={PILLAR_IMAGES[i]} alt={p.title} className="w-full h-full object-cover" />
-                <span className="absolute top-4 left-4 font-mono text-xs font-bold px-2.5 py-1 rounded bg-temple-inverse/90 border border-temple-gold/45 text-temple-gold-bright">
+                <span className="absolute top-4 left-4 font-mono text-xs font-bold px-2.5 py-1 rounded bg-temple-inverse/80 backdrop-blur-sm border border-temple-gold/45 text-temple-gold-bright">
                   Pillar 0{i + 1} / 04
                 </span>
               </div>
@@ -95,7 +91,7 @@ export const HistoryPage: React.FC = () => {
       </section>
 
       {/* 2. Interactive Seven Gopurams Explorer */}
-      <section className="rounded-2xl border gold-ceremonial-border surface-glass p-6 sm:p-8 space-y-6">
+      <section className="rounded-2xl glass-panel border gold-ceremonial-border p-6 sm:p-8 space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold flex items-center gap-1.5">
@@ -119,8 +115,8 @@ export const HistoryPage: React.FC = () => {
                 onClick={() => setSelectedGopuram(g.id)}
                 className={`w-full text-left px-4 py-3 rounded-xl border transition-all flex items-center justify-between gap-3 cursor-pointer ${
                   selectedGopuram === g.id
-                    ? 'bg-temple-gold text-temple-on-gold border-temple-gold font-semibold'
-                    : 'bg-temple-inverse/70 border-temple-outline-dim text-temple-text hover:border-temple-gold/55'
+                    ? 'bg-temple-gold text-temple-on-gold border-temple-gold font-semibold shadow-lg shadow-temple-gold/15'
+                    : 'glass-card text-temple-text'
                 }`}
               >
                 <span className="text-sm font-semibold">{g.name}</span>
@@ -131,7 +127,7 @@ export const HistoryPage: React.FC = () => {
             ))}
           </div>
 
-          <div className="lg:col-span-7 rounded-xl border border-temple-outline-dim bg-temple-inverse/75 overflow-hidden flex flex-col">
+          <div className="lg:col-span-7 rounded-xl glass-card overflow-hidden flex flex-col">
             <img
               src={
                 selectedGopuram === 'swarna-vimana'
@@ -146,14 +142,14 @@ export const HistoryPage: React.FC = () => {
             <div className="p-5 space-y-3">
               <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
                 <span className="px-2.5 py-0.5 rounded bg-temple-gold/20 text-temple-gold-bright">{activeGopuram.direction}</span>
-                <span className="px-2.5 py-0.5 rounded bg-temple-container text-temple-muted">{activeGopuram.tiers}</span>
-                <span className="px-2.5 py-0.5 rounded bg-temple-container text-temple-text font-bold">
+                <span className="px-2.5 py-0.5 rounded bg-temple-container/75 text-temple-muted">{activeGopuram.tiers}</span>
+                <span className="px-2.5 py-0.5 rounded bg-temple-container/75 text-temple-text font-bold">
                   Height: {activeGopuram.heightFt}
                 </span>
               </div>
               <h3 className="font-headline text-2xl sm:text-3xl font-bold text-temple-gold-bright">{activeGopuram.name}</h3>
               <p className="text-sm text-temple-text leading-relaxed">{activeGopuram.role}</p>
-              <p className="text-xs text-temple-muted leading-relaxed pt-2 border-t border-temple-outline-dim">
+              <p className="text-xs text-temple-muted leading-relaxed pt-2 border-t border-temple-outline-dim/60">
                 <strong className="text-temple-gold">Sculptural highlights:</strong> {activeGopuram.highlights}
               </p>
             </div>
@@ -179,11 +175,7 @@ export const HistoryPage: React.FC = () => {
           {CRAFT_TRADITIONS.map((c, i) => (
             <article
               key={c.dynasty}
-              className="rounded-2xl overflow-hidden border gold-ceremonial-border shadow-2xl shadow-black/75 grid grid-cols-1 lg:grid-cols-12"
-              style={{
-                background:
-                  'linear-gradient(135deg, rgba(19, 43, 99, 0.98) 0%, rgba(4, 10, 26, 0.99) 100%)',
-              }}
+              className="rounded-2xl overflow-hidden glass-stack-card grid grid-cols-1 lg:grid-cols-12"
             >
               <div className={`lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center gap-4 ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
                 <div className="flex flex-wrap items-center gap-3">
@@ -194,7 +186,7 @@ export const HistoryPage: React.FC = () => {
                 </div>
                 <h3 className="font-headline text-3xl sm:text-4xl font-bold text-temple-gold-bright">{c.dynasty}</h3>
                 <p className="text-sm sm:text-base text-temple-muted leading-relaxed">{c.influence}</p>
-                <ul className="space-y-2 pt-3 border-t border-temple-outline-dim text-sm text-temple-text/95">
+                <ul className="space-y-2 pt-3 border-t border-temple-outline-dim/60 text-sm text-temple-text/95">
                   {c.elements.map((el) => (
                     <li key={el} className="flex items-center gap-2.5">
                       <ShieldCheck className="w-4 h-4 text-temple-gold shrink-0" />
@@ -223,11 +215,11 @@ export const HistoryPage: React.FC = () => {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {MASTER_PLAN_ZONES.map((z) => (
-            <div key={z.zone} className="rounded-xl p-5 bg-temple-lowest/85 border border-temple-outline-dim space-y-2">
+            <div key={z.zone} className="rounded-xl p-5 glass-card space-y-2">
               <p className="font-mono text-xs text-temple-gold">{z.area}</p>
               <h3 className="font-headline text-xl font-bold text-temple-text">{z.zone}</h3>
               <p className="text-xs text-temple-muted leading-relaxed">{z.purpose}</p>
-              <p className="text-[11px] font-mono text-success pt-2 border-t border-temple-outline-dim">{z.capacity}</p>
+              <p className="text-[11px] font-mono text-success pt-2 border-t border-temple-outline-dim/60">{z.capacity}</p>
             </div>
           ))}
         </div>
@@ -246,15 +238,11 @@ export const HistoryPage: React.FC = () => {
           {HISTORY_MILESTONES.map((m, idx) => (
             <article
               key={m.era}
-              className="rounded-2xl overflow-hidden border gold-ceremonial-border shadow-2xl shadow-black/75 grid grid-cols-1 lg:grid-cols-12"
-              style={{
-                background:
-                  'linear-gradient(135deg, rgba(14, 34, 82, 0.98) 0%, rgba(4, 10, 26, 0.99) 100%)',
-              }}
+              className="rounded-2xl overflow-hidden glass-stack-card grid grid-cols-1 lg:grid-cols-12"
             >
               <div className="lg:col-span-5 relative h-56 sm:h-72 lg:h-[310px] overflow-hidden">
                 <img src={m.image} alt={m.title} loading="lazy" className="w-full h-full object-cover" />
-                <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-temple-inverse/90 border border-temple-gold/45 text-temple-gold-bright font-mono text-xs font-semibold">
+                <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-temple-inverse/80 backdrop-blur-sm border border-temple-gold/45 text-temple-gold-bright font-mono text-xs font-semibold">
                   <Landmark className="w-3.5 h-3.5" /> {m.era}
                 </span>
               </div>
@@ -279,14 +267,14 @@ export const HistoryPage: React.FC = () => {
           <h2 className="font-headline text-3xl sm:text-4xl font-bold text-temple-text">Old Heritage &amp; Rebuilt Yadadri</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <figure className="rounded-xl overflow-hidden border border-temple-outline-dim bg-temple-lowest">
+          <figure className="rounded-xl overflow-hidden glass-card">
             <img src={TEMPLE_IMAGES.heritageGopuram} alt="Historic painted Yadagirigutta gopuram" className="w-full h-64 object-cover" />
             <figcaption className="p-4">
               <p className="font-headline text-xl font-bold text-temple-text">Historic Polychrome Shrine</p>
               <p className="text-xs text-temple-muted mt-1">Beloved earlier hilltop gopuram worshipped by generations before the 2016 redevelopment.</p>
             </figcaption>
           </figure>
-          <figure className="rounded-xl overflow-hidden border gold-ceremonial-border bg-temple-lowest">
+          <figure className="rounded-xl overflow-hidden glass-card border gold-ceremonial-border">
             <img src={TEMPLE_IMAGES.maharajaGopuram} alt="Rebuilt Krishna Sila Yadadri Maharaja Gopuram" className="w-full h-64 object-cover" />
             <figcaption className="p-4">
               <p className="font-headline text-xl font-bold text-temple-gold-bright">Rebuilt Krishna Sila Complex (2022)</p>
@@ -297,18 +285,18 @@ export const HistoryPage: React.FC = () => {
       </section>
 
       {/* Five Forms Summary */}
-      <section className="rounded-2xl p-6 sm:p-8 border gold-ceremonial-border surface-glass space-y-6">
+      <section className="rounded-2xl p-6 sm:p-8 glass-panel border gold-ceremonial-border space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="font-headline text-2xl sm:text-3xl font-bold text-temple-gold-bright flex items-center gap-2">
             <Sparkles className="w-6 h-6" /> Pancha Narasimha Forms
           </h2>
-          <Link to="/darshan" className="inline-flex items-center gap-2 px-4 py-2 rounded bg-temple-gold text-temple-on-gold font-semibold text-sm">
+          <Link to="/darshan" className="inline-flex items-center gap-2 px-4 py-2 rounded bg-temple-gold text-temple-on-gold font-semibold text-sm hover:bg-temple-gold-bright transition-colors">
             Book Darshan <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {SACRED_FORMS.map((f) => (
-            <div key={f.id} className="rounded-xl p-4 bg-temple-inverse/70 border border-temple-outline-dim space-y-1.5">
+            <div key={f.id} className="rounded-xl p-4 glass-card space-y-1.5">
               <span className="w-2.5 h-2.5 rounded-full block" style={{ backgroundColor: f.accent }} />
               <p className="font-headline text-lg font-bold text-temple-text leading-snug">{f.name}</p>
               <p className="text-[11px] text-temple-gold">{f.epithet}</p>

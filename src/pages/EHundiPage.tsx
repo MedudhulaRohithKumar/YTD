@@ -98,12 +98,12 @@ export const EHundiPage: React.FC = () => {
               }}
               className={`w-full text-left p-5 rounded-xl border transition-all cursor-pointer ${
                 fundId === f.id
-                  ? 'bg-temple-low border-temple-gold shadow-lg shadow-temple-gold/15'
-                  : 'bg-temple-lowest/80 border-temple-outline-dim hover:border-temple-gold/50'
+                  ? 'glass-panel border-temple-gold shadow-lg shadow-temple-gold/15'
+                  : 'glass-card'
               }`}
             >
               <div className="flex items-center gap-3 mb-1.5">
-                <span className={`w-9 h-9 rounded-lg flex items-center justify-center ${fundId === f.id ? 'bg-temple-gold text-temple-on-gold' : 'bg-temple-container text-temple-crimson-soft'}`}>
+                <span className={`w-9 h-9 rounded-lg flex items-center justify-center ${fundId === f.id ? 'bg-temple-gold text-temple-on-gold' : 'bg-temple-container/80 text-temple-crimson-soft'}`}>
                   {f.id === 'annadanam' ? <Flame className="w-5 h-5" /> : <Heart className="w-5 h-5" />}
                 </span>
                 <h2 className="font-headline text-2xl font-bold text-temple-text">{f.name}</h2>
@@ -114,7 +114,7 @@ export const EHundiPage: React.FC = () => {
         </div>
 
         {/* Offering Form */}
-        <form onSubmit={handleDonate} className="lg:col-span-7 rounded-2xl border gold-ceremonial-border surface-glass p-6 sm:p-8 space-y-6">
+        <form onSubmit={handleDonate} className="lg:col-span-7 rounded-2xl glass-panel border gold-ceremonial-border p-6 sm:p-8 space-y-6">
           <div>
             <p className="text-xs font-mono uppercase tracking-widest text-temple-gold">Selected Scheme</p>
             <h2 className="font-headline text-3xl font-bold text-temple-gold-bright mt-1">{activeFund.name}</h2>
@@ -131,7 +131,7 @@ export const EHundiPage: React.FC = () => {
                   className={`py-2.5 rounded-lg font-mono text-sm font-bold border transition-colors cursor-pointer tabular-nums ${
                     amount === val
                       ? 'bg-temple-gold text-temple-on-gold border-temple-gold'
-                      : 'bg-temple-inverse border-temple-outline-dim text-temple-text hover:border-temple-gold'
+                      : 'glass-input text-temple-text hover:border-temple-gold'
                   }`}
                 >
                   ₹{val.toLocaleString('en-IN')}
@@ -145,7 +145,7 @@ export const EHundiPage: React.FC = () => {
                 min={11}
                 value={amount}
                 onChange={(e) => setAmount(Math.max(0, Number(e.target.value)))}
-                className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-4 py-2.5 font-mono text-lg text-temple-gold-bright focus:border-temple-gold focus:outline-none"
+                className="w-full rounded-lg glass-input px-4 py-2.5 font-mono text-lg text-temple-gold-bright"
               />
             </label>
           </div>
@@ -170,7 +170,7 @@ export const EHundiPage: React.FC = () => {
                   onChange={(e) => setDonorName(e.target.value)}
                   required={!anonymous}
                   placeholder="Full name"
-                  className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3.5 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="w-full rounded-lg glass-input px-3.5 py-2.5 text-temple-text"
                 />
               </label>
               <label className="block space-y-1 text-sm">
@@ -180,7 +180,7 @@ export const EHundiPage: React.FC = () => {
                   value={gotram}
                   onChange={(e) => setGotram(e.target.value)}
                   placeholder="e.g. Kashyapa"
-                  className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3.5 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="w-full rounded-lg glass-input px-3.5 py-2.5 text-temple-text"
                 />
               </label>
               <label className="block space-y-1 text-sm sm:col-span-2">
@@ -190,7 +190,7 @@ export const EHundiPage: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="devotee@example.com"
-                  className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3.5 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="w-full rounded-lg glass-input px-3.5 py-2.5 text-temple-text"
                 />
               </label>
             </div>

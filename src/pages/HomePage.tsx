@@ -232,11 +232,11 @@ export const HomePage: React.FC = () => {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 w-full">
           <div className="max-w-3xl space-y-6">
             <div className="hero-badge flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-temple-inverse/80 backdrop-blur border border-temple-gold/45 text-xs font-semibold text-temple-gold-bright uppercase tracking-wider">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card border border-temple-gold/45 text-xs font-semibold text-temple-gold-bright uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5" />
                 {t.heroEyebrow}
               </span>
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-temple-low/90 border border-temple-outline-dim text-xs font-mono">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card text-xs font-mono">
                 <span className={`w-2 h-2 rounded-full ${live.isOpen ? 'bg-success pulse-dot' : 'bg-warning'}`} />
                 <span>{live.isOpen ? live.label : t.sanctumResting}</span>
               </span>
@@ -264,13 +264,13 @@ export const HomePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => scrollToSection('heritage')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md border border-temple-gold/55 bg-temple-inverse/65 backdrop-blur text-temple-gold-bright font-semibold text-sm sm:text-base hover:bg-temple-gold/15 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md glass-card border-temple-gold/50 text-temple-gold-bright font-semibold text-sm sm:text-base cursor-pointer"
               >
                 <span>{t.heroSecondary}</span>
               </button>
               <Link
                 to="/timings"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-md border border-temple-outline-dim bg-temple-low/75 backdrop-blur text-temple-text font-semibold text-sm hover:border-temple-gold hover:text-temple-gold-bright transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-md glass-card text-temple-text font-semibold text-sm hover:text-temple-gold-bright"
               >
                 <Clock className="w-4 h-4 text-temple-gold" />
                 <span>Timings</span>
@@ -286,7 +286,7 @@ export const HomePage: React.FC = () => {
               { k: 'Architecture', v: '7 Gopurams', s: '83 ft Maharaja Tower • Zero steel', cls: 'text-temple-text' },
               { k: 'Pilgrim Capacity', v: '481 Rooms', s: '294 Uphill • 187 Downhill', cls: 'text-temple-text' },
             ].map((m) => (
-              <div key={m.k} className="rounded-xl p-4 surface-glass border gold-ceremonial-border">
+              <div key={m.k} className="rounded-xl p-4 glass-panel border gold-ceremonial-border">
                 <p className="text-[11px] uppercase tracking-widest text-temple-muted">{m.k}</p>
                 <p className={`font-mono text-xl font-bold mt-1 tabular-nums ${m.cls}`}>{m.v}</p>
                 <p className="text-xs text-temple-muted mt-0.5 truncate">{m.s}</p>
@@ -297,7 +297,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ==================== HORIZONTAL ANNOUNCEMENT TICKER ==================== */}
-      <div className="bg-temple-inverse border-y border-temple-gold/25 overflow-hidden relative">
+      <div className="glass-nav border-y border-temple-gold/25 overflow-hidden relative">
         <div className="max-w-7xl mx-auto flex items-center">
           <div className="shrink-0 z-10 bg-temple-gold text-temple-on-gold px-4 py-2.5 text-[11px] font-bold uppercase tracking-widest flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5" />
@@ -317,7 +317,7 @@ export const HomePage: React.FC = () => {
             type="button"
             onClick={() => setTickerPaused((p) => !p)}
             aria-label={tickerPaused ? 'Resume announcements ticker' : 'Pause announcements ticker'}
-            className="shrink-0 z-10 bg-temple-inverse border-l border-temple-outline-dim px-3.5 py-2.5 text-temple-gold hover:bg-temple-low cursor-pointer"
+            className="shrink-0 z-10 glass-panel border-l border-temple-outline-dim px-3.5 py-2.5 text-temple-gold hover:text-temple-gold-bright cursor-pointer"
           >
             {tickerPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
           </button>
@@ -338,9 +338,9 @@ export const HomePage: React.FC = () => {
             <Link
               key={svc.label}
               to={svc.to}
-              className="gsap-card group rounded-xl p-4 bg-temple-low/90 border border-temple-outline-dim hover:border-temple-gold/65 hover:-translate-y-1 transition-all duration-200 flex flex-col gap-2"
+              className="gsap-card group rounded-xl p-4 glass-card hover:-translate-y-1 transition-all duration-200 flex flex-col gap-2"
             >
-              <span className={`inline-flex items-center justify-center w-9 h-9 rounded-lg bg-temple-container ${svc.color}`}>
+              <span className={`inline-flex items-center justify-center w-9 h-9 rounded-lg bg-temple-container/75 border border-temple-outline-dim/60 ${svc.color}`}>
                 <svc.icon className="w-4 h-4" />
               </span>
               <span className="font-semibold text-sm text-temple-text group-hover:text-temple-gold-bright transition-colors">
@@ -356,7 +356,7 @@ export const HomePage: React.FC = () => {
       <section
         id="journey"
         ref={journeyPinRef}
-        className="mt-20 py-12 bg-temple-inverse/70 border-y border-temple-gold/25 overflow-hidden"
+        className="mt-20 py-12 bg-temple-inverse/35 backdrop-blur-sm border-y border-temple-gold/20 overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1.5">
@@ -468,11 +468,7 @@ export const HomePage: React.FC = () => {
             return (
               <article
                 key={form.id}
-                className="rounded-2xl overflow-hidden border gold-ceremonial-border shadow-2xl shadow-black/75 grid grid-cols-1 lg:grid-cols-12"
-                style={{
-                  background:
-                    'linear-gradient(135deg, rgba(14, 34, 82, 0.98) 0%, rgba(5, 14, 36, 0.99) 100%)',
-                }}
+                className="rounded-2xl overflow-hidden glass-stack-card grid grid-cols-1 lg:grid-cols-12"
               >
                 <div className="lg:col-span-5 relative h-60 sm:h-72 lg:h-[340px] overflow-hidden">
                   <img
@@ -482,7 +478,7 @@ export const HomePage: React.FC = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-temple-lowest/75 hidden lg:block" />
                   <div className="absolute inset-0 bg-gradient-to-t from-temple-lowest via-transparent to-transparent lg:hidden" />
-                  <span className="absolute top-4 left-4 font-mono text-xs font-bold px-2.5 py-1 rounded bg-temple-inverse/90 border border-temple-gold/45 text-temple-gold-bright">
+                  <span className="absolute top-4 left-4 font-mono text-xs font-bold px-2.5 py-1 rounded bg-temple-inverse/80 backdrop-blur-sm border border-temple-gold/45 text-temple-gold-bright">
                     0{idx + 1} / 05
                   </span>
                 </div>
@@ -509,7 +505,7 @@ export const HomePage: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-temple-outline-dim text-sm">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-temple-outline-dim/60 text-sm">
                     <div>
                       <p className="text-[11px] uppercase tracking-widest text-temple-gold">Spiritual Aspect</p>
                       <p className="font-semibold text-temple-text mt-0.5">{form.aspect}</p>
@@ -547,7 +543,7 @@ export const HomePage: React.FC = () => {
             <p className="text-sm sm:text-base text-temple-muted">{t.sectionTimingsSub}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex p-1 rounded-lg bg-temple-lowest border border-temple-outline-dim">
+            <div className="inline-flex p-1 rounded-lg glass-panel">
               {(['all', 'morning', 'afternoon', 'evening'] as const).map((p) => (
                 <button
                   key={p}
@@ -579,14 +575,14 @@ export const HomePage: React.FC = () => {
                 key={item.id}
                 className={`gsap-card rounded-xl p-5 border transition-all duration-200 flex flex-col gap-3 ${
                   isLive
-                    ? 'bg-temple-high/80 border-temple-gold shadow-lg shadow-temple-gold/15'
+                    ? 'glass-panel border-temple-gold shadow-lg shadow-temple-gold/15'
                     : item.tag === 'Break'
-                    ? 'bg-temple-crimson/10 border-temple-crimson-soft/40'
-                    : 'bg-temple-low/75 border-temple-outline-dim hover:border-temple-gold/45'
+                    ? 'glass-card border-temple-crimson-soft/45'
+                    : 'glass-card'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-temple-inverse/80 text-temple-gold">
+                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-temple-inverse/70 text-temple-gold">
                     <span className="material-symbols-outlined text-lg" aria-hidden="true">{item.icon}</span>
                   </span>
                   <span
@@ -597,7 +593,7 @@ export const HomePage: React.FC = () => {
                         ? 'bg-temple-gold/20 text-temple-gold-bright'
                         : item.tag === 'Break'
                         ? 'bg-temple-crimson/30 text-temple-crimson-soft'
-                        : 'bg-temple-container text-temple-muted'
+                        : 'bg-temple-container/80 text-temple-muted'
                     }`}
                   >
                     {isLive ? 'Happening Now' : item.tag}
@@ -624,7 +620,7 @@ export const HomePage: React.FC = () => {
           alt="Dhwaja Stambham and Swarna Vimana at dusk"
           className="banner-parallax-img absolute inset-0 w-full h-[135%] object-cover object-center -top-[10%]"
         />
-        <div className="absolute inset-0 bg-temple-inverse/70" />
+        <div className="absolute inset-0 bg-temple-inverse/68" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-4">
           <p className="text-xs font-mono uppercase tracking-[0.26em] text-temple-gold">Krishna Sila Craftsmanship</p>
           <blockquote className="font-headline italic text-2xl sm:text-4xl font-semibold text-temple-text gold-sheen-text leading-snug">
@@ -632,7 +628,7 @@ export const HomePage: React.FC = () => {
           </blockquote>
           <Link
             to="/history"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-md border border-temple-gold/55 text-temple-gold-bright text-sm font-semibold hover:bg-temple-gold/15 transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-md glass-card border-temple-gold/55 text-temple-gold-bright text-sm font-semibold"
           >
             <span>Explore Full Architecture Deep-Dive</span>
             <ArrowRight className="w-4 h-4" />
@@ -703,7 +699,7 @@ export const HomePage: React.FC = () => {
               {t.sectionFestivalsTitle}
             </h2>
           </div>
-          <div className="inline-flex p-1 rounded-lg bg-temple-lowest border border-temple-outline-dim self-start">
+          <div className="inline-flex p-1 rounded-lg glass-panel self-start">
             {(['All', 'Major', 'Monthly', 'Seasonal'] as const).map((cat) => (
               <button
                 key={cat}
@@ -723,15 +719,11 @@ export const HomePage: React.FC = () => {
           {filteredFestivals.map((fest, i) => (
             <article
               key={fest.id}
-              className="rounded-2xl overflow-hidden border gold-ceremonial-border shadow-2xl shadow-black/75 grid grid-cols-1 md:grid-cols-12"
-              style={{
-                background:
-                  'linear-gradient(135deg, rgba(19, 43, 99, 0.98) 0%, rgba(5, 14, 36, 0.99) 100%)',
-              }}
+              className="rounded-2xl overflow-hidden glass-stack-card grid grid-cols-1 md:grid-cols-12"
             >
               <div className="md:col-span-5 relative h-52 md:h-[260px] overflow-hidden">
                 <img src={fest.image} alt={fest.name} loading="lazy" className="w-full h-full object-cover" />
-                <span className="absolute top-4 left-4 px-2.5 py-1 rounded bg-temple-inverse/90 border border-temple-gold/45 text-[11px] font-semibold text-temple-gold-bright">
+                <span className="absolute top-4 left-4 px-2.5 py-1 rounded bg-temple-inverse/80 backdrop-blur-sm border border-temple-gold/45 text-[11px] font-semibold text-temple-gold-bright">
                   {fest.category} • {String(i + 1).padStart(2, '0')}
                 </span>
               </div>
@@ -763,7 +755,7 @@ export const HomePage: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10 gsap-stagger">
           {TRAVEL_ROUTES.map((r) => (
-            <div key={r.mode} className="gsap-card rounded-xl p-5 border border-temple-outline-dim bg-temple-low/75 space-y-3">
+            <div key={r.mode} className="gsap-card rounded-xl p-5 glass-card space-y-3">
               <div className="flex items-center justify-between">
                 <span className="material-symbols-outlined text-2xl text-temple-gold" aria-hidden="true">{r.icon}</span>
                 <span className="font-mono text-xs text-temple-blue">{r.duration}</span>
@@ -781,7 +773,7 @@ export const HomePage: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 gsap-stagger">
           {NEARBY_STOPS.map((stop) => (
-            <div key={stop.name} className="gsap-card rounded-xl overflow-hidden border border-temple-outline-dim bg-temple-lowest flex flex-col">
+            <div key={stop.name} className="gsap-card rounded-xl overflow-hidden glass-card flex flex-col">
               <img src={stop.image} alt={stop.name} loading="lazy" className="w-full h-40 object-cover" />
               <div className="p-4 space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
@@ -805,7 +797,7 @@ export const HomePage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="rounded-xl p-6 sm:p-8 border border-success/40 bg-success/5 space-y-4">
+          <div className="rounded-xl p-6 sm:p-8 glass-panel border-success/35 space-y-4">
             <h3 className="font-headline text-2xl font-bold text-success flex items-center gap-2">
               <CheckCircle2 className="w-6 h-6" /> Do&apos;s — Welcome Practices
             </h3>
@@ -819,7 +811,7 @@ export const HomePage: React.FC = () => {
             </ul>
           </div>
 
-          <div className="rounded-xl p-6 sm:p-8 border border-temple-crimson-soft/45 bg-temple-crimson/10 space-y-4">
+          <div className="rounded-xl p-6 sm:p-8 glass-panel border-temple-crimson-soft/40 space-y-4">
             <h3 className="font-headline text-2xl font-bold text-temple-crimson-soft flex items-center gap-2">
               <XCircle className="w-6 h-6" /> Don&apos;ts — Kindly Avoid
             </h3>
@@ -837,7 +829,7 @@ export const HomePage: React.FC = () => {
 
       {/* ==================== DEVOTEE REGISTRATION CALLOUT ==================== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-6">
-        <div className="rounded-2xl p-6 sm:p-10 border gold-ceremonial-border surface-glass flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="rounded-2xl p-6 sm:p-10 glass-panel border gold-ceremonial-border flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Devotee Portal</p>
             <h2 className="font-headline text-3xl sm:text-4xl font-bold text-temple-text">
@@ -850,13 +842,13 @@ export const HomePage: React.FC = () => {
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link
               to="/register"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-temple-gold text-temple-on-gold font-bold text-sm hover:bg-temple-gold-bright"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-temple-gold text-temple-on-gold font-bold text-sm hover:bg-temple-gold-bright transition-colors"
             >
               <UserPlus className="w-4 h-4" /> Create Account
             </Link>
             <Link
               to="/account"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-temple-gold/50 text-temple-gold font-semibold text-sm hover:bg-temple-gold/10"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg glass-card border-temple-gold/45 text-temple-gold font-semibold text-sm"
             >
               <span>Devotee Login</span>
             </Link>

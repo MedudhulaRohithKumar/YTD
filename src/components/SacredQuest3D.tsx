@@ -379,7 +379,7 @@ export const SacredQuest3D: React.FC = () => {
               {activeStop.options.map((opt, idx) => {
                 const chosen = selectedOpt === idx;
                 const isAnswer = idx === activeStop.answer;
-                let style = 'border-temple-outline-dim bg-temple-low/60 hover:border-temple-gold/60 text-temple-text';
+                let style = 'glass-card text-temple-text';
                 if (feedback && chosen && isAnswer) {
                   style = 'border-success bg-success/15 text-success';
                 } else if (feedback && chosen && !isAnswer) {

@@ -1,6 +1,20 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ChevronDown, Menu, X, Phone, Clock, User, Heart, ShieldCheck, ExternalLink } from 'lucide-react';
+import {
+  ChevronDown,
+  Menu,
+  X,
+  Phone,
+  Clock,
+  User,
+  Heart,
+  ShieldCheck,
+  ExternalLink,
+  LayoutDashboard,
+  LogOut,
+  Users,
+  Home,
+} from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { LangCode } from '../i18n/translations';
 import { getTempleLiveStatus } from '../data/templeData';
@@ -12,7 +26,7 @@ interface DropdownDef {
 }
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { lang, setLang, t, user, toast } = useApp();
+  const { lang, setLang, t, user, logout, toast } = useApp();
   const location = useLocation();
   const navigate = useNavigate();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -21,7 +35,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const navRef = useRef<HTMLDivElement>(null);
   const live = getTempleLiveStatus();
 
-  const dropdowns: Record<string, DropdownDef> = {
+  const guestDropdowns: Record<string, DropdownDef> = {
     bookings: {
       id: 'bookings',
       label: t.navBookings,
@@ -36,7 +50,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       label: t.navOfferings,
       items: [
         { label: 'E-Donation (E-Hundi)', to: '/ehundi' },
-        { label: 'E-Donation (Annadanam)', to: '/ehundi', hash: 'annadanam' },
+        { label: 'E-Donation (Annadanam)', to: '/ehundi' },
       ],
     },
     heritage: {
@@ -61,8 +75,27 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     },
   };
 
+  const memberLinks = [
+    { label: 'Dashboard', to: '/dashboard', icon: LayoutDashboard },
+    { label: 'Book Darshan', to: '/darshan' },
+    { label: 'Sevas', to: '/sevas' },
+    { label: 'Rooms', to: '/accommodation' },
+    { label: 'Timings', to: '/timings' },
+  ];
+
+  const memberMore: DropdownDef = {
+    id: 'member-more',
+    label: 'Explore',
+    items: [
+      { label: 'Temple Homepage', to: '/' },
+      { label: 'History & Architecture', to: '/history' },
+      { label: 'Divine Idol Darshan', to: '/', hash: 'heritage' },
+      { label: 'Tenders & Notifications', to: '/tenders' },
+    ],
+  };
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 36);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -97,19 +130,22 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     setMobileOpen(false);
     if (hash) {
       if (location.pathname === to) {
-        const el = document.getElementById(hash);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else {
         navigate(to);
-        setTimeout(() => {
-          const el = document.getElementById(hash);
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 120);
+        setTimeout(() => document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
       }
     } else {
       navigate(to);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+  };
+
+  const handleLogout = () => {
+    setOpenMenu(null);
+    setMobileOpen(false);
+    logout();
+    navigate('/');
   };
 
   const renderDropdown = (def: DropdownDef, alignRight = false) => {
@@ -120,7 +156,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           type="button"
           onClick={() => setOpenMenu(isOpen ? null : def.id)}
           aria-expanded={isOpen}
-          className={`inline-flex items-center gap-1 py-2 text-[15px] font-semibold tracking-[0.2px] transition-colors duration-150 cursor-pointer ${
+          className={`inline-flex items-center gap-1 py-2 text-[14px] font-semibold tracking-[0.2px] transition-colors duration-150 cursor-pointer ${
             isOpen ? 'text-temple-gold' : 'text-temple-muted hover:text-temple-gold'
           }`}
         >
@@ -129,14 +165,14 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         </button>
         {isOpen && (
           <div
-            className={`absolute ${alignRight ? 'right-0' : 'left-0'} top-full mt-2 w-64 rounded-lg bg-temple-lowest/98 backdrop-blur-xl border border-temple-gold/30 p-2 shadow-2xl shadow-black/60 z-50`}
+            className={`absolute ${alignRight ? 'right-0' : 'left-0'} top-full mt-2 w-60 rounded-xl glass-panel border gold-ceremonial-border p-1.5 z-50`}
           >
             {def.items.map((item) => (
               <button
                 key={item.label}
                 type="button"
                 onClick={() => handleNavClick(item.to, item.hash)}
-                className="w-full text-left px-3.5 py-2.5 rounded-md text-sm text-temple-text hover:bg-temple-low hover:text-temple-gold transition-colors cursor-pointer"
+                className="w-full text-left px-3.5 py-2.5 rounded-lg text-sm text-temple-text hover:bg-temple-gold/15 hover:text-temple-gold-bright transition-colors cursor-pointer"
               >
                 {item.label}
               </button>
@@ -147,13 +183,29 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     );
   };
 
+  const initials = user
+    ? user.name
+        .split(' ')
+        .map((p) => p[0])
+        .slice(0, 2)
+        .join('')
+        .toUpperCase()
+    : '';
+
   return (
-    <div className="min-h-screen flex flex-col bg-temple-surface text-temple-text">
-      {/* Institutional Utility Strip */}
-      <div className="bg-temple-inverse text-temple-text/90 border-b border-temple-outline-dim/60 no-print">
+    <div className="min-h-screen flex flex-col text-temple-text">
+      {/* Institutional Utility Strip — Adapts for Guest vs Logged-In Devotee */}
+      <div className="bg-temple-inverse/85 backdrop-blur-md text-temple-text/90 border-b border-temple-gold/15 no-print">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            <span className="font-semibold tracking-wide text-temple-gold-bright/95">{t.utilityDept}</span>
+            {user ? (
+              <span className="inline-flex items-center gap-2 font-semibold text-temple-gold-bright">
+                <span className={`w-2 h-2 rounded-full ${live.isOpen ? 'bg-success pulse-dot' : 'bg-warning'}`} />
+                <span>Om Namo Narasimhaya, {user.name.split(' ')[0]} • Devotee Mode</span>
+              </span>
+            ) : (
+              <span className="font-semibold tracking-wide text-temple-gold-bright/95">{t.utilityDept}</span>
+            )}
             <a
               href="tel:+918685236623"
               className="hidden sm:inline-flex items-center gap-1.5 font-mono tabular-nums text-temple-muted hover:text-temple-gold transition-colors"
@@ -165,7 +217,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           <div className="flex flex-wrap items-center gap-3 sm:gap-5">
             <span className="hidden md:inline-flex items-center gap-1.5 font-mono tabular-nums text-temple-muted">
               <Clock className="w-3.5 h-3.5 text-temple-gold" />
-              <span>{t.openHours}</span>
+              <span>{live.isOpen ? `Open Now • ${live.istTime}` : t.openHours}</span>
             </span>
             <div
               className="inline-flex items-center gap-1 lg:border-l lg:border-temple-outline-dim lg:pl-4"
@@ -187,83 +239,158 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 </button>
               ))}
             </div>
-            <div className="inline-flex items-center gap-3">
-              <Link
-                to="/register"
-                className="hidden sm:inline-flex font-semibold text-temple-gold hover:text-temple-gold-bright transition-colors"
+            {user ? (
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-flex items-center gap-1 font-semibold text-temple-crimson-soft hover:underline cursor-pointer"
               >
-                Register
-              </Link>
-              <Link
-                to="/account"
-                className="inline-flex items-center gap-1.5 font-semibold text-temple-text hover:text-temple-gold transition-colors"
-              >
-                <User className="w-3.5 h-3.5 text-temple-gold" />
-                <span>{user ? user.name.split(' ')[0] : t.devoteeLogin}</span>
-              </Link>
-            </div>
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Sign Out</span>
+              </button>
+            ) : (
+              <div className="inline-flex items-center gap-3">
+                <Link to="/register" className="hidden sm:inline-flex font-semibold text-temple-gold hover:text-temple-gold-bright transition-colors">
+                  Register
+                </Link>
+                <Link to="/account" className="inline-flex items-center gap-1.5 font-semibold text-temple-text hover:text-temple-gold transition-colors">
+                  <User className="w-3.5 h-3.5 text-temple-gold" />
+                  <span>{t.devoteeLogin}</span>
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       </div>
 
-      {/* Sticky Main Header */}
+      {/* Sticky Main Header — Distinct Glassy Member Navigation After Login */}
       <header
         ref={navRef}
-        className={`sticky top-0 z-40 transition-all duration-300 border-b no-print ${
-          scrolled
-            ? 'bg-temple-inverse/95 backdrop-blur-xl border-temple-gold/30 py-2.5 shadow-xl shadow-black/40'
-            : 'bg-temple-lowest/95 backdrop-blur-md border-temple-outline-dim py-3.5'
-        }`}
+        className={`sticky top-0 z-40 transition-all duration-300 no-print ${
+          user ? 'glass-nav-auth' : 'glass-nav'
+        } ${scrolled ? 'py-2.5' : 'py-3.5'}`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
-          <Link to="/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-3 min-w-0 group">
-            <span className="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-md bg-temple-gold text-temple-on-gold shrink-0 shadow-lg shadow-temple-gold/20 group-hover:scale-105 transition-transform">
+          <Link
+            to={user ? '/dashboard' : '/'}
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="flex items-center gap-3 min-w-0 group"
+          >
+            <span className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-temple-gold text-temple-on-gold shrink-0 shadow-lg shadow-temple-gold/25 group-hover:scale-105 transition-transform">
               <span className="material-symbols-outlined text-2xl" aria-hidden="true">temple_hindu</span>
             </span>
             <div className="flex flex-col min-w-0">
-              <span className="font-headline text-lg sm:text-[22px] font-bold text-temple-text leading-tight truncate group-hover:text-temple-gold-bright transition-colors">
+              <span className="font-headline text-lg sm:text-[21px] font-bold text-temple-text leading-tight truncate group-hover:text-temple-gold-bright transition-colors">
                 {t.brandTitle}
               </span>
-              <span className="text-[11px] font-semibold text-temple-crimson-soft uppercase tracking-[0.14em] truncate">
-                {t.brandSub}
+              <span className="text-[10px] font-semibold text-temple-crimson-soft uppercase tracking-[0.14em] truncate">
+                {user ? 'Devotee Member Portal' : t.brandSub}
               </span>
             </div>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6">
-            {renderDropdown(dropdowns.bookings)}
-            {renderDropdown(dropdowns.offerings)}
-            <button
-              type="button"
-              onClick={() => handleNavClick('/timings')}
-              className="text-[15px] font-semibold text-temple-muted hover:text-temple-gold transition-colors cursor-pointer"
-            >
-              {t.navTimings}
-            </button>
-            {renderDropdown(dropdowns.heritage)}
-            {renderDropdown(dropdowns.others, true)}
-          </nav>
+          {/* Desktop Navigation — Switches completely after login */}
+          {user ? (
+            <nav aria-label="Member navigation" className="hidden lg:flex items-center gap-1.5">
+              {memberLinks.map((lnk) => {
+                const active = location.pathname === lnk.to;
+                return (
+                  <button
+                    key={lnk.to}
+                    type="button"
+                    onClick={() => handleNavClick(lnk.to)}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[14px] font-semibold transition-all cursor-pointer ${
+                      active
+                        ? 'bg-temple-gold text-temple-on-gold shadow-md shadow-temple-gold/20'
+                        : 'text-temple-muted hover:text-temple-gold-bright hover:bg-white/5'
+                    }`}
+                  >
+                    {lnk.icon && <lnk.icon className="w-4 h-4" />}
+                    <span>{lnk.label}</span>
+                  </button>
+                );
+              })}
+              <div className="pl-2">{renderDropdown(memberMore, true)}</div>
+            </nav>
+          ) : (
+            <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6">
+              {renderDropdown(guestDropdowns.bookings)}
+              {renderDropdown(guestDropdowns.offerings)}
+              <button
+                type="button"
+                onClick={() => handleNavClick('/timings')}
+                className={`text-[14px] font-semibold transition-colors cursor-pointer ${
+                  location.pathname === '/timings' ? 'text-temple-gold' : 'text-temple-muted hover:text-temple-gold'
+                }`}
+              >
+                {t.navTimings}
+              </button>
+              {renderDropdown(guestDropdowns.heritage)}
+              {renderDropdown(guestDropdowns.others, true)}
+            </nav>
+          )}
 
-          {/* CTAs + Mobile Button */}
-          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          {/* Right CTAs / Authenticated Profile Menu */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <Link
               to="/ehundi"
-              className="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-temple-crimson-soft text-temple-on-crimson font-semibold text-sm hover:opacity-90 transition-opacity"
+              className="hidden sm:inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-temple-crimson-soft text-temple-on-crimson font-semibold text-sm hover:opacity-90 transition-opacity"
             >
               <Heart className="w-4 h-4 fill-current" />
               <span>{t.ctaEHundi}</span>
             </Link>
-            <Link
-              to="/darshan"
-              className="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-temple-gold text-temple-on-gold font-semibold text-sm hover:bg-temple-crimson hover:text-white transition-colors shadow-lg shadow-temple-gold/15"
-            >
-              <span>{t.ctaBookDarshan}</span>
-            </Link>
+
+            {user ? (
+              <div className="relative hidden sm:block">
+                <button
+                  type="button"
+                  onClick={() => setOpenMenu(openMenu === 'profile' ? null : 'profile')}
+                  aria-expanded={openMenu === 'profile'}
+                  className="inline-flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full glass-card border border-temple-gold/40 cursor-pointer"
+                >
+                  <span className="w-8 h-8 rounded-full bg-temple-gold text-temple-on-gold flex items-center justify-center text-xs font-bold">
+                    {initials}
+                  </span>
+                  <div className="text-left leading-tight hidden md:block">
+                    <p className="text-xs font-semibold text-temple-text">{user.name.split(' ')[0]}</p>
+                    <p className="text-[10px] font-mono text-temple-gold">{user.gotram || 'Devotee'}</p>
+                  </div>
+                  <ChevronDown className="w-3.5 h-3.5 text-temple-gold" />
+                </button>
+                {openMenu === 'profile' && (
+                  <div className="absolute right-0 top-full mt-2 w-60 rounded-xl glass-panel border gold-ceremonial-border p-1.5 z-50">
+                    <div className="px-3.5 py-2.5 border-b border-temple-outline-dim mb-1">
+                      <p className="text-sm font-semibold text-temple-text truncate">{user.name}</p>
+                      <p className="text-xs font-mono text-temple-muted truncate">{user.phone}</p>
+                    </div>
+                    <button type="button" onClick={() => handleNavClick('/dashboard')} className="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-sm text-temple-text hover:bg-temple-gold/15 hover:text-temple-gold-bright cursor-pointer">
+                      <LayoutDashboard className="w-4 h-4 text-temple-gold" /> My Dashboard
+                    </button>
+                    <button type="button" onClick={() => handleNavClick('/dashboard', 'family')} className="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-sm text-temple-text hover:bg-temple-gold/15 hover:text-temple-gold-bright cursor-pointer">
+                      <Users className="w-4 h-4 text-temple-blue" /> Saved Family
+                    </button>
+                    <button type="button" onClick={() => handleNavClick('/')} className="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-sm text-temple-text hover:bg-temple-gold/15 hover:text-temple-gold-bright cursor-pointer">
+                      <Home className="w-4 h-4 text-temple-muted" /> Temple Homepage
+                    </button>
+                    <button type="button" onClick={handleLogout} className="w-full flex items-center gap-2.5 px-3.5 py-2 mt-1 border-t border-temple-outline-dim rounded-lg text-sm text-temple-crimson-soft hover:bg-temple-crimson/20 cursor-pointer">
+                      <LogOut className="w-4 h-4" /> Sign Out
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link
+                to="/darshan"
+                className="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2 rounded-lg bg-temple-gold text-temple-on-gold font-semibold text-sm hover:bg-temple-crimson hover:text-white transition-colors shadow-lg shadow-temple-gold/20"
+              >
+                <span>{t.ctaBookDarshan}</span>
+              </Link>
+            )}
+
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-temple-outline-dim text-temple-text hover:border-temple-gold hover:text-temple-gold cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-temple-outline-dim text-temple-text hover:border-temple-gold hover:text-temple-gold cursor-pointer"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
             >
@@ -274,35 +401,52 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden bg-temple-inverse border-t border-temple-outline-dim px-4 py-5 space-y-4 max-h-[80vh] overflow-y-auto">
-            {Object.values(dropdowns).map((group) => (
-              <div key={group.id} className="space-y-1">
-                <p className="text-xs font-semibold uppercase tracking-widest text-temple-gold px-2">{group.label}</p>
-                {group.items.map((item) => (
-                  <button
-                    key={item.label}
-                    type="button"
-                    onClick={() => handleNavClick(item.to, item.hash)}
-                    className="w-full text-left px-3 py-2 rounded text-sm text-temple-text hover:bg-temple-low"
-                  >
+          <div className="lg:hidden glass-panel border-t border-temple-gold/20 px-4 py-5 space-y-4 max-h-[80vh] overflow-y-auto">
+            {user ? (
+              <div className="space-y-2">
+                <div className="p-3 rounded-xl glass-card flex items-center justify-between gap-3">
+                  <div>
+                    <p className="font-semibold text-sm text-temple-text">{user.name}</p>
+                    <p className="text-[11px] font-mono text-temple-gold">{user.gotram || 'Devotee Member'}</p>
+                  </div>
+                  <button type="button" onClick={handleLogout} className="text-xs font-semibold text-temple-crimson-soft">
+                    Sign Out
+                  </button>
+                </div>
+                {memberLinks.map((lnk) => (
+                  <button key={lnk.to} type="button" onClick={() => handleNavClick(lnk.to)} className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-temple-text hover:bg-temple-gold/15">
+                    {lnk.label}
+                  </button>
+                ))}
+                {memberMore.items.map((item) => (
+                  <button key={item.label} type="button" onClick={() => handleNavClick(item.to, item.hash)} className="w-full text-left px-3 py-2 rounded-lg text-sm text-temple-muted hover:bg-white/5">
                     {item.label}
                   </button>
                 ))}
               </div>
-            ))}
-            <button
-              type="button"
-              onClick={() => handleNavClick('/', 'timings')}
-              className="w-full text-left px-3 py-2 rounded text-sm font-semibold text-temple-gold hover:bg-temple-low"
-            >
-              Daily Timings
-            </button>
+            ) : (
+              <>
+                {Object.values(guestDropdowns).map((group) => (
+                  <div key={group.id} className="space-y-1">
+                    <p className="text-xs font-semibold uppercase tracking-widest text-temple-gold px-2">{group.label}</p>
+                    {group.items.map((item) => (
+                      <button key={item.label} type="button" onClick={() => handleNavClick(item.to, item.hash)} className="w-full text-left px-3 py-2 rounded text-sm text-temple-text hover:bg-white/5">
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+                ))}
+                <button type="button" onClick={() => handleNavClick('/timings')} className="w-full text-left px-3 py-2 rounded text-sm font-semibold text-temple-gold">
+                  Daily Timings
+                </button>
+              </>
+            )}
             <div className="flex gap-3 pt-2 border-t border-temple-outline-dim">
-              <Link to="/ehundi" className="flex-1 text-center py-2.5 rounded bg-temple-crimson-soft text-temple-on-crimson font-semibold text-sm">
+              <Link to="/ehundi" className="flex-1 text-center py-2.5 rounded-lg bg-temple-crimson-soft text-temple-on-crimson font-semibold text-sm">
                 {t.ctaEHundi}
               </Link>
-              <Link to="/darshan" className="flex-1 text-center py-2.5 rounded bg-temple-gold text-temple-on-gold font-semibold text-sm">
-                {t.ctaBookDarshan}
+              <Link to={user ? '/dashboard' : '/darshan'} className="flex-1 text-center py-2.5 rounded-lg bg-temple-gold text-temple-on-gold font-semibold text-sm">
+                {user ? 'Dashboard' : t.ctaBookDarshan}
               </Link>
             </div>
           </div>
@@ -314,8 +458,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         {children}
       </main>
 
-      {/* Institutional Ceremonial Footer */}
-      <footer className="bg-temple-inverse border-t border-temple-gold/25 mt-20 no-print">
+      {/* Glassy Ceremonial Footer */}
+      <footer className="bg-temple-inverse/82 backdrop-blur-lg border-t border-temple-gold/25 mt-20 no-print">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div className="space-y-4">
             <div className="flex items-center gap-3">
@@ -330,7 +474,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             <p className="text-sm text-temple-muted leading-relaxed">
               Sri Lakshmi Narasimha Swamy Vari Devasthanam, Yadadri Bhuvanagiri District, Telangana – 508115. Revered Pancha Narasimha Kshetram sculpted in timeless Krishna Sila.
             </p>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-temple-low border border-temple-gold/30 text-xs font-mono">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-card text-xs font-mono">
               <span className={`w-2 h-2 rounded-full ${live.isOpen ? 'bg-success pulse-dot' : 'bg-warning'}`} />
               <span>{live.isOpen ? 'Open Now' : live.label} • {live.istTime} IST</span>
             </div>
@@ -339,22 +483,22 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           <div>
             <h3 className="font-headline text-lg font-bold text-temple-gold mb-4">Online Services</h3>
             <ul className="space-y-2.5 text-sm text-temple-muted">
-              <li><Link to="/darshan" className="hover:text-temple-gold transition-colors">Special & VIP Break Darshan</Link></li>
-              <li><Link to="/sevas" className="hover:text-temple-gold transition-colors">Arjitha Sevas & Schedules</Link></li>
-              <li><Link to="/accommodation" className="hover:text-temple-gold transition-colors">Rooms & Cottages Booking</Link></li>
-              <li><Link to="/ehundi" className="hover:text-temple-gold transition-colors">e-Hundi & Nitya Annadanam</Link></li>
-              <li><Link to="/account" className="hover:text-temple-gold transition-colors">Devotee Account & e-Passes</Link></li>
+              <li><Link to="/darshan" className="hover:text-temple-gold transition-colors">Special &amp; VIP Break Darshan</Link></li>
+              <li><Link to="/sevas" className="hover:text-temple-gold transition-colors">Arjitha Sevas &amp; Schedules</Link></li>
+              <li><Link to="/accommodation" className="hover:text-temple-gold transition-colors">Rooms &amp; Cottages Booking</Link></li>
+              <li><Link to="/ehundi" className="hover:text-temple-gold transition-colors">e-Hundi &amp; Nitya Annadanam</Link></li>
+              <li><Link to={user ? '/dashboard' : '/account'} className="hover:text-temple-gold transition-colors">{user ? 'My Dashboard' : 'Devotee Account & e-Passes'}</Link></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-headline text-lg font-bold text-temple-gold mb-4">Heritage & Info</h3>
+            <h3 className="font-headline text-lg font-bold text-temple-gold mb-4">Heritage &amp; Info</h3>
             <ul className="space-y-2.5 text-sm text-temple-muted">
-              <li><Link to="/history" className="hover:text-temple-gold transition-colors">Mythology & Architecture</Link></li>
+              <li><Link to="/history" className="hover:text-temple-gold transition-colors">Mythology &amp; Architecture</Link></li>
               <li><Link to="/timings" className="hover:text-temple-gold transition-colors">Daily Ritual Timings</Link></li>
               <li><button type="button" onClick={() => handleNavClick('/', 'heritage')} className="hover:text-temple-gold transition-colors cursor-pointer">Divine Idol Darshan</button></li>
               <li><button type="button" onClick={() => handleNavClick('/', 'festivals')} className="hover:text-temple-gold transition-colors cursor-pointer">Annual Brahmotsavams</button></li>
-              <li><Link to="/tenders" className="hover:text-temple-gold transition-colors">Tenders & Notifications</Link></li>
+              <li><Link to="/tenders" className="hover:text-temple-gold transition-colors">Tenders &amp; Notifications</Link></li>
             </ul>
           </div>
 
@@ -381,20 +525,18 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         </div>
         <div className="border-t border-temple-outline-dim/60 py-5 px-4 sm:px-6">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-temple-muted/80">
-            <p>© 2026 Sri Lakshmi Narasimha Swamy Devasthanam Portal Demo • Built with React, GSAP & Three.js</p>
-            <p>
-              Temple photographs via Wikimedia Commons (CC BY / CC BY-SA) • Official schedules referenced from Yadagirigutta Devasthanam portal.
-            </p>
+            <p>© 2026 Sri Lakshmi Narasimha Swamy Devasthanam Portal • Built with React, GSAP &amp; AWS Amplify</p>
+            <p>Temple photographs via Wikimedia Commons (CC BY / CC BY-SA) • Official schedules referenced from Yadagirigutta Devasthanam portal.</p>
           </div>
         </div>
       </footer>
 
-      {/* Accessible Toast Notification */}
+      {/* Accessible Glassy Toast */}
       {toast && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-lg bg-temple-lowest border border-temple-gold/60 text-temple-text shadow-2xl shadow-black/60 flex items-center gap-2.5 max-w-sm"
+          className="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl glass-panel border border-temple-gold/60 text-temple-text flex items-center gap-2.5 max-w-sm"
         >
           <span className="w-2.5 h-2.5 rounded-full bg-temple-gold shrink-0" />
           <span className="text-sm font-medium">{toast}</span>

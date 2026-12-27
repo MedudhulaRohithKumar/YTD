@@ -46,7 +46,7 @@ export const TimingsPage: React.FC = () => {
 
       {/* Live Status Strip */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="rounded-xl p-5 surface-glass border gold-ceremonial-border space-y-1.5">
+        <div className="rounded-xl p-5 glass-panel border gold-ceremonial-border space-y-1.5">
           <p className="text-[11px] font-mono uppercase tracking-widest text-temple-muted">Current Temple Status</p>
           <p className="flex items-center gap-2 font-headline text-2xl font-bold text-temple-text">
             <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${live.isOpen ? 'bg-success pulse-dot' : 'bg-warning'}`} />
@@ -55,13 +55,13 @@ export const TimingsPage: React.FC = () => {
           <p className="text-xs font-mono text-temple-gold tabular-nums">Live IST: {live.istTime}</p>
         </div>
 
-        <div className="rounded-xl p-5 surface-glass border border-temple-outline-dim space-y-1.5">
+        <div className="rounded-xl p-5 glass-panel space-y-1.5">
           <p className="text-[11px] font-mono uppercase tracking-widest text-temple-muted">Up Next</p>
           <p className="font-headline text-2xl font-bold text-temple-gold-bright">{nextRitual.title}</p>
           <p className="text-xs font-mono text-temple-muted tabular-nums">{nextRitual.timeRange}</p>
         </div>
 
-        <div className="rounded-xl p-5 bg-temple-crimson/12 border border-temple-crimson-soft/45 space-y-1.5">
+        <div className="rounded-xl p-5 glass-panel border-temple-crimson-soft/45 space-y-1.5">
           <p className="text-[11px] font-mono uppercase tracking-widest text-temple-crimson-soft flex items-center gap-1.5">
             <AlertTriangle className="w-3.5 h-3.5" /> Midday Sanctum Break
           </p>
@@ -73,7 +73,7 @@ export const TimingsPage: React.FC = () => {
       {/* Filters + Print */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex flex-wrap gap-3">
-          <div className="inline-flex p-1 rounded-lg bg-temple-lowest border border-temple-outline-dim">
+          <div className="inline-flex p-1 rounded-lg glass-panel">
             {(['all', 'morning', 'afternoon', 'evening'] as const).map((p) => (
               <button
                 key={p}
@@ -96,8 +96,8 @@ export const TimingsPage: React.FC = () => {
                 onClick={() => setTagFilter(tg)}
                 className={`px-3 py-2 rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
                   tagFilter === tg
-                    ? 'bg-temple-high border-temple-gold text-temple-gold-bright'
-                    : 'bg-temple-lowest border-temple-outline-dim text-temple-muted hover:text-temple-text'
+                    ? 'bg-temple-high/90 border-temple-gold text-temple-gold-bright'
+                    : 'glass-card text-temple-muted hover:text-temple-text'
                 }`}
               >
                 {tg}
@@ -109,25 +109,25 @@ export const TimingsPage: React.FC = () => {
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-temple-gold/50 text-temple-gold hover:bg-temple-gold/10 text-xs font-semibold self-start lg:self-auto cursor-pointer no-print"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg glass-card border-temple-gold/50 text-temple-gold text-xs font-semibold self-start lg:self-auto cursor-pointer no-print"
         >
           <Printer className="w-4 h-4" /> Print Schedule
         </button>
       </div>
 
       {/* Detailed Timetable */}
-      <div className="rounded-2xl overflow-hidden border border-temple-outline-dim bg-temple-lowest/80">
+      <div className="rounded-2xl overflow-hidden glass-panel">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[680px]">
             <thead>
-              <tr className="bg-temple-inverse border-b border-temple-gold/30 text-[11px] font-mono uppercase tracking-widest text-temple-gold">
+              <tr className="bg-temple-inverse/65 border-b border-temple-gold/30 text-[11px] font-mono uppercase tracking-widest text-temple-gold">
                 <th className="py-3.5 px-5">Time (IST)</th>
                 <th className="py-3.5 px-5">Ritual / Session</th>
                 <th className="py-3.5 px-5">Category</th>
                 <th className="py-3.5 px-5">Details</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-temple-outline-dim/60 text-sm">
+            <tbody className="divide-y divide-temple-outline-dim/45 text-sm">
               {items.map((item) => {
                 const isLive = item.id === live.currentId;
                 return (
@@ -135,10 +135,10 @@ export const TimingsPage: React.FC = () => {
                     key={item.id}
                     className={`transition-colors ${
                       isLive
-                        ? 'bg-temple-high/65'
+                        ? 'bg-temple-high/55'
                         : item.tag === 'Break'
-                        ? 'bg-temple-crimson/10'
-                        : 'hover:bg-temple-low/55'
+                        ? 'bg-temple-crimson/12'
+                        : 'hover:bg-temple-low/45'
                     }`}
                   >
                     <td className="py-4 px-5 font-mono text-xs text-temple-gold-bright whitespace-nowrap tabular-nums">
@@ -160,7 +160,7 @@ export const TimingsPage: React.FC = () => {
                             ? 'bg-temple-gold/20 text-temple-gold-bright'
                             : item.tag === 'Break'
                             ? 'bg-temple-crimson/35 text-temple-crimson-soft'
-                            : 'bg-temple-container text-temple-muted'
+                            : 'bg-temple-container/80 text-temple-muted'
                         }`}
                       >
                         {isLive ? 'Live Now' : item.tag}
@@ -179,7 +179,7 @@ export const TimingsPage: React.FC = () => {
 
       {/* Special Day Advisories & Darshan Windows */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="rounded-2xl p-6 border gold-ceremonial-border surface-glass space-y-4">
+        <div className="rounded-2xl p-6 glass-panel border gold-ceremonial-border space-y-4">
           <h2 className="font-headline text-2xl font-bold text-temple-gold-bright flex items-center gap-2">
             <Calendar className="w-5 h-5" /> Peak Days &amp; Special Timings
           </h2>
@@ -203,7 +203,7 @@ export const TimingsPage: React.FC = () => {
           </ul>
         </div>
 
-        <div className="rounded-2xl p-6 border border-temple-outline-dim bg-temple-low/65 flex flex-col justify-between gap-6">
+        <div className="rounded-2xl p-6 glass-panel flex flex-col justify-between gap-6">
           <div className="space-y-3">
             <h2 className="font-headline text-2xl font-bold text-temple-text flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-temple-gold" /> Plan Your Visit Around Rituals

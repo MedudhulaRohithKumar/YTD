@@ -53,7 +53,7 @@ export const PassModal: React.FC<{ booking: BookingRecord | null; onClose: () =>
           </div>
         </div>
 
-        <div className="rounded-xl border gold-ceremonial-border bg-temple-low/60 p-5 flex flex-col sm:flex-row gap-5 items-center sm:items-start">
+        <div className="rounded-xl glass-card border gold-ceremonial-border p-5 flex flex-col sm:flex-row gap-5 items-center sm:items-start">
           <DeterministicQR code={booking.id} />
           <div className="flex-1 space-y-2.5 text-sm w-full">
             <div className="flex justify-between gap-4 border-b border-temple-outline-dim pb-2">

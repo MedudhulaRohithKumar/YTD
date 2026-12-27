@@ -38,8 +38,8 @@ export const ModalDialog: React.FC<ModalDialogProps> = ({ open, onClose, title, 
       onClose={onClose}
       onClick={handleBackdropClick}
     >
-      <div className="rounded-xl bg-temple-lowest border gold-ceremonial-border overflow-hidden shadow-2xl shadow-black/70">
-        <div className="flex items-start justify-between gap-4 px-6 py-4 bg-temple-inverse border-b border-temple-outline-dim">
+      <div className="rounded-xl glass-panel border gold-ceremonial-border overflow-hidden shadow-2xl shadow-black/75">
+        <div className="flex items-start justify-between gap-4 px-6 py-4 bg-temple-inverse/65 border-b border-temple-outline-dim/70">
           <div>
             <h1 id={titleId} className="font-headline text-2xl font-bold text-temple-gold-bright leading-tight">
               {title}

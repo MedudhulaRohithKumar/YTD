@@ -2,6 +2,13 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { LangCode, TRANSLATIONS, Translations } from '../i18n/translations';
 import { getAuthToken, isApiConfigured, portalApi, setAuthToken } from '../lib/api';
 
+export interface FamilyMember {
+  id: string;
+  name: string;
+  relation: string;
+  age: number;
+}
+
 export interface BookingRecord {
   id: string;
   type: 'Darshan' | 'Seva' | 'Accommodation' | 'e-Hundi';
@@ -13,7 +20,7 @@ export interface BookingRecord {
   devoteeName: string;
   gotram?: string;
   createdAt: string;
-  status: 'Confirmed' | 'Completed';
+  status: 'Confirmed' | 'Completed' | 'Cancelled';
 }
 
 export interface DevoteeUser {
@@ -23,6 +30,11 @@ export interface DevoteeUser {
   gotram: string;
   nakshatram: string;
   idLast4: string;
+  idType?: string;
+  city?: string;
+  state?: string;
+  dob?: string;
+  familyMembers?: FamilyMember[];
 }
 
 export interface BookingApiMeta {
@@ -44,8 +56,12 @@ interface AppContextValue {
   user: DevoteeUser | null;
   login: (user: DevoteeUser) => void;
   logout: () => void;
+  updateProfile: (patch: Partial<DevoteeUser>) => void;
+  addFamilyMember: (member: Omit<FamilyMember, 'id'>) => void;
+  deleteFamilyMember: (id: string) => void;
   bookings: BookingRecord[];
   addBooking: (record: Omit<BookingRecord, 'id' | 'createdAt' | 'status'>, apiMeta?: BookingApiMeta) => BookingRecord;
+  cancelBooking: (id: string) => void;
   toast: string | null;
   showToast: (msg: string) => void;
   apiMode: boolean;
@@ -115,7 +131,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     document.documentElement.lang = lang;
   }, [lang]);
 
-  // Sync bookings from AWS Lambda / Aurora when authenticated and API endpoint is configured
   useEffect(() => {
     if (!isApiConfigured || !user || !getAuthToken()) return;
     portalApi
@@ -127,21 +142,59 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         }
       })
       .catch(() => {
-        // Keep local cache intact if API is unreachable during local preview
+        // Keep local cache intact
       });
   }, [user]);
 
-  const login = (u: DevoteeUser) => {
+  const persistUser = (u: DevoteeUser | null) => {
     setUser(u);
-    localStorage.setItem('ygd_user', JSON.stringify(u));
-    showToast(`Welcome, ${u.name}. Om Namo Narasimhaya.`);
+    if (u) localStorage.setItem('ygd_user', JSON.stringify(u));
+    else localStorage.removeItem('ygd_user');
+  };
+
+  const login = (u: DevoteeUser) => {
+    const enriched: DevoteeUser = {
+      ...u,
+      familyMembers: u.familyMembers || [{ id: 'fam-seed-1', name: 'Lakshmi Sharma', relation: 'Spouse', age: 35 }],
+      city: u.city || 'Hyderabad',
+      state: u.state || 'Telangana',
+    };
+    persistUser(enriched);
+    showToast(`Welcome back, ${enriched.name}. Om Namo Narasimhaya.`);
   };
 
   const logout = () => {
-    setUser(null);
+    persistUser(null);
     setAuthToken(null);
-    localStorage.removeItem('ygd_user');
     showToast('Signed out from Devotee Portal.');
+  };
+
+  const updateProfile = (patch: Partial<DevoteeUser>) => {
+    if (!user) return;
+    const updated = { ...user, ...patch };
+    persistUser(updated);
+    showToast('Devotee profile updated.');
+  };
+
+  const addFamilyMember = (member: Omit<FamilyMember, 'id'>) => {
+    if (!user) return;
+    const entry: FamilyMember = { ...member, id: `fam-${Date.now()}` };
+    const nextList = [...(user.familyMembers || []), entry];
+    persistUser({ ...user, familyMembers: nextList });
+    showToast(`${member.name} added to saved family members.`);
+    if (isApiConfigured && getAuthToken()) {
+      portalApi.addFamilyMember(member).catch(() => {});
+    }
+  };
+
+  const deleteFamilyMember = (id: string) => {
+    if (!user) return;
+    const nextList = (user.familyMembers || []).filter((m) => m.id !== id);
+    persistUser({ ...user, familyMembers: nextList });
+    showToast('Family member removed.');
+    if (isApiConfigured && getAuthToken()) {
+      portalApi.deleteFamilyMember(id).catch(() => {});
+    }
   };
 
   const addBooking = (record: Omit<BookingRecord, 'id' | 'createdAt' | 'status'>, apiMeta?: BookingApiMeta): BookingRecord => {
@@ -157,7 +210,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setBookings(next);
     localStorage.setItem('ygd_bookings', JSON.stringify(next));
 
-    // Fire-and-forget persistence to AWS Lambda + Aurora when VITE_API_BASE_URL is configured
     if (isApiConfigured) {
       portalApi
         .createBooking({
@@ -187,9 +239,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return created;
   };
 
-  const showToast = (msg: string) => {
-    setToast(msg);
+  const cancelBooking = (id: string) => {
+    const next = bookings.map((b) => (b.id === id ? { ...b, status: 'Cancelled' as const } : b));
+    setBookings(next);
+    localStorage.setItem('ygd_bookings', JSON.stringify(next));
+    showToast(`Pass ${id} cancelled.`);
+    if (isApiConfigured && getAuthToken()) {
+      portalApi.cancelBooking(id).catch(() => {});
+    }
   };
+
+  const showToast = (msg: string) => setToast(msg);
 
   useEffect(() => {
     if (!toast) return;
@@ -206,8 +266,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         user,
         login,
         logout,
+        updateProfile,
+        addFamilyMember,
+        deleteFamilyMember,
         bookings,
         addBooking,
+        cancelBooking,
         toast,
         showToast,
         apiMode: isApiConfigured,

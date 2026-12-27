@@ -12,6 +12,7 @@ import { TendersPage } from './pages/TendersPage';
 import { AccountPage } from './pages/AccountPage';
 import { TimingsPage } from './pages/TimingsPage';
 import { RegisterPage } from './pages/RegisterPage';
+import { DashboardPage } from './pages/DashboardPage';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -31,6 +32,7 @@ export function App() {
         <Layout>
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/timings" element={<TimingsPage />} />
             <Route path="/darshan" element={<DarshanPage />} />
             <Route path="/sevas" element={<SevasPage />} />

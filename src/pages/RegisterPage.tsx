@@ -107,8 +107,8 @@ export const RegisterPage: React.FC = () => {
         localStorage.setItem('ygd_registered_users', JSON.stringify([profile]));
         login(profile);
       }
-      showToast('Devotee account created! Welcome to Yadagirigutta Portal.');
-      navigate('/account');
+      showToast('Devotee account created! Welcome to your Dashboard.');
+      navigate('/dashboard');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Registration failed. Please try again.');
     } finally {
@@ -190,7 +190,7 @@ export const RegisterPage: React.FC = () => {
                 onChange={(e) => setFullName(e.target.value)}
                 required
                 placeholder="e.g. Ananya Reddy"
-                className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3.5 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                className="w-full rounded-lg glass-input px-3.5 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
               />
             </label>
             <label className="block space-y-1 text-sm">
@@ -201,7 +201,7 @@ export const RegisterPage: React.FC = () => {
                 onChange={(e) => setPhone(e.target.value)}
                 required
                 placeholder="+91 98765 43210"
-                className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3.5 py-2.5 font-mono text-temple-text focus:border-temple-gold focus:outline-none"
+                className="w-full rounded-lg glass-input px-3.5 py-2.5 font-mono text-temple-text focus:border-temple-gold focus:outline-none"
               />
             </label>
             <label className="block space-y-1 text-sm">
@@ -211,7 +211,7 @@ export const RegisterPage: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="devotee@example.com"
-                className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3.5 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                className="w-full rounded-lg glass-input px-3.5 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
               />
             </label>
             <label className="block space-y-1 text-sm">
@@ -223,7 +223,7 @@ export const RegisterPage: React.FC = () => {
                 required
                 minLength={6}
                 placeholder="••••••••"
-                className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3.5 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                className="w-full rounded-lg glass-input px-3.5 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
               />
             </label>
             <label className="block space-y-1 text-sm">
@@ -232,7 +232,7 @@ export const RegisterPage: React.FC = () => {
                 type="date"
                 value={dob}
                 onChange={(e) => setDob(e.target.value)}
-                className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3.5 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                className="w-full rounded-lg glass-input px-3.5 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
               />
             </label>
             <div className="grid grid-cols-2 gap-3">
@@ -242,7 +242,7 @@ export const RegisterPage: React.FC = () => {
                   type="text"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="w-full rounded-lg glass-input px-3 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
                 />
               </label>
               <label className="block space-y-1 text-sm">
@@ -251,7 +251,7 @@ export const RegisterPage: React.FC = () => {
                   type="text"
                   value={stateName}
                   onChange={(e) => setStateName(e.target.value)}
-                  className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="w-full rounded-lg glass-input px-3 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
                 />
               </label>
             </div>
@@ -268,7 +268,7 @@ export const RegisterPage: React.FC = () => {
                   value={gotram}
                   onChange={(e) => setGotram(e.target.value)}
                   placeholder="e.g. Bharadwaja"
-                  className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3.5 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="w-full rounded-lg glass-input px-3.5 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
                 />
               </label>
               <label className="block space-y-1 text-sm">
@@ -276,7 +276,7 @@ export const RegisterPage: React.FC = () => {
                 <select
                   value={nakshatram}
                   onChange={(e) => setNakshatram(e.target.value)}
-                  className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3.5 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="w-full rounded-lg glass-input px-3.5 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
                 >
                   {NAKSHATRAMS.map((n) => (
                     <option key={n} value={n}>{n}</option>
@@ -288,7 +288,7 @@ export const RegisterPage: React.FC = () => {
                 <select
                   value={idType}
                   onChange={(e) => setIdType(e.target.value)}
-                  className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3.5 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="w-full rounded-lg glass-input px-3.5 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
                 >
                   <option>Aadhaar Card</option>
                   <option>Voter ID</option>
@@ -304,7 +304,7 @@ export const RegisterPage: React.FC = () => {
                   onChange={(e) => setIdLast4(e.target.value.replace(/\D/g, '').slice(0, 4))}
                   placeholder="4821"
                   maxLength={4}
-                  className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3.5 py-2.5 font-mono text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="w-full rounded-lg glass-input px-3.5 py-2.5 font-mono text-temple-text focus:border-temple-gold focus:outline-none"
                 />
               </label>
             </div>
@@ -333,12 +333,12 @@ export const RegisterPage: React.FC = () => {
                   value={row.name}
                   onChange={(e) => updateFamily(idx, 'name', e.target.value)}
                   placeholder="Member name"
-                  className="col-span-5 rounded-lg bg-temple-inverse border border-temple-outline-dim px-3 py-2 text-sm text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="col-span-5 rounded-lg glass-input px-3 py-2 text-sm text-temple-text focus:border-temple-gold focus:outline-none"
                 />
                 <select
                   value={row.relation}
                   onChange={(e) => updateFamily(idx, 'relation', e.target.value)}
-                  className="col-span-4 rounded-lg bg-temple-inverse border border-temple-outline-dim px-2 py-2 text-sm text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="col-span-4 rounded-lg glass-input px-2 py-2 text-sm text-temple-text focus:border-temple-gold focus:outline-none"
                 >
                   <option>Spouse</option>
                   <option>Child</option>
@@ -352,7 +352,7 @@ export const RegisterPage: React.FC = () => {
                   value={row.age}
                   onChange={(e) => updateFamily(idx, 'age', e.target.value)}
                   placeholder="Age"
-                  className="col-span-2 rounded-lg bg-temple-inverse border border-temple-outline-dim px-2 py-2 text-sm font-mono text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="col-span-2 rounded-lg glass-input px-2 py-2 text-sm font-mono text-temple-text focus:border-temple-gold focus:outline-none"
                 />
                 <button
                   type="button"

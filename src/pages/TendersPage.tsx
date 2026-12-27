@@ -46,7 +46,7 @@ export const TendersPage: React.FC = () => {
               className={`px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                 cat === c
                   ? 'bg-temple-gold text-temple-on-gold border-temple-gold'
-                  : 'bg-temple-lowest border-temple-outline-dim text-temple-muted hover:text-temple-text'
+                  : 'glass-card text-temple-muted hover:text-temple-text'
               }`}
             >
               {c}
@@ -60,7 +60,7 @@ export const TendersPage: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search notice or Rc.No..."
-            className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim pl-10 pr-4 py-2.5 text-sm text-temple-text focus:border-temple-gold focus:outline-none"
+            className="w-full rounded-lg glass-input pl-10 pr-4 py-2.5 text-sm text-temple-text"
           />
         </div>
       </div>
@@ -69,19 +69,19 @@ export const TendersPage: React.FC = () => {
         {filtered.map((n) => (
           <article
             key={n.id}
-            className="rounded-xl p-5 sm:p-6 bg-temple-low/70 border border-temple-outline-dim hover:border-temple-gold/55 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            className="rounded-xl p-5 sm:p-6 glass-card flex flex-col sm:flex-row sm:items-center justify-between gap-4"
           >
             <div className="space-y-2 max-w-3xl">
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="font-mono text-temple-gold">{n.refNo}</span>
-                <span className="px-2 py-0.5 rounded bg-temple-container text-temple-muted">{n.category}</span>
+                <span className="px-2 py-0.5 rounded bg-temple-container/80 text-temple-muted">{n.category}</span>
                 <span
                   className={`px-2 py-0.5 rounded-full font-semibold ${
                     n.status === 'Active'
                       ? 'bg-success/15 text-success'
                       : n.status === 'Upcoming'
                       ? 'bg-temple-gold/20 text-temple-gold-bright'
-                      : 'bg-temple-container text-temple-muted'
+                      : 'bg-temple-container/80 text-temple-muted'
                   }`}
                 >
                   {n.status}
@@ -116,7 +116,7 @@ export const TendersPage: React.FC = () => {
         {active && (
           <div className="space-y-4">
             <p className="text-sm text-temple-text leading-relaxed">{active.summary}</p>
-            <div className="rounded-xl p-4 bg-temple-inverse/80 border border-temple-outline-dim space-y-2.5">
+            <div className="rounded-xl p-4 glass-card space-y-2.5">
               <p className="text-xs font-mono uppercase tracking-widest text-temple-gold">Key Terms &amp; Stipulations</p>
               <ul className="space-y-2 text-sm text-temple-muted list-disc pl-5">
                 {active.details.map((d) => (

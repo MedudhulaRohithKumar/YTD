@@ -17,7 +17,7 @@
 
   --color-temple-inverse: #040a1a;
   --color-temple-lowest: #050e24;
-  --color-temple-surface: #081636;
+  --color-temple-surface: #071430;
   --color-temple-low: #0e2252;
   --color-temple-container: #132b63;
   --color-temple-high: #193678;
@@ -39,16 +39,22 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #081636;
+    background-color: #06112b;
     color: #f5f7ff;
   }
 
+  /* Vibrant layered temple twilight canvas fixed smoothly behind every page */
   body {
     overflow-x: clip;
-    background:
-      radial-gradient(ellipse 90% 50% at 50% -10%, rgba(229, 184, 75, 0.12), transparent 60%),
-      radial-gradient(ellipse 60% 40% at 85% 30%, rgba(200, 30, 43, 0.08), transparent 60%),
-      #081636;
+    min-height: 100vh;
+    background-color: #06112b;
+    background-image:
+      radial-gradient(ellipse 75% 48% at 18% 8%, rgba(229, 184, 75, 0.16), transparent 62%),
+      radial-gradient(ellipse 68% 45% at 86% 18%, rgba(200, 30, 43, 0.13), transparent 60%),
+      radial-gradient(ellipse 70% 55% at 50% 62%, rgba(56, 118, 255, 0.14), transparent 68%),
+      radial-gradient(ellipse 60% 42% at 15% 88%, rgba(229, 184, 75, 0.1), transparent 62%),
+      linear-gradient(180deg, #06112b 0%, #08183d 48%, #050f27 100%);
+    background-attachment: fixed;
   }
 
   /* Accessible visible focus rings */
@@ -64,7 +70,7 @@
   }
 }
 
-/* Signature effects from the design code */
+/* Signature effects & uniform minute glassy finish */
 .gold-sheen-text {
   text-shadow:
     0 2px 18px rgba(229, 184, 75, 0.38),
@@ -72,10 +78,77 @@
 }
 
 .gold-ceremonial-border {
-  border-color: rgba(229, 184, 75, 0.42);
+  border-color: rgba(243, 206, 104, 0.34);
   box-shadow:
-    inset 0 1px 0 rgba(243, 206, 104, 0.22),
-    0 10px 28px -14px rgba(229, 184, 75, 0.28);
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(229, 184, 75, 0.08),
+    0 16px 38px -18px rgba(0, 0, 0, 0.65);
+}
+
+/* Subtle translucent glass — lets the vibrant navy/gold/crimson backdrop shimmer through */
+.glass-panel,
+.surface-glass {
+  background: linear-gradient(145deg, rgba(16, 38, 88, 0.64) 0%, rgba(7, 19, 48, 0.72) 100%);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(243, 206, 104, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 14px 34px -18px rgba(0, 0, 0, 0.62);
+}
+
+.glass-card {
+  background: linear-gradient(160deg, rgba(19, 44, 102, 0.56) 0%, rgba(8, 21, 52, 0.68) 100%);
+  backdrop-filter: blur(10px) saturate(132%);
+  -webkit-backdrop-filter: blur(10px) saturate(132%);
+  border: 1px solid rgba(148, 178, 240, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 10px 26px -16px rgba(0, 0, 0, 0.58);
+  transition: border-color 180ms ease, transform 200ms ease, background 200ms ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(229, 184, 75, 0.48);
+  background: linear-gradient(160deg, rgba(25, 56, 125, 0.66) 0%, rgba(11, 27, 64, 0.74) 100%);
+}
+
+.glass-stack-card {
+  background: linear-gradient(140deg, rgba(15, 36, 86, 0.90) 0%, rgba(6, 16, 40, 0.94) 100%);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(243, 206, 104, 0.30);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 24px 48px -20px rgba(0, 0, 0, 0.8);
+}
+
+.glass-nav {
+  background: rgba(5, 14, 36, 0.76);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-bottom: 1px solid rgba(243, 206, 104, 0.18);
+}
+
+.glass-nav-auth {
+  background: linear-gradient(90deg, rgba(10, 26, 66, 0.84) 0%, rgba(18, 38, 88, 0.82) 50%, rgba(10, 26, 66, 0.84) 100%);
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  border-bottom: 1px solid rgba(229, 184, 75, 0.38);
+  box-shadow: 0 10px 30px -18px rgba(229, 184, 75, 0.25);
+}
+
+.glass-input {
+  background: rgba(4, 10, 26, 0.62);
+  border: 1px solid rgba(110, 135, 196, 0.28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.glass-input:focus {
+  border-color: #e5b84b;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(229, 184, 75, 0.18);
 }
 
 .gold-gradient-text {
@@ -85,15 +158,9 @@
   color: transparent;
 }
 
-.surface-glass {
-  background: linear-gradient(180deg, rgba(14, 34, 82, 0.88) 0%, rgba(5, 14, 36, 0.92) 100%);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
 .temple-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(229, 184, 75, 0.55) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(229, 184, 75, 0.5) 50%, transparent 100%);
 }
 
 .material-symbols-outlined {
@@ -127,8 +194,8 @@ dialog:modal[data-wide="true"] {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background: rgba(4, 10, 26, 0.8);
-  backdrop-filter: blur(6px);
+  background: rgba(4, 10, 26, 0.78);
+  backdrop-filter: blur(8px);
 }
 
 dialog[open] {
@@ -217,7 +284,7 @@ dialog[open] {
   }
 }
 
-/* Custom subtle scrollbars */
+/* Subtle glass scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;

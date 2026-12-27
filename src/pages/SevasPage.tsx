@@ -83,7 +83,7 @@ export const SevasPage: React.FC = () => {
               className={`px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                 category === c
                   ? 'bg-temple-gold text-temple-on-gold border-temple-gold'
-                  : 'bg-temple-lowest border-temple-outline-dim text-temple-muted hover:text-temple-text'
+                  : 'glass-card text-temple-muted hover:text-temple-text'
               }`}
             >
               {c}
@@ -97,7 +97,7 @@ export const SevasPage: React.FC = () => {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search sevas (e.g. Homam)"
-            className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim pl-10 pr-4 py-2.5 text-sm text-temple-text focus:border-temple-gold focus:outline-none"
+            className="w-full rounded-lg glass-input pl-10 pr-4 py-2.5 text-sm text-temple-text"
           />
         </div>
       </div>
@@ -107,15 +107,15 @@ export const SevasPage: React.FC = () => {
         {filtered.map((seva) => (
           <article
             key={seva.id}
-            className={`rounded-xl p-5 border flex flex-col justify-between gap-4 transition-all ${
+            className={`rounded-xl p-5 flex flex-col justify-between gap-4 transition-all ${
               seva.featured
-                ? 'bg-temple-low/90 border-temple-gold/55 shadow-lg shadow-temple-gold/10'
-                : 'bg-temple-low/60 border-temple-outline-dim hover:border-temple-gold/50'
+                ? 'glass-panel border-temple-gold/55 shadow-lg shadow-temple-gold/10'
+                : 'glass-card'
             }`}
           >
             <div className="space-y-3">
               <div className="flex items-start justify-between gap-2">
-                <span className="px-2.5 py-0.5 rounded-full bg-temple-container text-[11px] font-semibold text-temple-gold-bright">
+                <span className="px-2.5 py-0.5 rounded-full bg-temple-container/80 text-[11px] font-semibold text-temple-gold-bright">
                   {seva.category}
                 </span>
                 <span className="inline-flex items-center font-mono text-xl font-bold text-temple-gold-bright tabular-nums">
@@ -125,7 +125,7 @@ export const SevasPage: React.FC = () => {
               </div>
               <h2 className="font-headline text-2xl font-bold text-temple-text leading-snug">{seva.name}</h2>
               <p className="text-sm text-temple-muted leading-relaxed">{seva.description}</p>
-              <div className="space-y-1.5 pt-2 border-t border-temple-outline-dim text-xs text-temple-muted">
+              <div className="space-y-1.5 pt-2 border-t border-temple-outline-dim/60 text-xs text-temple-muted">
                 <p className="flex items-center gap-1.5 font-mono">
                   <Clock className="w-3.5 h-3.5 text-temple-gold" /> {seva.timing}
                 </p>
@@ -166,7 +166,7 @@ export const SevasPage: React.FC = () => {
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
                   required
-                  className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="w-full rounded-lg glass-input px-3 py-2.5 text-temple-text"
                 />
               </label>
               <label className="block space-y-1 text-sm">
@@ -177,7 +177,7 @@ export const SevasPage: React.FC = () => {
                   onChange={(e) => setDevoteeName(e.target.value)}
                   required
                   placeholder="Full name"
-                  className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="w-full rounded-lg glass-input px-3 py-2.5 text-temple-text"
                 />
               </label>
               <label className="block space-y-1 text-sm">
@@ -187,7 +187,7 @@ export const SevasPage: React.FC = () => {
                   value={gotram}
                   onChange={(e) => setGotram(e.target.value)}
                   placeholder="e.g. Bharadwaja"
-                  className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="w-full rounded-lg glass-input px-3 py-2.5 text-temple-text"
                 />
               </label>
               <label className="block space-y-1 text-sm">
@@ -197,7 +197,7 @@ export const SevasPage: React.FC = () => {
                   value={nakshatram}
                   onChange={(e) => setNakshatram(e.target.value)}
                   placeholder="e.g. Swathi"
-                  className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="w-full rounded-lg glass-input px-3 py-2.5 text-temple-text"
                 />
               </label>
             </div>

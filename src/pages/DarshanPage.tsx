@@ -88,8 +88,8 @@ export const DarshanPage: React.FC = () => {
               onClick={() => handleSelectType(item.id)}
               className={`text-left rounded-xl p-5 border transition-all flex flex-col justify-between gap-4 cursor-pointer ${
                 isSelected
-                  ? 'bg-temple-low border-temple-gold shadow-lg shadow-temple-gold/15'
-                  : 'bg-temple-lowest/80 border-temple-outline-dim hover:border-temple-gold/50'
+                  ? 'glass-panel border-temple-gold shadow-lg shadow-temple-gold/15'
+                  : 'glass-card'
               }`}
             >
               <div className="space-y-2">
@@ -105,7 +105,7 @@ export const DarshanPage: React.FC = () => {
                 <p className="text-xs text-temple-crimson-soft font-semibold">{item.teluguName}</p>
                 <p className="text-xs text-temple-muted leading-relaxed">{item.description}</p>
               </div>
-              <div className="pt-3 border-t border-temple-outline-dim space-y-1 text-[11px] text-temple-muted">
+              <div className="pt-3 border-t border-temple-outline-dim/60 space-y-1 text-[11px] text-temple-muted">
                 <p className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5 text-temple-gold" /> Wait: {item.waitEstimate}</p>
                 <p className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-success" /> {item.prasadam}</p>
               </div>
@@ -116,7 +116,7 @@ export const DarshanPage: React.FC = () => {
 
       {/* Booking Form + Summary */}
       <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-8 rounded-2xl border border-temple-outline-dim bg-temple-low/65 p-6 sm:p-8 space-y-6">
+        <div className="lg:col-span-8 rounded-2xl glass-panel p-6 sm:p-8 space-y-6">
           <h2 className="font-headline text-2xl font-bold text-temple-gold-bright">
             1. Select Date, Slot & Devotee Count
           </h2>
@@ -130,7 +130,7 @@ export const DarshanPage: React.FC = () => {
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
                 required
-                className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3.5 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                className="w-full rounded-lg glass-input px-3.5 py-2.5 text-temple-text"
               />
             </label>
             <label className="block space-y-1.5 text-sm">
@@ -140,7 +140,7 @@ export const DarshanPage: React.FC = () => {
               <select
                 value={persons}
                 onChange={(e) => setPersons(Number(e.target.value))}
-                className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3.5 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                className="w-full rounded-lg glass-input px-3.5 py-2.5 text-temple-text"
               >
                 {[1, 2, 3, 4, 5, 6].map((n) => (
                   <option key={n} value={n}>{n} {n === 1 ? 'Devotee' : 'Devotees'}</option>
@@ -160,7 +160,7 @@ export const DarshanPage: React.FC = () => {
                   className={`px-3.5 py-2 rounded-lg text-xs font-mono border transition-colors cursor-pointer ${
                     slot === s
                       ? 'bg-temple-gold text-temple-on-gold border-temple-gold font-bold'
-                      : 'bg-temple-inverse border-temple-outline-dim text-temple-text hover:border-temple-gold'
+                      : 'glass-input text-temple-text hover:border-temple-gold'
                   }`}
                 >
                   {s}
@@ -169,7 +169,7 @@ export const DarshanPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="pt-4 border-t border-temple-outline-dim space-y-4">
+          <div className="pt-4 border-t border-temple-outline-dim/60 space-y-4">
             <h2 className="font-headline text-2xl font-bold text-temple-gold-bright">2. Primary Devotee Details</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <label className="block space-y-1.5 text-sm">
@@ -180,7 +180,7 @@ export const DarshanPage: React.FC = () => {
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Srinivas Rao"
                   required
-                  className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3.5 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="w-full rounded-lg glass-input px-3.5 py-2.5 text-temple-text"
                 />
               </label>
               <label className="block space-y-1.5 text-sm">
@@ -191,7 +191,7 @@ export const DarshanPage: React.FC = () => {
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 98765 43210"
                   required
-                  className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3.5 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="w-full rounded-lg glass-input px-3.5 py-2.5 text-temple-text"
                 />
               </label>
               <label className="block space-y-1.5 text-sm">
@@ -199,7 +199,7 @@ export const DarshanPage: React.FC = () => {
                 <select
                   value={idType}
                   onChange={(e) => setIdType(e.target.value)}
-                  className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3.5 py-2.5 text-temple-text focus:border-temple-gold focus:outline-none"
+                  className="w-full rounded-lg glass-input px-3.5 py-2.5 text-temple-text"
                 >
                   <option>Aadhaar Card</option>
                   <option>Voter ID</option>
@@ -215,12 +215,12 @@ export const DarshanPage: React.FC = () => {
                   onChange={(e) => setIdNumber(e.target.value)}
                   placeholder="XXXX"
                   maxLength={12}
-                  className="w-full rounded-lg bg-temple-inverse border border-temple-outline-dim px-3.5 py-2.5 text-temple-text font-mono focus:border-temple-gold focus:outline-none"
+                  className="w-full rounded-lg glass-input px-3.5 py-2.5 text-temple-text font-mono"
                 />
               </label>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-temple-inverse/70 border border-temple-outline-dim">
+            <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl glass-card">
               <div>
                 <p className="font-semibold text-sm text-temple-text">Add Extra Yadadri Laddu Prasadam (₹30 each)</p>
                 <p className="text-xs text-temple-muted">Collected easily at foothill / hilltop Laddu counters.</p>
@@ -229,7 +229,7 @@ export const DarshanPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setAddLaddus((n) => Math.max(0, n - 1))}
-                  className="w-8 h-8 rounded border border-temple-outline-dim hover:border-temple-gold cursor-pointer"
+                  className="w-8 h-8 rounded glass-input hover:border-temple-gold cursor-pointer"
                 >
                   −
                 </button>
@@ -237,7 +237,7 @@ export const DarshanPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setAddLaddus((n) => Math.min(20, n + 1))}
-                  className="w-8 h-8 rounded border border-temple-outline-dim hover:border-temple-gold cursor-pointer"
+                  className="w-8 h-8 rounded glass-input hover:border-temple-gold cursor-pointer"
                 >
                   +
                 </button>
