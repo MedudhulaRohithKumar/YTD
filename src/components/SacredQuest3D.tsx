@@ -362,7 +362,7 @@ export const SacredQuest3D: React.FC = () => {
           </div>
 
           <div>
-            <h3 className="font-headline text-2xl sm:text-3xl font-bold text-temple-gold-bright leading-tight">
+            <h3 className="font-headline text-lg sm:text-[22px] font-bold text-temple-gold-bright leading-tight">
               {activeStop.title}
             </h3>
             <p className="text-xs uppercase tracking-widest text-temple-crimson-soft font-semibold mt-1">

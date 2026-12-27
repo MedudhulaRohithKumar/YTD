@@ -67,7 +67,7 @@ export const SacredGallery: React.FC<SacredGalleryProps> = ({ photos, onExpand, 
           <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">
             Yadadri Visual Archive • Complete View
           </p>
-          <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text mt-1">
+          <h2 className="font-headline text-[21px] sm:text-[28px] font-bold text-temple-text mt-1">
             {title}
           </h2>
         </div>
@@ -155,7 +155,7 @@ export const SacredGallery: React.FC<SacredGalleryProps> = ({ photos, onExpand, 
             <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-temple-gold">
               {active.category} • Swipe or use arrows
             </span>
-            <h3 className="font-headline text-2xl sm:text-3xl font-bold text-temple-text leading-tight">
+            <h3 className="font-headline text-lg sm:text-[22px] font-bold text-temple-text leading-tight">
               {active.title}
             </h3>
             <p className="text-sm text-temple-muted leading-relaxed">{active.caption}</p>

@@ -67,10 +67,10 @@ export const DarshanPage: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-[#040a1a]/92 via-[#040a1a]/75 to-transparent flex items-center">
           <div className="p-6 sm:p-10 max-w-2xl space-y-2">
             <p className="text-xs font-mono uppercase tracking-[0.22em] photo-overlay-gold">Online Ticketing • Demo Portal</p>
-            <h1 className="font-headline text-3xl sm:text-5xl font-bold photo-overlay-text">
+            <h1 className="font-headline text-[22px] sm:text-[30px] font-bold photo-overlay-text">
               Darshanam Booking
             </h1>
-            <p className="text-sm sm:text-base photo-overlay-muted">
+            <p className="text-[13px] sm:text-sm photo-overlay-muted">
               Reserve Free Sarva Darshan advisories, Seeghra ₹150, Athi Seeghra ₹100 (with Laddu), or VIP Break Darshan ₹300 slots.
             </p>
           </div>
@@ -101,7 +101,7 @@ export const DarshanPage: React.FC = () => {
                     {item.price === 0 ? 'Free' : `₹${item.price}`}
                   </span>
                 </div>
-                <h2 className="font-headline text-2xl font-bold text-temple-text leading-tight">{item.name}</h2>
+                <h2 className="font-headline text-lg sm:text-xl font-bold text-temple-text leading-tight">{item.name}</h2>
                 <p className="text-xs text-temple-crimson-soft font-semibold">{item.teluguName}</p>
                 <p className="text-xs text-temple-muted leading-relaxed">{item.description}</p>
               </div>
@@ -117,7 +117,7 @@ export const DarshanPage: React.FC = () => {
       {/* Booking Form + Summary */}
       <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-8 rounded-2xl glass-panel p-6 sm:p-8 space-y-6">
-          <h2 className="font-headline text-2xl font-bold text-temple-gold-bright">
+          <h2 className="font-headline text-lg sm:text-xl font-bold text-temple-gold-bright">
             1. Select Date, Slot & Devotee Count
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -170,7 +170,7 @@ export const DarshanPage: React.FC = () => {
           </div>
 
           <div className="pt-4 border-t border-temple-outline-dim/60 space-y-4">
-            <h2 className="font-headline text-2xl font-bold text-temple-gold-bright">2. Primary Devotee Details</h2>
+            <h2 className="font-headline text-lg sm:text-xl font-bold text-temple-gold-bright">2. Primary Devotee Details</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <label className="block space-y-1.5 text-sm">
                 <span className="text-temple-muted font-medium">Full Name (as per ID) *</span>
@@ -248,7 +248,7 @@ export const DarshanPage: React.FC = () => {
 
         {/* Summary Card */}
         <aside className="lg:col-span-4 rounded-2xl border gold-ceremonial-border surface-glass p-6 space-y-5 lg:sticky lg:top-24">
-          <h2 className="font-headline text-2xl font-bold text-temple-gold-bright">Booking Summary</h2>
+          <h2 className="font-headline text-lg sm:text-xl font-bold text-temple-gold-bright">Booking Summary</h2>
           <div className="space-y-3 text-sm border-b border-temple-outline-dim pb-4">
             <div className="flex justify-between">
               <span className="text-temple-muted">Darshan Tier</span>
@@ -273,7 +273,7 @@ export const DarshanPage: React.FC = () => {
           </div>
           <div className="flex items-center justify-between">
             <span className="font-semibold text-temple-text">Grand Total</span>
-            <span className="inline-flex items-center font-mono text-2xl font-bold text-temple-gold-bright tabular-nums">
+            <span className="inline-flex items-center font-mono text-lg sm:text-xl font-bold text-temple-gold-bright tabular-nums">
               <IndianRupee className="w-5 h-5" />
               {grandTotal === 0 ? 'Free' : grandTotal.toLocaleString('en-IN')}
             </span>

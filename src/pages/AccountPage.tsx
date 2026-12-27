@@ -113,7 +113,7 @@ export const AccountPage: React.FC = () => {
       <div className="lg:col-span-6 relative rounded-2xl overflow-hidden border gold-ceremonial-border hidden lg:block bg-[#040a1a]">
         <img src={TEMPLE_IMAGES.narasimhaIdol} alt="Sri Lakshmi Narasimha Swamy presiding idol" decoding="async" className="w-full h-[520px] object-cover object-[50%_24%]" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#040a1a]/92 via-[#040a1a]/30 to-transparent p-8 flex flex-col justify-end space-y-2">
-          <p className="font-headline text-3xl font-bold photo-overlay-gold">Devotee Portal</p>
+          <p className="font-headline text-2xl font-bold photo-overlay-gold">Devotee Portal</p>
           <p className="text-sm photo-overlay-muted">
             Sign in to jump straight to your personal Dashboard — manage Darshan e-Passes, Arjitha Sevas, rooms, family members, and e-Hundi receipts.
           </p>
@@ -123,7 +123,7 @@ export const AccountPage: React.FC = () => {
       <div className="lg:col-span-6 rounded-2xl glass-panel border gold-ceremonial-border p-6 sm:p-8 space-y-6">
         <div>
           <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Devotee Authentication</p>
-          <h1 className="font-headline text-3xl font-bold text-temple-text mt-1">Sign In to Dashboard</h1>
+          <h1 className="font-headline text-2xl font-bold text-temple-text mt-1">Sign In to Dashboard</h1>
           <p className="text-xs text-temple-muted mt-1">
             New pilgrim?{' '}
             <Link to="/register" className="text-temple-gold font-semibold hover:underline">

@@ -103,7 +103,7 @@ export const DashboardPage: React.FC = () => {
         />
         <div className="relative z-10 p-6 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-start sm:items-center gap-4">
-            <span className="w-16 h-16 rounded-2xl bg-gradient-to-br from-temple-gold-bright to-temple-gold text-temple-on-gold flex items-center justify-center font-headline text-2xl font-bold shadow-xl shadow-temple-gold/25 shrink-0">
+            <span className="w-16 h-16 rounded-2xl bg-gradient-to-br from-temple-gold-bright to-temple-gold text-temple-on-gold flex items-center justify-center font-headline text-xl font-bold shadow-xl shadow-temple-gold/25 shrink-0">
               {initials}
             </span>
             <div className="space-y-1.5">
@@ -122,7 +122,7 @@ export const DashboardPage: React.FC = () => {
                 <span style={{ color: 'var(--hero-sub-color)' }}>{live.istTime} IST</span>
               </div>
               <h1
-                className="font-headline text-3xl sm:text-4xl font-bold"
+                className="font-headline text-xl sm:text-[26px] font-bold"
                 style={{ color: 'var(--hero-title-color)' }}
               >
                 Om Namo Narasimhaya, {user.name.split(' ')[0]}
@@ -170,17 +170,17 @@ export const DashboardPage: React.FC = () => {
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="rounded-xl p-5 glass-panel">
           <p className="text-[11px] font-mono uppercase tracking-widest text-temple-muted">Upcoming Passes</p>
-          <p className="font-mono text-3xl font-bold text-success mt-1 tabular-nums">{upcomingCount}</p>
+          <p className="font-mono text-lg sm:text-xl font-bold text-success mt-1 tabular-nums">{upcomingCount}</p>
           <p className="text-xs text-temple-muted mt-0.5">Active QR e-Passes</p>
         </div>
         <div className="rounded-xl p-5 glass-panel">
           <p className="text-[11px] font-mono uppercase tracking-widest text-temple-muted">Total Bookings</p>
-          <p className="font-mono text-3xl font-bold text-temple-text mt-1 tabular-nums">{bookings.length}</p>
+          <p className="font-mono text-lg sm:text-xl font-bold text-temple-text mt-1 tabular-nums">{bookings.length}</p>
           <p className="text-xs text-temple-muted mt-0.5">Darshan • Sevas • Rooms</p>
         </div>
         <div className="rounded-xl p-5 glass-panel">
           <p className="text-[11px] font-mono uppercase tracking-widest text-temple-muted">Offerings &amp; Passes</p>
-          <p className="font-mono text-3xl font-bold text-temple-gold-bright mt-1 tabular-nums inline-flex items-center">
+          <p className="font-mono text-lg sm:text-xl font-bold text-temple-gold-bright mt-1 tabular-nums inline-flex items-center">
             <IndianRupee className="w-5 h-5" />
             {totalOfferings.toLocaleString('en-IN')}
           </p>
@@ -188,7 +188,7 @@ export const DashboardPage: React.FC = () => {
         </div>
         <div className="rounded-xl p-5 glass-panel">
           <p className="text-[11px] font-mono uppercase tracking-widest text-temple-muted">Saved Family</p>
-          <p className="font-mono text-3xl font-bold text-temple-blue mt-1 tabular-nums">{family.length}</p>
+          <p className="font-mono text-lg sm:text-xl font-bold text-temple-blue mt-1 tabular-nums">{family.length}</p>
           <p className="text-xs text-temple-muted mt-0.5">Ready for quick booking</p>
         </div>
       </section>
@@ -198,7 +198,7 @@ export const DashboardPage: React.FC = () => {
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Devotee Services Hub</p>
-            <h2 className="font-headline text-2xl sm:text-3xl font-bold text-temple-text mt-0.5">
+            <h2 className="font-headline text-[19px] sm:text-[24px] font-bold text-temple-text mt-0.5">
               What would you like to do today?
             </h2>
           </div>
@@ -226,7 +226,7 @@ export const DashboardPage: React.FC = () => {
         {/* Passes & Receipts */}
         <section className="lg:col-span-8 rounded-2xl p-5 sm:p-6 glass-panel space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h2 className="font-headline text-2xl font-bold text-temple-gold-bright">
+            <h2 className="font-headline text-lg sm:text-xl font-bold text-temple-gold-bright">
               Your e-Passes &amp; Receipts
             </h2>
             <div className="inline-flex flex-wrap gap-1.5">
@@ -277,7 +277,7 @@ export const DashboardPage: React.FC = () => {
                         {b.status}
                       </span>
                     </div>
-                    <p className="font-headline text-xl font-bold text-temple-text truncate">{b.title}</p>
+                    <p className="font-headline text-[17px] font-bold text-temple-text truncate">{b.title}</p>
                     <p className="text-xs text-temple-muted font-mono">
                       {b.date} {b.slot ? `• ${b.slot}` : ''}
                     </p>
@@ -313,7 +313,7 @@ export const DashboardPage: React.FC = () => {
         {/* Family Members Manager */}
         <section id="family" className="lg:col-span-4 rounded-2xl p-5 sm:p-6 glass-panel space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="font-headline text-2xl font-bold text-temple-gold-bright flex items-center gap-2">
+            <h2 className="font-headline text-lg sm:text-xl font-bold text-temple-gold-bright flex items-center gap-2">
               <Users className="w-5 h-5" /> Family Members
             </h2>
             <button

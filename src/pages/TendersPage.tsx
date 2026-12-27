@@ -26,7 +26,7 @@ export const TendersPage: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-[#040a1a]/92 via-[#040a1a]/78 to-transparent flex items-center">
           <div className="p-6 sm:p-10 max-w-2xl space-y-2">
             <p className="text-xs font-mono uppercase tracking-[0.22em] photo-overlay-gold">Endowments Department Notices</p>
-            <h1 className="font-headline text-3xl sm:text-5xl font-bold photo-overlay-text">
+            <h1 className="font-headline text-[22px] sm:text-[30px] font-bold photo-overlay-text">
               Tenders &amp; Notifications
             </h1>
             <p className="text-sm photo-overlay-muted">
@@ -87,7 +87,7 @@ export const TendersPage: React.FC = () => {
                   {n.status}
                 </span>
               </div>
-              <h2 className="font-headline text-2xl font-bold text-temple-text">{n.title}</h2>
+              <h2 className="font-headline text-lg sm:text-xl font-bold text-temple-text">{n.title}</h2>
               <p className="text-sm text-temple-muted">{n.summary}</p>
               <div className="flex flex-wrap gap-4 text-xs font-mono text-temple-muted pt-1">
                 <span className="inline-flex items-center gap-1"><Calendar className="w-3.5 h-3.5 text-temple-gold" /> Published: {n.date}</span>

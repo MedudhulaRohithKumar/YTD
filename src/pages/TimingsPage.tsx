@@ -35,10 +35,10 @@ export const TimingsPage: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-[#040a1a]/92 via-[#040a1a]/75 to-transparent flex items-center">
           <div className="p-6 sm:p-10 max-w-2xl space-y-3">
             <p className="text-xs font-mono uppercase tracking-[0.22em] photo-overlay-gold">Pancharatra Agama Daily Timetable</p>
-            <h1 className="font-headline text-3xl sm:text-5xl font-bold photo-overlay-text">
+            <h1 className="font-headline text-[22px] sm:text-[30px] font-bold photo-overlay-text">
               Temple Timings &amp; Rituals
             </h1>
-            <p className="text-sm sm:text-base photo-overlay-muted">
+            <p className="text-[13px] sm:text-sm photo-overlay-muted">
               Complete daily schedule from Suprabhatam (04:00 AM) to Shayanotsavam (09:45 PM), live highlighted in Indian Standard Time (IST).
             </p>
           </div>
@@ -49,7 +49,7 @@ export const TimingsPage: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="rounded-xl p-5 glass-panel border gold-ceremonial-border space-y-1.5">
           <p className="text-[11px] font-mono uppercase tracking-widest text-temple-muted">Current Temple Status</p>
-          <p className="flex items-center gap-2 font-headline text-2xl font-bold text-temple-text">
+          <p className="flex items-center gap-2 font-headline text-lg sm:text-xl font-bold text-temple-text">
             <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${live.isOpen ? 'bg-success pulse-dot' : 'bg-warning'}`} />
             <span>{live.label}</span>
           </p>
@@ -58,7 +58,7 @@ export const TimingsPage: React.FC = () => {
 
         <div className="rounded-xl p-5 glass-panel space-y-1.5">
           <p className="text-[11px] font-mono uppercase tracking-widest text-temple-muted">Up Next</p>
-          <p className="font-headline text-2xl font-bold text-temple-gold-bright">{nextRitual.title}</p>
+          <p className="font-headline text-lg sm:text-xl font-bold text-temple-gold-bright">{nextRitual.title}</p>
           <p className="text-xs font-mono text-temple-muted tabular-nums">{nextRitual.timeRange}</p>
         </div>
 
@@ -66,7 +66,7 @@ export const TimingsPage: React.FC = () => {
           <p className="text-[11px] font-mono uppercase tracking-widest text-temple-crimson-soft flex items-center gap-1.5">
             <AlertTriangle className="w-3.5 h-3.5" /> Midday Sanctum Break
           </p>
-          <p className="font-headline text-2xl font-bold text-temple-text">Dwarabandhanam</p>
+          <p className="font-headline text-lg sm:text-xl font-bold text-temple-text">Dwarabandhanam</p>
           <p className="text-xs font-mono text-temple-muted">03:00 PM – 04:00 PM Daily (Queues pause)</p>
         </div>
       </div>
@@ -149,7 +149,7 @@ export const TimingsPage: React.FC = () => {
                       </span>
                     </td>
                     <td className="py-4 px-5">
-                      <p className="font-headline text-xl font-bold text-temple-text leading-snug">{item.title}</p>
+                      <p className="font-headline text-[17px] font-bold text-temple-text leading-snug">{item.title}</p>
                       <p className="text-xs text-temple-muted">{item.subtitle}</p>
                     </td>
                     <td className="py-4 px-5">
@@ -181,7 +181,7 @@ export const TimingsPage: React.FC = () => {
       {/* Special Day Advisories & Darshan Windows */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="rounded-2xl p-6 glass-panel border gold-ceremonial-border space-y-4">
-          <h2 className="font-headline text-2xl font-bold text-temple-gold-bright flex items-center gap-2">
+          <h2 className="font-headline text-lg sm:text-xl font-bold text-temple-gold-bright flex items-center gap-2">
             <Calendar className="w-5 h-5" /> Peak Days &amp; Special Timings
           </h2>
           <ul className="space-y-3 text-sm text-temple-muted">
@@ -206,7 +206,7 @@ export const TimingsPage: React.FC = () => {
 
         <div className="rounded-2xl p-6 glass-panel flex flex-col justify-between gap-6">
           <div className="space-y-3">
-            <h2 className="font-headline text-2xl font-bold text-temple-text flex items-center gap-2">
+            <h2 className="font-headline text-lg sm:text-xl font-bold text-temple-text flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-temple-gold" /> Plan Your Visit Around Rituals
             </h2>
             <p className="text-sm text-temple-muted leading-relaxed">

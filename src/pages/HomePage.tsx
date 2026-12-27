@@ -281,12 +281,12 @@ export const HomePage: React.FC = () => {
             </div>
 
             <h1
-              className="hero-title font-display text-4xl sm:text-5xl lg:text-[60px] leading-[1.08] font-bold gold-sheen-text"
+              className="hero-title font-display text-2xl sm:text-3xl lg:text-4xl leading-[1.15] font-bold gold-sheen-text"
               style={{ color: 'var(--hero-title-color)' }}
             >
               {t.heroTitle}
               <span
-                className="block font-headline italic font-semibold text-2xl sm:text-3xl lg:text-4xl mt-2 tracking-wide"
+                className="block font-headline italic font-semibold text-[17px] sm:text-xl lg:text-[22px] mt-1.5 tracking-wide"
                 style={{ color: 'var(--hero-gold-color)' }}
               >
                 {t.heroSubtitleLine}
@@ -294,7 +294,7 @@ export const HomePage: React.FC = () => {
             </h1>
 
             <p
-              className="hero-sub text-base sm:text-lg leading-relaxed max-w-2xl"
+              className="hero-sub text-[13px] sm:text-[15px] leading-relaxed max-w-2xl"
               style={{ color: 'var(--hero-sub-color)' }}
             >
               {t.heroSub}
@@ -303,7 +303,7 @@ export const HomePage: React.FC = () => {
             <div className="hero-actions flex flex-wrap items-center gap-3.5 pt-2">
               <Link
                 to="/darshan"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-temple-gold text-temple-on-gold font-bold text-sm sm:text-base hover:bg-temple-gold-bright transition-colors shadow-lg shadow-temple-gold/25"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-temple-gold text-temple-on-gold font-bold text-sm hover:bg-temple-gold-bright transition-colors shadow-lg shadow-temple-gold/25"
               >
                 <span>{t.ctaBookDarshan}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -311,7 +311,7 @@ export const HomePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => scrollToSection('heritage')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md backdrop-blur-md border font-semibold text-sm sm:text-base transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md backdrop-blur-md border font-semibold text-sm transition-colors cursor-pointer"
                 style={{
                   background: 'var(--hero-chip-bg)',
                   borderColor: 'var(--hero-chip-border)',
@@ -352,7 +352,7 @@ export const HomePage: React.FC = () => {
                 }}
               >
                 <p className="text-[11px] uppercase tracking-widest" style={{ color: 'var(--hero-sub-color)' }}>{m.k}</p>
-                <p className="font-mono text-xl font-bold mt-1 tabular-nums" style={{ color: m.color }}>{m.v}</p>
+                <p className="font-mono text-base sm:text-lg font-bold mt-1 tabular-nums" style={{ color: m.color }}>{m.v}</p>
                 <p className="text-xs mt-0.5 truncate" style={{ color: 'var(--hero-sub-color)' }}>{m.s}</p>
               </div>
             ))}
@@ -426,7 +426,7 @@ export const HomePage: React.FC = () => {
             <p className="text-xs font-mono uppercase tracking-[0.24em] text-temple-gold">
               Explore • Yadadri Journey
             </p>
-            <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text gold-sheen-text">
+            <h2 className="font-headline text-[21px] sm:text-[28px] font-bold text-temple-text gold-sheen-text">
               A Sacred Architectural Voyage
             </h2>
           </div>
@@ -482,7 +482,7 @@ export const HomePage: React.FC = () => {
               <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
                 <div className="space-y-1.5">
                   <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-temple-crimson-soft">{card.eyebrow}</p>
-                  <h3 className="font-headline text-2xl sm:text-[26px] font-bold text-temple-text leading-tight">
+                  <h3 className="font-headline text-lg sm:text-[21px] font-bold text-temple-text leading-tight">
                     {card.title}
                   </h3>
                   <p className="text-sm text-temple-muted leading-relaxed">{card.description}</p>
@@ -509,10 +509,10 @@ export const HomePage: React.FC = () => {
       <section id="heritage" className="gsap-section max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-12 scroll-mt-24">
         <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
           <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Sacred Sanctum Experience</p>
-          <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text gold-sheen-text">
+          <h2 className="font-headline text-[21px] sm:text-[28px] font-bold text-temple-text gold-sheen-text">
             {t.sectionQuestTitle}
           </h2>
-          <p className="text-sm sm:text-base text-temple-muted">{t.sectionQuestSub}</p>
+          <p className="text-[13px] sm:text-sm text-temple-muted">{t.sectionQuestSub}</p>
         </div>
         <SacredQuest3D />
       </section>
@@ -525,10 +525,10 @@ export const HomePage: React.FC = () => {
           <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">
             Scroll to Stack • Pancha Narasimha Kshetram
           </p>
-          <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text gold-sheen-text">
+          <h2 className="font-headline text-[21px] sm:text-[28px] font-bold text-temple-text gold-sheen-text">
             {t.sectionPanchaTitle}
           </h2>
-          <p className="text-sm sm:text-base text-temple-muted">{t.sectionPanchaSub}</p>
+          <p className="text-[13px] sm:text-sm text-temple-muted">{t.sectionPanchaSub}</p>
         </div>
 
         <StackedDeck baseTop={92} stepOffset={8} gapClass="gap-6 md:gap-10">
@@ -570,13 +570,13 @@ export const HomePage: React.FC = () => {
                         {form.sanskrit}
                       </span>
                     </div>
-                    <h3 className="font-headline text-3xl sm:text-4xl font-bold text-temple-text leading-tight">
+                    <h3 className="font-headline text-lg sm:text-[22px] font-bold text-temple-text leading-tight">
                       {form.name}
                     </h3>
                     <p className="text-xs font-mono uppercase tracking-[0.2em] text-temple-crimson-soft">
                       {form.epithet}
                     </p>
-                    <p className="text-sm sm:text-base text-temple-muted leading-relaxed">
+                    <p className="text-[13px] sm:text-sm text-temple-muted leading-relaxed">
                       {form.description}
                     </p>
                   </div>
@@ -615,8 +615,8 @@ export const HomePage: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div className="space-y-2 max-w-2xl">
             <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Agama Schedule • Key Highlights</p>
-            <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text">{t.sectionTimingsTitle}</h2>
-            <p className="text-sm sm:text-base text-temple-muted">{t.sectionTimingsSub}</p>
+            <h2 className="font-headline text-[21px] sm:text-[28px] font-bold text-temple-text">{t.sectionTimingsTitle}</h2>
+            <p className="text-[13px] sm:text-sm text-temple-muted">{t.sectionTimingsSub}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <div className="inline-flex p-1 rounded-lg glass-panel">
@@ -680,7 +680,7 @@ export const HomePage: React.FC = () => {
                     <Clock className="w-3.5 h-3.5" />
                     {item.timeRange}
                   </p>
-                  <h3 className="font-headline text-xl font-bold text-temple-text mt-1">{item.title}</h3>
+                  <h3 className="font-headline text-[17px] font-bold text-temple-text mt-1">{item.title}</h3>
                   <p className="text-xs text-temple-muted mt-1 leading-relaxed">{item.description}</p>
                 </div>
               </div>
@@ -704,7 +704,7 @@ export const HomePage: React.FC = () => {
             Krishna Sila Craftsmanship
           </p>
           <blockquote
-            className="font-headline italic text-2xl sm:text-4xl font-semibold leading-snug"
+            className="font-headline italic text-lg sm:text-[26px] font-semibold leading-snug"
             style={{ color: 'var(--hero-title-color)' }}
           >
             “Carved in enduring black granite without steel, consecrated with ancient Agama devotion to stand for a thousand years.”
@@ -738,7 +738,7 @@ export const HomePage: React.FC = () => {
             <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">
               Scroll to Stack • Utsavam Calendar
             </p>
-            <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text mt-1">
+            <h2 className="font-headline text-[21px] sm:text-[28px] font-bold text-temple-text mt-1">
               {t.sectionFestivalsTitle}
             </h2>
           </div>
@@ -774,13 +774,13 @@ export const HomePage: React.FC = () => {
                 <p className="font-mono text-xs text-temple-gold">
                   {fest.month} • {fest.duration}
                 </p>
-                <h3 className="font-headline text-2xl sm:text-4xl font-bold text-temple-text leading-tight">
+                <h3 className="font-headline text-lg sm:text-[22px] font-bold text-temple-text leading-tight">
                   {fest.name}
                 </h3>
                 <p className="text-xs font-semibold uppercase tracking-wider text-temple-crimson-soft">
                   {fest.highlight}
                 </p>
-                <p className="text-sm sm:text-base text-temple-muted leading-relaxed">{fest.description}</p>
+                <p className="text-[13px] sm:text-sm text-temple-muted leading-relaxed">{fest.description}</p>
               </div>
             </article>
           ))}
@@ -793,7 +793,7 @@ export const HomePage: React.FC = () => {
       <section id="pilgrimage" className="gsap-section max-w-7xl mx-auto px-4 sm:px-6 py-12 scroll-mt-24">
         <div className="mb-10 space-y-2">
           <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Pilgrim Transit &amp; Circuit</p>
-          <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text">{t.sectionReachTitle}</h2>
+          <h2 className="font-headline text-[21px] sm:text-[28px] font-bold text-temple-text">{t.sectionReachTitle}</h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10 gsap-stagger">
@@ -804,7 +804,7 @@ export const HomePage: React.FC = () => {
                 <span className="font-mono text-xs text-temple-blue">{r.duration}</span>
               </div>
               <div>
-                <p className="font-mono text-3xl font-bold text-temple-gold-bright tabular-nums">
+                <p className="font-mono text-lg sm:text-xl font-bold text-temple-gold-bright tabular-nums">
                   <span className="distance-counter" data-target={r.distance}>{r.distance}</span> {r.unit}
                 </p>
                 <h3 className="font-semibold text-base text-temple-text mt-1">{r.mode}</h3>
@@ -820,7 +820,7 @@ export const HomePage: React.FC = () => {
               <img src={stop.image} alt={stop.name} loading="lazy" className="w-full h-40 object-cover" />
               <div className="p-4 space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-headline text-xl font-bold text-temple-text">{stop.name}</h3>
+                  <h3 className="font-headline text-[17px] font-bold text-temple-text">{stop.name}</h3>
                   <span className="inline-flex items-center gap-1 text-xs font-mono text-temple-gold shrink-0">
                     <MapPin className="w-3.5 h-3.5" /> {stop.distance}
                   </span>
@@ -836,12 +836,12 @@ export const HomePage: React.FC = () => {
       <section id="dos-donts" className="gsap-section max-w-7xl mx-auto px-4 sm:px-6 py-12 scroll-mt-24">
         <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
           <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Tradition &amp; Dress Code</p>
-          <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text">{t.sectionGuideTitle}</h2>
+          <h2 className="font-headline text-[21px] sm:text-[28px] font-bold text-temple-text">{t.sectionGuideTitle}</h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="rounded-xl p-6 sm:p-8 glass-panel border-success/35 space-y-4">
-            <h3 className="font-headline text-2xl font-bold text-success flex items-center gap-2">
+            <h3 className="font-headline text-lg sm:text-xl font-bold text-success flex items-center gap-2">
               <CheckCircle2 className="w-6 h-6" /> Do&apos;s — Welcome Practices
             </h3>
             <ul className="space-y-3">
@@ -855,7 +855,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="rounded-xl p-6 sm:p-8 glass-panel border-temple-crimson-soft/40 space-y-4">
-            <h3 className="font-headline text-2xl font-bold text-temple-crimson-soft flex items-center gap-2">
+            <h3 className="font-headline text-lg sm:text-xl font-bold text-temple-crimson-soft flex items-center gap-2">
               <XCircle className="w-6 h-6" /> Don&apos;ts — Kindly Avoid
             </h3>
             <ul className="space-y-3">
@@ -875,7 +875,7 @@ export const HomePage: React.FC = () => {
         <div className="rounded-2xl p-6 sm:p-10 glass-panel border gold-ceremonial-border flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Devotee Portal</p>
-            <h2 className="font-headline text-3xl sm:text-4xl font-bold text-temple-text">
+            <h2 className="font-headline text-[20px] sm:text-[26px] font-bold text-temple-text">
               Register Your Family for Effortless Darshan
             </h2>
             <p className="text-sm text-temple-muted">

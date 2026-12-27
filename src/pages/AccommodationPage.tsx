@@ -62,10 +62,10 @@ export const AccommodationPage: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-[#040a1a]/92 via-[#040a1a]/78 to-transparent flex items-center">
           <div className="p-6 sm:p-10 max-w-2xl space-y-2">
             <p className="text-xs font-mono uppercase tracking-[0.22em] photo-overlay-gold">481 Rooms &amp; 7 Halls</p>
-            <h1 className="font-headline text-3xl sm:text-5xl font-bold photo-overlay-text">
+            <h1 className="font-headline text-[22px] sm:text-[30px] font-bold photo-overlay-text">
               Rooms &amp; Cottages
             </h1>
-            <p className="text-sm sm:text-base photo-overlay-muted">
+            <p className="text-[13px] sm:text-sm photo-overlay-muted">
               Official Devasthanam choultries, AC suites, and pilgrim halls across Uphill (294 rooms) and Downhill (187 rooms + 7 halls).
             </p>
           </div>
@@ -82,7 +82,7 @@ export const AccommodationPage: React.FC = () => {
         ].map((st) => (
           <div key={st.label} className="rounded-xl p-4 glass-panel">
             <p className="text-[11px] uppercase tracking-widest text-temple-muted">{st.label}</p>
-            <p className="font-mono text-2xl font-bold text-temple-gold-bright mt-1 tabular-nums">{st.value}</p>
+            <p className="font-mono text-lg sm:text-xl font-bold text-temple-gold-bright mt-1 tabular-nums">{st.value}</p>
             <p className="text-xs text-temple-muted mt-0.5">{st.sub}</p>
           </div>
         ))}
@@ -121,7 +121,7 @@ export const AccommodationPage: React.FC = () => {
             <div className="p-5 flex-1 flex flex-col justify-between gap-4">
               <div className="space-y-2.5">
                 <div className="flex items-start justify-between gap-2">
-                  <h2 className="font-headline text-2xl font-bold text-temple-text leading-tight">{block.name}</h2>
+                  <h2 className="font-headline text-lg sm:text-xl font-bold text-temple-text leading-tight">{block.name}</h2>
                   <span className="font-mono text-sm font-bold text-temple-gold-bright whitespace-nowrap">
                     ₹{block.priceMin}–{block.priceMax}
                   </span>
@@ -223,7 +223,7 @@ export const AccommodationPage: React.FC = () => {
                 <p className="font-semibold text-temple-text flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5 text-success" /> Demo Allotment Preview</p>
                 <p>₹{ratePerNight} × {nights} night(s)</p>
               </div>
-              <span className="inline-flex items-center font-mono text-2xl font-bold text-temple-gold-bright tabular-nums">
+              <span className="inline-flex items-center font-mono text-lg sm:text-xl font-bold text-temple-gold-bright tabular-nums">
                 <IndianRupee className="w-5 h-5" />
                 {(ratePerNight * nights).toLocaleString('en-IN')}
               </span>

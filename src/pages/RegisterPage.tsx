@@ -130,14 +130,14 @@ export const RegisterPage: React.FC = () => {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#040a1a]/92 via-[#040a1a]/30 to-transparent p-6 flex flex-col justify-end">
               <p className="text-xs font-mono uppercase tracking-[0.22em] photo-overlay-gold">Devotee Registration</p>
-              <h1 className="font-headline text-3xl font-bold photo-overlay-text mt-1">
+              <h1 className="font-headline text-[22px] font-bold photo-overlay-text mt-1">
                 Create Your Pilgrim Account
               </h1>
             </div>
           </div>
 
           <div className="rounded-2xl p-6 border border-temple-outline-dim surface-glass space-y-4">
-            <h2 className="font-headline text-xl font-bold text-temple-gold-bright">Account Benefits</h2>
+            <h2 className="font-headline text-[17px] font-bold text-temple-gold-bright">Account Benefits</h2>
             <ul className="space-y-3 text-sm text-temple-muted">
               {[
                 'Faster 1-click Darshan & Arjitha Seva bookings with saved Gotram & Nakshatram.',
@@ -170,7 +170,7 @@ export const RegisterPage: React.FC = () => {
               <UserPlus className="w-5 h-5" />
             </span>
             <div>
-              <h2 className="font-headline text-2xl font-bold text-temple-text">Devotee Profile Details</h2>
+              <h2 className="font-headline text-xl font-bold text-temple-text">Devotee Profile Details</h2>
               <p className="text-xs text-temple-muted">Fields marked with * are required for e-Pass verification.</p>
             </div>
           </div>
@@ -260,7 +260,7 @@ export const RegisterPage: React.FC = () => {
 
           {/* Sankalpam & Photo ID */}
           <div className="pt-4 border-t border-temple-outline-dim space-y-4">
-            <h3 className="font-headline text-xl font-bold text-temple-gold-bright">Sankalpam &amp; ID Preferences</h3>
+            <h3 className="font-headline text-[17px] font-bold text-temple-gold-bright">Sankalpam &amp; ID Preferences</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <label className="block space-y-1 text-sm">
                 <span className="text-temple-muted font-medium">Gotram</span>
@@ -315,7 +315,7 @@ export const RegisterPage: React.FC = () => {
           <div className="pt-4 border-t border-temple-outline-dim space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h3 className="font-headline text-xl font-bold text-temple-gold-bright">Family Members (Optional)</h3>
+                <h3 className="font-headline text-[17px] font-bold text-temple-gold-bright">Family Members (Optional)</h3>
                 <p className="text-xs text-temple-muted">Pre-save pilgrim names for rapid family bookings.</p>
               </div>
               <button

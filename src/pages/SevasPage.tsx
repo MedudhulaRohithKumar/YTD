@@ -62,10 +62,10 @@ export const SevasPage: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-[#040a1a]/92 via-[#040a1a]/75 to-transparent flex items-center">
           <div className="p-6 sm:p-10 max-w-2xl space-y-2">
             <p className="text-xs font-mono uppercase tracking-[0.22em] photo-overlay-gold">Authentic Devasthanam Tariff</p>
-            <h1 className="font-headline text-3xl sm:text-5xl font-bold photo-overlay-text">
+            <h1 className="font-headline text-[22px] sm:text-[30px] font-bold photo-overlay-text">
               Arjitha Sevas &amp; Schedules
             </h1>
-            <p className="text-sm sm:text-base photo-overlay-muted">
+            <p className="text-[13px] sm:text-sm photo-overlay-muted">
               Complete schedule of daily, weekly, homam, and Swathi Nakshatram sevas performed at Sri Lakshmi Narasimha Swamy Devasthanam.
             </p>
           </div>
@@ -118,12 +118,12 @@ export const SevasPage: React.FC = () => {
                 <span className="px-2.5 py-0.5 rounded-full bg-temple-container/80 text-[11px] font-semibold text-temple-gold-bright">
                   {seva.category}
                 </span>
-                <span className="inline-flex items-center font-mono text-xl font-bold text-temple-gold-bright tabular-nums">
+                <span className="inline-flex items-center font-mono text-base sm:text-lg font-bold text-temple-gold-bright tabular-nums">
                   <IndianRupee className="w-4 h-4" />
                   {seva.price.toLocaleString('en-IN')}
                 </span>
               </div>
-              <h2 className="font-headline text-2xl font-bold text-temple-text leading-snug">{seva.name}</h2>
+              <h2 className="font-headline text-lg sm:text-xl font-bold text-temple-text leading-snug">{seva.name}</h2>
               <p className="text-sm text-temple-muted leading-relaxed">{seva.description}</p>
               <div className="space-y-1.5 pt-2 border-t border-temple-outline-dim/60 text-xs text-temple-muted">
                 <p className="flex items-center gap-1.5 font-mono">

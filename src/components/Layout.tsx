@@ -292,7 +292,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           >
             <TempleLogo size="md" className="group-hover:scale-105 transition-transform" />
             <div className="flex flex-col min-w-0">
-              <span className="font-headline text-lg sm:text-[21px] font-bold text-temple-text leading-tight truncate group-hover:text-temple-gold-bright transition-colors">
+              <span className="font-headline text-[15px] sm:text-[17px] font-bold text-temple-text leading-tight truncate group-hover:text-temple-gold-bright transition-colors">
                 {t.brandTitle}
               </span>
               <span className="text-[10px] font-semibold text-temple-crimson-soft uppercase tracking-[0.14em] truncate">
@@ -477,7 +477,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             <div className="flex items-center gap-3">
               <TempleLogo size="md" />
               <div>
-                <p className="font-headline text-xl font-bold text-temple-text leading-tight">Yadagirigutta</p>
+                <p className="font-headline text-lg font-bold text-temple-text leading-tight">Yadagirigutta</p>
                 <p className="text-[11px] uppercase tracking-widest text-temple-gold">Devasthanam • Telangana</p>
               </div>
             </div>

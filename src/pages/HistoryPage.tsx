@@ -109,10 +109,10 @@ export const HistoryPage: React.FC = () => {
             <p className="text-xs font-mono uppercase tracking-[0.22em] photo-overlay-gold">
               Sthala Puranam &amp; Sacred Architecture
             </p>
-            <h1 className="font-headline text-3xl sm:text-5xl lg:text-6xl font-bold photo-overlay-text leading-tight">
+            <h1 className="font-headline text-[22px] sm:text-[28px] lg:text-[32px] font-bold photo-overlay-text leading-tight">
               History &amp; Krishna Sila Architecture
             </h1>
-            <p className="text-sm sm:text-base photo-overlay-muted">
+            <p className="text-[13px] sm:text-sm photo-overlay-muted">
               Scroll through layered stacked decks covering Sage Yadarishi’s cave penance, zero-steel granite joinery, four classical temple traditions, and the 1,900-acre Yadadri master plan.
             </p>
           </div>
@@ -126,7 +126,7 @@ export const HistoryPage: React.FC = () => {
             <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">
               Scroll to Stack • Engineering &amp; Craft
             </p>
-            <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text mt-1">
+            <h2 className="font-headline text-[21px] sm:text-[28px] font-bold text-temple-text mt-1">
               Built for a Millennium
             </h2>
           </div>
@@ -146,11 +146,11 @@ export const HistoryPage: React.FC = () => {
                 </span>
               </div>
               <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center gap-4">
-                <p className="font-mono text-2xl sm:text-3xl font-bold text-temple-gold-bright">{p.metric}</p>
-                <h3 className="font-headline text-3xl sm:text-4xl font-bold text-temple-text leading-tight">
+                <p className="font-mono text-lg sm:text-xl font-bold text-temple-gold-bright">{p.metric}</p>
+                <h3 className="font-headline text-lg sm:text-[22px] font-bold text-temple-text leading-tight">
                   {p.title}
                 </h3>
-                <p className="text-sm sm:text-base text-temple-muted leading-relaxed">{p.detail}</p>
+                <p className="text-[13px] sm:text-sm text-temple-muted leading-relaxed">{p.detail}</p>
               </div>
             </article>
           ))}
@@ -164,7 +164,7 @@ export const HistoryPage: React.FC = () => {
             <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold flex items-center gap-1.5">
               <Layers className="w-3.5 h-3.5" /> Seven Monumental Towers
             </p>
-            <h2 className="font-headline text-3xl sm:text-4xl font-bold text-temple-text mt-1">
+            <h2 className="font-headline text-[21px] sm:text-[26px] font-bold text-temple-text mt-1">
               Gopuram &amp; Vimana Guide
             </h2>
           </div>
@@ -214,7 +214,7 @@ export const HistoryPage: React.FC = () => {
                   Height: {activeGopuram.heightFt}
                 </span>
               </div>
-              <h3 className="font-headline text-2xl sm:text-3xl font-bold text-temple-gold-bright">{activeGopuram.name}</h3>
+              <h3 className="font-headline text-lg sm:text-xl font-bold text-temple-gold-bright">{activeGopuram.name}</h3>
               <p className="text-sm text-temple-text leading-relaxed">{activeGopuram.role}</p>
               <p className="text-xs text-temple-muted leading-relaxed pt-2 border-t border-temple-outline-dim/60">
                 <strong className="text-temple-gold">Sculptural highlights:</strong> {activeGopuram.highlights}
@@ -230,7 +230,7 @@ export const HistoryPage: React.FC = () => {
           <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold flex items-center justify-center gap-1.5">
             <Compass className="w-3.5 h-3.5" /> Scroll to Stack • Architectural Synthesis
           </p>
-          <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text">
+          <h2 className="font-headline text-[21px] sm:text-[28px] font-bold text-temple-text">
             Four Great Temple Traditions
           </h2>
           <p className="text-sm text-temple-muted">
@@ -251,8 +251,8 @@ export const HistoryPage: React.FC = () => {
                   </span>
                   <span className="font-mono text-xs text-temple-crimson-soft">{c.period}</span>
                 </div>
-                <h3 className="font-headline text-3xl sm:text-4xl font-bold text-temple-gold-bright">{c.dynasty}</h3>
-                <p className="text-sm sm:text-base text-temple-muted leading-relaxed">{c.influence}</p>
+                <h3 className="font-headline text-lg sm:text-[22px] font-bold text-temple-gold-bright">{c.dynasty}</h3>
+                <p className="text-[13px] sm:text-sm text-temple-muted leading-relaxed">{c.influence}</p>
                 <ul className="space-y-2 pt-3 border-t border-temple-outline-dim/60 text-sm text-temple-text/95">
                   {c.elements.map((el) => (
                     <li key={el} className="flex items-center gap-2.5">
@@ -276,7 +276,7 @@ export const HistoryPage: React.FC = () => {
           <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold flex items-center gap-1.5">
             <Map className="w-3.5 h-3.5" /> Yadadri Temple Town
           </p>
-          <h2 className="font-headline text-3xl sm:text-4xl font-bold text-temple-text mt-1">
+          <h2 className="font-headline text-[21px] sm:text-[26px] font-bold text-temple-text mt-1">
             1,900-Acre Master Plan Zones
           </h2>
         </div>
@@ -284,7 +284,7 @@ export const HistoryPage: React.FC = () => {
           {MASTER_PLAN_ZONES.map((z) => (
             <div key={z.zone} className="rounded-xl p-5 glass-card space-y-2">
               <p className="font-mono text-xs text-temple-gold">{z.area}</p>
-              <h3 className="font-headline text-xl font-bold text-temple-text">{z.zone}</h3>
+              <h3 className="font-headline text-[17px] font-bold text-temple-text">{z.zone}</h3>
               <p className="text-xs text-temple-muted leading-relaxed">{z.purpose}</p>
               <p className="text-[11px] font-mono text-success pt-2 border-t border-temple-outline-dim/60">{z.capacity}</p>
             </div>
@@ -298,7 +298,7 @@ export const HistoryPage: React.FC = () => {
           <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">
             Scroll to Stack • Sacred Chronicle
           </p>
-          <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text">Through the Ages</h2>
+          <h2 className="font-headline text-[21px] sm:text-[28px] font-bold text-temple-text">Through the Ages</h2>
         </div>
 
         <StackedDeck baseTop={92} stepOffset={8} gapClass="gap-6 md:gap-10">
@@ -317,10 +317,10 @@ export const HistoryPage: React.FC = () => {
                 <span className="font-mono text-xs text-temple-crimson-soft">
                   Chapter 0{idx + 1} / 0{HISTORY_MILESTONES.length}
                 </span>
-                <h3 className="font-headline text-3xl sm:text-4xl font-bold text-temple-text leading-tight">
+                <h3 className="font-headline text-lg sm:text-[22px] font-bold text-temple-text leading-tight">
                   {m.title}
                 </h3>
-                <p className="text-sm sm:text-base text-temple-muted leading-relaxed">{m.description}</p>
+                <p className="text-[13px] sm:text-sm text-temple-muted leading-relaxed">{m.description}</p>
               </div>
             </article>
           ))}
@@ -331,20 +331,20 @@ export const HistoryPage: React.FC = () => {
       <section className="history-reveal space-y-6">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Preserving Memory</p>
-          <h2 className="font-headline text-3xl sm:text-4xl font-bold text-temple-text">Old Heritage &amp; Rebuilt Yadadri</h2>
+          <h2 className="font-headline text-[21px] sm:text-[26px] font-bold text-temple-text">Old Heritage &amp; Rebuilt Yadadri</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <figure className="rounded-xl overflow-hidden glass-card">
             <img src={TEMPLE_IMAGES.heritageGopuram} alt="Historic painted Yadagirigutta gopuram" className="w-full h-64 object-cover" />
             <figcaption className="p-4">
-              <p className="font-headline text-xl font-bold text-temple-text">Historic Polychrome Shrine</p>
+              <p className="font-headline text-[17px] font-bold text-temple-text">Historic Polychrome Shrine</p>
               <p className="text-xs text-temple-muted mt-1">Beloved earlier hilltop gopuram worshipped by generations before the 2016 redevelopment.</p>
             </figcaption>
           </figure>
           <figure className="rounded-xl overflow-hidden glass-card border gold-ceremonial-border">
             <img src={TEMPLE_IMAGES.maharajaGopuram} alt="Rebuilt Krishna Sila Yadadri Maharaja Gopuram" className="w-full h-64 object-cover" />
             <figcaption className="p-4">
-              <p className="font-headline text-xl font-bold text-temple-gold-bright">Rebuilt Krishna Sila Complex (2022)</p>
+              <p className="font-headline text-[17px] font-bold text-temple-gold-bright">Rebuilt Krishna Sila Complex (2022)</p>
               <p className="text-xs text-temple-muted mt-1">Hand-sculpted black granite architecture uniting Kakatiya, Chola, and Pallava traditions.</p>
             </figcaption>
           </figure>
@@ -354,7 +354,7 @@ export const HistoryPage: React.FC = () => {
       {/* Five Forms Summary */}
       <section className="rounded-2xl p-6 sm:p-8 glass-panel border gold-ceremonial-border space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 className="font-headline text-2xl sm:text-3xl font-bold text-temple-gold-bright flex items-center gap-2">
+          <h2 className="font-headline text-lg sm:text-xl font-bold text-temple-gold-bright flex items-center gap-2">
             <Sparkles className="w-6 h-6" /> Pancha Narasimha Forms
           </h2>
           <Link to="/darshan" className="inline-flex items-center gap-2 px-4 py-2 rounded bg-temple-gold text-temple-on-gold font-semibold text-sm hover:bg-temple-gold-bright transition-colors">

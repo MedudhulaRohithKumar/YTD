@@ -41,7 +41,7 @@ export const ModalDialog: React.FC<ModalDialogProps> = ({ open, onClose, title, 
       <div className="rounded-xl glass-panel border gold-ceremonial-border overflow-hidden shadow-2xl shadow-black/75">
         <div className="flex items-start justify-between gap-4 px-6 py-4 bg-temple-inverse/65 border-b border-temple-outline-dim/70">
           <div>
-            <h1 id={titleId} className="font-headline text-2xl font-bold text-temple-gold-bright leading-tight">
+            <h1 id={titleId} className="font-headline text-lg sm:text-xl font-bold text-temple-gold-bright leading-tight">
               {title}
             </h1>
             {subtitle && <p className="text-xs text-temple-muted mt-0.5">{subtitle}</p>}

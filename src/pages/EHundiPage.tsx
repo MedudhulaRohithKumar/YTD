@@ -89,10 +89,10 @@ export const EHundiPage: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-[#040a1a]/92 via-[#040a1a]/78 to-transparent flex items-center">
           <div className="p-6 sm:p-10 max-w-2xl space-y-2">
             <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#ff9f98]">e-Donation • Endowments Trust</p>
-            <h1 className="font-headline text-3xl sm:text-5xl font-bold photo-overlay-text">
+            <h1 className="font-headline text-[22px] sm:text-[30px] font-bold photo-overlay-text">
               e-Hundi &amp; Annadanam
             </h1>
-            <p className="text-sm sm:text-base photo-overlay-muted">
+            <p className="text-[13px] sm:text-sm photo-overlay-muted">
               Make sacred offerings toward daily worship, Nitya Annadanam, Gosala preservation, and heritage maintenance.
             </p>
           </div>
@@ -120,7 +120,7 @@ export const EHundiPage: React.FC = () => {
                 <span className={`w-9 h-9 rounded-lg flex items-center justify-center ${fundId === f.id ? 'bg-temple-gold text-temple-on-gold' : 'bg-temple-container/80 text-temple-crimson-soft'}`}>
                   {f.id === 'annadanam' ? <Flame className="w-5 h-5" /> : <Heart className="w-5 h-5" />}
                 </span>
-                <h2 className="font-headline text-2xl font-bold text-temple-text">{f.name}</h2>
+                <h2 className="font-headline text-lg sm:text-xl font-bold text-temple-text">{f.name}</h2>
               </div>
               <p className="text-xs text-temple-muted leading-relaxed pl-12">{f.desc}</p>
             </button>
@@ -131,7 +131,7 @@ export const EHundiPage: React.FC = () => {
         <form onSubmit={handleDonate} className="lg:col-span-7 rounded-2xl glass-panel border gold-ceremonial-border p-6 sm:p-8 space-y-6">
           <div>
             <p className="text-xs font-mono uppercase tracking-widest text-temple-gold">Selected Scheme</p>
-            <h2 className="font-headline text-3xl font-bold text-temple-gold-bright mt-1">{activeFund.name}</h2>
+            <h2 className="font-headline text-xl sm:text-2xl font-bold text-temple-gold-bright mt-1">{activeFund.name}</h2>
           </div>
 
           <div className="space-y-3">
