@@ -1,0 +1,357 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Sri Lakshmi Narasimha Swamy Devasthanam — Yadagirigutta Portal
+  Full-stack AWS serverless architecture:
+  S3 + CloudFront (React/Vite/GSAP/Three.js SPA)
+  API Gateway HTTP API -> AWS Lambda (Node.js 22)
+  RDS Proxy -> Amazon Aurora Serverless v2 (PostgreSQL) in private VPC subnets
+
+Parameters:
+  EnvironmentName:
+    Type: String
+    Default: prod
+    AllowedValues: [dev, staging, prod]
+  DatabaseName:
+    Type: String
+    Default: yadagirigutta
+  AuroraMinACU:
+    Type: Number
+    Default: 0.5
+    Description: Minimum Aurora Serverless v2 capacity units (0.5 ACU keeps costs low)
+  AuroraMaxACU:
+    Type: Number
+    Default: 4
+  JwtSecretValue:
+    Type: String
+    NoEcho: true
+    Description: Random 32+ char secret used to sign devotee JWT tokens
+  AllowDemoOtp:
+    Type: String
+    Default: 'true'
+    AllowedValues: ['true', 'false']
+    Description: Set to false once Amazon SNS SMS delivery is configured
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Timeout: 15
+    MemorySize: 512
+    Architectures: [arm64]
+    Tracing: Active
+
+Resources:
+  # =========================================================================
+  # 1. VPC & Networking (Isolated private subnets for Aurora + RDS Proxy)
+  # =========================================================================
+  TempleVpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.20.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags:
+        - Key: Name
+          Value: !Sub yadagirigutta-${EnvironmentName}-vpc
+
+  PrivateSubnetA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref TempleVpc
+      AvailabilityZone: !Select [0, !GetAZs '']
+      CidrBlock: 10.20.1.0/24
+      Tags:
+        - Key: Name
+          Value: !Sub yadagirigutta-${EnvironmentName}-priv-a
+
+  PrivateSubnetB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref TempleVpc
+      AvailabilityZone: !Select [1, !GetAZs '']
+      CidrBlock: 10.20.2.0/24
+      Tags:
+        - Key: Name
+          Value: !Sub yadagirigutta-${EnvironmentName}-priv-b
+
+  PrivateRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref TempleVpc
+
+  SubnetARouteAssoc:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PrivateSubnetA
+      RouteTableId: !Ref PrivateRouteTable
+
+  SubnetBRouteAssoc:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PrivateSubnetB
+      RouteTableId: !Ref PrivateRouteTable
+
+  # VPC Interface Endpoint so Lambda inside private subnets reads Secrets Manager without needing a NAT Gateway
+  SecretsManagerEndpointSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Allow HTTPS from Lambda to Secrets Manager VPC Endpoint
+      VpcId: !Ref TempleVpc
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          SourceSecurityGroupId: !Ref LambdaSG
+
+  SecretsManagerEndpoint:
+    Type: AWS::EC2::VPCEndpoint
+    Properties:
+      VpcId: !Ref TempleVpc
+      ServiceName: !Sub com.amazonaws.${AWS::Region}.secretsmanager
+      VpcEndpointType: Interface
+      PrivateDnsEnabled: true
+      SubnetIds: [!Ref PrivateSubnetA, !Ref PrivateSubnetB]
+      SecurityGroupIds: [!Ref SecretsManagerEndpointSG]
+
+  LambdaSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Yadagirigutta Lambda API security group
+      VpcId: !Ref TempleVpc
+
+  RdsProxySG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: RDS Proxy accepts PostgreSQL only from Lambda SG
+      VpcId: !Ref TempleVpc
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 5432
+          ToPort: 5432
+          SourceSecurityGroupId: !Ref LambdaSG
+
+  AuroraSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Aurora cluster accepts PostgreSQL only from RDS Proxy SG
+      VpcId: !Ref TempleVpc
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 5432
+          ToPort: 5432
+          SourceSecurityGroupId: !Ref RdsProxySG
+
+  # =========================================================================
+  # 2. Amazon Aurora Serverless v2 (PostgreSQL) + RDS Proxy + Secrets Manager
+  # =========================================================================
+  DbSubnetGroup:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: Private subnets for Yadagirigutta Aurora cluster
+      SubnetIds: [!Ref PrivateSubnetA, !Ref PrivateSubnetB]
+
+  AuroraCluster:
+    Type: AWS::RDS::DBCluster
+    DeletionPolicy: Snapshot
+    UpdateReplacePolicy: Snapshot
+    Properties:
+      Engine: aurora-postgresql
+      EngineVersion: '16.4'
+      EngineMode: provisioned
+      DatabaseName: !Ref DatabaseName
+      DBClusterIdentifier: !Sub yadagirigutta-${EnvironmentName}-aurora
+      DBSubnetGroupName: !Ref DbSubnetGroup
+      VpcSecurityGroupIds: [!Ref AuroraSG]
+      ManageMasterUserPassword: true
+      MasterUsername: ygdadmin
+      StorageEncrypted: true
+      BackupRetentionPeriod: 7
+      ServerlessV2ScalingConfiguration:
+        MinCapacity: !Ref AuroraMinACU
+        MaxCapacity: !Ref AuroraMaxACU
+
+  AuroraWriterInstance:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      DBClusterIdentifier: !Ref AuroraCluster
+      DBInstanceIdentifier: !Sub yadagirigutta-${EnvironmentName}-writer
+      DBInstanceClass: db.serverless
+      Engine: aurora-postgresql
+      PubliclyAccessible: false
+
+  # IAM Role allowing RDS Proxy to read Aurora master secret from Secrets Manager
+  RdsProxyRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: rds.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: ReadAuroraMasterSecret
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [secretsmanager:GetSecretValue]
+                Resource: !GetAtt AuroraCluster.MasterUserSecret.SecretArn
+
+  AuroraRdsProxy:
+    Type: AWS::RDS::DBProxy
+    DependsOn: AuroraWriterInstance
+    Properties:
+      DBProxyName: !Sub yadagirigutta-${EnvironmentName}-proxy
+      EngineFamily: POSTGRESQL
+      RequireTLS: true
+      RoleArn: !GetAtt RdsProxyRole.Arn
+      VpcSubnetIds: [!Ref PrivateSubnetA, !Ref PrivateSubnetB]
+      VpcSecurityGroupIds: [!Ref RdsProxySG]
+      Auth:
+        - AuthScheme: SECRETS
+          SecretArn: !GetAtt AuroraCluster.MasterUserSecret.SecretArn
+          IAMAuth: DISABLED
+
+  AuroraRdsProxyTargetGroup:
+    Type: AWS::RDS::DBProxyTargetGroup
+    Properties:
+      DBProxyName: !Ref AuroraRdsProxy
+      TargetGroupName: default
+      DBClusterIdentifiers: [!Ref AuroraCluster]
+
+  # =========================================================================
+  # 3. API Gateway (HTTP API) + AWS Lambda (Node.js 22 ARM64)
+  # =========================================================================
+  PortalHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: $default
+      CorsConfiguration:
+        AllowOrigins:
+          - !Sub https://${CloudFrontDistribution.DomainName}
+          - http://localhost:5173
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [content-type, authorization]
+
+  TempleApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub yadagirigutta-${EnvironmentName}-api
+      CodeUri: backend/dist/
+      Handler: handler.handler
+      VpcConfig:
+        SubnetIds: [!Ref PrivateSubnetA, !Ref PrivateSubnetB]
+        SecurityGroupIds: [!Ref LambdaSG]
+      Environment:
+        Variables:
+          DB_SECRET_ARN: !GetAtt AuroraCluster.MasterUserSecret.SecretArn
+          DB_PROXY_ENDPOINT: !GetAtt AuroraRdsProxy.Endpoint
+          DB_NAME: !Ref DatabaseName
+          DB_PORT: '5432'
+          JWT_SECRET: !Ref JwtSecretValue
+          ALLOW_DEMO_OTP: !Ref AllowDemoOtp
+          ALLOWED_ORIGIN: !Sub https://${CloudFrontDistribution.DomainName}
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [secretsmanager:GetSecretValue]
+              Resource: !GetAtt AuroraCluster.MasterUserSecret.SecretArn
+      Events:
+        ApiProxy:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref PortalHttpApi
+            Path: /{proxy+}
+            Method: ANY
+        HealthCheck:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref PortalHttpApi
+            Path: /health
+            Method: GET
+
+  # =========================================================================
+  # 4. Static Frontend Hosting: Private S3 Bucket + CloudFront OAC
+  # =========================================================================
+  FrontendBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub yadagirigutta-${EnvironmentName}-web-${AWS::AccountId}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  CloudFrontOAC:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub yadagirigutta-${EnvironmentName}-oac
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  CloudFrontDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        DefaultRootObject: index.html
+        PriceClass: PriceClass_200
+        Origins:
+          - Id: S3Frontend
+            DomainName: !GetAtt FrontendBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt CloudFrontOAC.Id
+            S3OriginConfig:
+              OriginAccessIdentity: ''
+        DefaultCacheBehavior:
+          TargetOriginId: S3Frontend
+          ViewerProtocolPolicy: redirect-to-https
+          Compress: true
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6 # CachingOptimized
+        CustomErrorResponses:
+          - ErrorCode: 403
+            ResponseCode: 200
+            ResponsePagePath: /index.html
+          - ErrorCode: 404
+            ResponseCode: 200
+            ResponsePagePath: /index.html
+
+  FrontendBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref FrontendBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub ${FrontendBucket.Arn}/*
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub arn:aws:cloudfront::${AWS::AccountId}:distribution/${CloudFrontDistribution}
+
+Outputs:
+  FrontendUrl:
+    Description: Live CloudFront HTTPS URL for the Yadagirigutta Portal
+    Value: !Sub https://${CloudFrontDistribution.DomainName}
+  ApiEndpoint:
+    Description: API Gateway HTTP API Base URL (set as VITE_API_BASE_URL)
+    Value: !GetAtt PortalHttpApi.ApiEndpoint
+  AuroraEndpoint:
+    Description: Aurora PostgreSQL cluster writer endpoint
+    Value: !GetAtt AuroraCluster.Endpoint.Address
+  RdsProxyEndpoint:
+    Description: RDS Proxy pooled endpoint used by AWS Lambda
+    Value: !GetAtt AuroraRdsProxy.Endpoint
+  FrontendBucketName:
+    Description: S3 bucket for Vite dist/ upload
+    Value: !Ref FrontendBucket
+  CloudFrontDistributionId:
+    Description: CloudFront distribution ID for cache invalidation
+    Value: !Ref CloudFrontDistribution

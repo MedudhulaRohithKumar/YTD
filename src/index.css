@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@theme {
+  /* Exact Yadagirigutta Royal Navy, Ceremonial Gold & Crimson Tokens */
+  --color-accent: #e5b84b;
+  --color-success: #4ade80;
+  --color-warning: #f3ce68;
+
+  --color-temple-gold: #e5b84b;
+  --color-temple-gold-bright: #f3ce68;
+  --color-temple-on-gold: #1f1400;
+  --color-temple-crimson: #c81e2b;
+  --color-temple-crimson-soft: #ff8983;
+  --color-temple-on-crimson: #68000c;
+  --color-temple-blue: #60a5fa;
+  --color-temple-blue-deep: #1d4ed8;
+
+  --color-temple-inverse: #040a1a;
+  --color-temple-lowest: #050e24;
+  --color-temple-surface: #081636;
+  --color-temple-low: #0e2252;
+  --color-temple-container: #132b63;
+  --color-temple-high: #193678;
+  --color-temple-highest: #20428f;
+
+  --color-temple-text: #f5f7ff;
+  --color-temple-muted: #cbd6f6;
+  --color-temple-outline: #6e87c4;
+  --color-temple-outline-dim: #243d78;
+
+  /* Exact Font Families */
+  --font-display: "Cinzel Decorative", Georgia, serif;
+  --font-headline: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-label: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #081636;
+    color: #f5f7ff;
+  }
+
+  body {
+    overflow-x: hidden;
+    background:
+      radial-gradient(ellipse 90% 50% at 50% -10%, rgba(229, 184, 75, 0.12), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 85% 30%, rgba(200, 30, 43, 0.08), transparent 60%),
+      #081636;
+  }
+
+  /* Accessible visible focus rings */
+  :focus-visible {
+    outline: 2px solid #e5b84b;
+    outline-offset: 2px;
+  }
+
+  /* Prevent letter-spacing from splitting Indic vowel clusters */
+  html:lang(te) *,
+  html:lang(hi) * {
+    letter-spacing: 0 !important;
+  }
+}
+
+/* Signature effects from the design code */
+.gold-sheen-text {
+  text-shadow:
+    0 2px 18px rgba(229, 184, 75, 0.38),
+    0 1px 2px rgba(4, 10, 26, 0.92);
+}
+
+.gold-ceremonial-border {
+  border-color: rgba(229, 184, 75, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 206, 104, 0.22),
+    0 10px 28px -14px rgba(229, 184, 75, 0.28);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #fff2be 0%, #e5b84b 42%, #c99220 75%, #f3ce68 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.surface-glass {
+  background: linear-gradient(180deg, rgba(14, 34, 82, 0.88) 0%, rgba(5, 14, 36, 0.92) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.temple-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(229, 184, 75, 0.55) 50%, transparent 100%);
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Native <dialog> scroll containment & transitions (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+  background: transparent;
+  padding: 0;
+  max-width: min(94vw, 720px);
+  width: 100%;
+  border: none;
+  color: #f5f7ff;
+  margin: auto;
+}
+
+dialog:modal[data-wide="true"] {
+  max-width: min(95vw, 1060px);
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(4, 10, 26, 0.8);
+  backdrop-filter: blur(6px);
+}
+
+dialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog {
+    transition:
+      opacity 0.22s ease-out,
+      transform 0.24s cubic-bezier(0.2, 0, 0, 1),
+      display 0.22s allow-discrete,
+      overlay 0.22s allow-discrete;
+  }
+
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      transform: translateY(14px) scale(0.97);
+    }
+  }
+
+  .shimmer-ring {
+    animation: slow-spin 42s linear infinite;
+  }
+
+  .float-gentle {
+    animation: float-gentle 6s ease-in-out infinite;
+  }
+
+  .pulse-dot {
+    animation: pulse-dot 2.2s ease-in-out infinite;
+  }
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #040a1a;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(229, 184, 75, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 184, 75, 0.65);
+}
+
+/* Print pass support */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
