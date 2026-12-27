@@ -114,7 +114,7 @@ export const AccommodationPage: React.FC = () => {
             <div className="relative h-44 overflow-hidden">
               <img src={block.image} alt={block.name} loading="lazy" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-temple-low/90 via-transparent to-transparent" />
-              <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-temple-inverse/80 backdrop-blur-sm border border-temple-gold/40 text-[11px] font-semibold text-temple-gold-bright">
+              <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#040a1a]/80 backdrop-blur-sm border border-[#e5b84b]/45 text-[11px] font-semibold photo-overlay-gold">
                 {block.location} • {block.acType}
               </span>
             </div>

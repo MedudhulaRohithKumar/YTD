@@ -15,12 +15,13 @@ import {
   CheckCircle2,
   XCircle,
   MapPin,
-  Maximize2,
+  ChevronLeft,
   ChevronRight,
   UserPlus,
 } from 'lucide-react';
 import { HeroAuraCanvas } from '../components/HeroAuraCanvas';
 import { SacredQuest3D } from '../components/SacredQuest3D';
+import { SacredGallery } from '../components/SacredGallery';
 import { ModalDialog } from '../components/ModalDialog';
 import { StackedDeck } from '../components/StackedDeck';
 import { useApp } from '../context/AppContext';
@@ -45,9 +46,7 @@ export const HomePage: React.FC = () => {
   const { t } = useApp();
   const rootRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
-  const journeyPinRef = useRef<HTMLElement>(null);
   const journeyTrackRef = useRef<HTMLDivElement>(null);
-  const journeyProgressRef = useRef<HTMLDivElement>(null);
   const [tickerPaused, setTickerPaused] = useState(false);
   const [timingFilter, setTimingFilter] = useState<'all' | 'morning' | 'afternoon' | 'evening'>('all');
   const [festFilter, setFestFilter] = useState<'All' | 'Major' | 'Monthly' | 'Seasonal'>('All');
@@ -68,118 +67,47 @@ export const HomePage: React.FC = () => {
   const filteredFestivals =
     festFilter === 'All' ? FESTIVALS : FESTIVALS.filter((f) => f.category === festFilter);
 
+  const scrollJourney = (dir: -1 | 1) => {
+    const el = journeyTrackRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * Math.min(460, el.clientWidth * 0.8), behavior: 'smooth' });
+  };
+
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || !rootRef.current) return;
 
-    const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
-      // Top golden reading progress bar
+      // Lightweight top golden reading progress bar (no pinning, zero scroll lag)
       if (progressBarRef.current) {
         gsap.to(progressBarRef.current, {
           scaleX: 1,
           ease: 'none',
-          scrollTrigger: { trigger: rootRef.current, start: 'top top', end: 'bottom bottom', scrub: 0.15 },
+          scrollTrigger: { trigger: rootRef.current, start: 'top top', end: 'bottom bottom', scrub: true },
         });
       }
 
-      // Crisp hero entrance (transform-only so text & buttons are always legible)
-      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out', clearProps: 'transform' } });
+      // Crisp hero entrance (transform-only, fast & GPU-composited)
+      const heroTl = gsap.timeline({ defaults: { ease: 'power2.out', clearProps: 'transform' } });
       heroTl
-        .fromTo('.hero-badge', { y: 12 }, { y: 0, duration: 0.45 })
-        .fromTo('.hero-title', { y: 16 }, { y: 0, duration: 0.55 }, '-=0.3')
-        .fromTo('.hero-sub', { y: 12 }, { y: 0, duration: 0.45 }, '-=0.35')
-        .fromTo('.hero-actions > *', { y: 10 }, { y: 0, stagger: 0.05, duration: 0.4 }, '-=0.3');
+        .fromTo('.hero-badge', { y: 10 }, { y: 0, duration: 0.38 })
+        .fromTo('.hero-title', { y: 14 }, { y: 0, duration: 0.45 }, '-=0.25')
+        .fromTo('.hero-sub', { y: 10 }, { y: 0, duration: 0.38 }, '-=0.3')
+        .fromTo('.hero-actions > *', { y: 8 }, { y: 0, stagger: 0.04, duration: 0.32 }, '-=0.25');
 
-      // Subtle scrubbed hero parallax (desktop only for silky mobile scroll)
-      mm.add('(min-width: 768px)', () => {
-        gsap.to('.hero-bg-img', {
-          yPercent: 10,
-          scale: 1.05,
-          ease: 'none',
-          scrollTrigger: { trigger: '.hero-section', start: 'top top', end: 'bottom top', scrub: 0.25 },
-        });
-      });
-
-      // Desktop-only pinned GSAP Horizontal Scrolling Journey (>=1024px)
-      // Mobile/Tablet (<1024px) renders all 6 chapters vertically for natural scrolling!
-      mm.add('(min-width: 1024px)', () => {
-        const pinEl = journeyPinRef.current;
-        const trackEl = journeyTrackRef.current;
-        if (!pinEl || !trackEl) return;
-
-        const getScrollDistance = () => Math.max(0, trackEl.scrollWidth - pinEl.clientWidth + 48);
-
-        gsap.to(trackEl, {
-          x: () => -getScrollDistance(),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: pinEl,
-            start: 'top 64px',
-            end: () => `+=${Math.max(400, getScrollDistance())}`,
-            pin: true,
-            pinSpacing: true,
-            scrub: 0.35,
-            invalidateOnRefresh: true,
-            anticipatePin: 1,
-            onUpdate: (self) => {
-              if (journeyProgressRef.current) {
-                journeyProgressRef.current.style.transform = `scaleX(${self.progress})`;
-              }
-            },
-          },
-        });
-      });
-
-      // Subtle opposing horizontal photo ribbons (desktop only so mobile never shifts sideways)
-      mm.add('(min-width: 768px)', () => {
-        gsap.to('.ribbon-left', {
-          xPercent: -6,
-          ease: 'none',
-          scrollTrigger: { trigger: '.gallery-ribbon-wrap', start: 'top bottom', end: 'bottom top', scrub: 0.4 },
-        });
-        gsap.fromTo(
-          '.ribbon-right',
-          { xPercent: -6 },
-          {
-            xPercent: 0,
-            ease: 'none',
-            scrollTrigger: { trigger: '.gallery-ribbon-wrap', start: 'top bottom', end: 'bottom top', scrub: 0.4 },
-          }
-        );
-      });
-
-      // Gentle vertical lifts for sections & card grids
+      // One-shot gentle section lifts (never scrubs or pins so native scroll stays silky smooth!)
       gsap.utils.toArray<HTMLElement>('.gsap-section').forEach((sec) => {
         gsap.fromTo(
           sec,
-          { y: 18 },
+          { y: 14 },
           {
             y: 0,
-            duration: 0.55,
+            duration: 0.45,
             ease: 'power2.out',
             clearProps: 'transform',
             scrollTrigger: { trigger: sec, start: 'top 92%', once: true },
           }
         );
-      });
-
-      gsap.utils.toArray<HTMLElement>('.gsap-stagger').forEach((grid) => {
-        const cards = grid.querySelectorAll('.gsap-card');
-        if (cards.length) {
-          gsap.fromTo(
-            cards,
-            { y: 16 },
-            {
-              y: 0,
-              duration: 0.42,
-              stagger: 0.04,
-              ease: 'power2.out',
-              clearProps: 'transform',
-              scrollTrigger: { trigger: grid, start: 'top 94%', once: true },
-            }
-          );
-        }
       });
 
       // Distance counter animation
@@ -188,7 +116,7 @@ export const HomePage: React.FC = () => {
         const obj = { val: 0 };
         gsap.to(obj, {
           val: target,
-          duration: 1.0,
+          duration: 0.9,
           ease: 'power2.out',
           scrollTrigger: { trigger: el, start: 'top 92%', once: true },
           onUpdate: () => {
@@ -196,25 +124,11 @@ export const HomePage: React.FC = () => {
           },
         });
       });
-
-      // Architectural parallax divider (desktop only)
-      mm.add('(min-width: 768px)', () => {
-        gsap.to('.banner-parallax-img', {
-          yPercent: -10,
-          ease: 'none',
-          scrollTrigger: { trigger: '.banner-parallax', start: 'top bottom', end: 'bottom top', scrub: 0.25 },
-        });
-      });
     }, rootRef);
 
-    const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 180);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => ScrollTrigger.refresh()).catch(() => {});
-    }
-
+    const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 160);
     return () => {
       window.clearTimeout(refreshTimer);
-      mm.revert();
       ctx.revert();
     };
   }, []);
@@ -233,52 +147,72 @@ export const HomePage: React.FC = () => {
         aria-hidden="true"
       />
 
-      {/* ==================== HERO SECTION ==================== */}
-      <section className="hero-section relative min-h-[80vh] flex items-end sm:items-center overflow-hidden bg-[#040a1a]">
+      {/* ==================== HERO SECTION (Cohesive Twilight & Suprabhatam Daylight) ==================== */}
+      <section className="hero-section relative min-h-[78vh] flex items-center overflow-hidden bg-temple-surface">
         <img
           src={TEMPLE_IMAGES.sanctumGopuramDusk}
-          alt="Sri Lakshmi Narasimha Swamy Temple Yadadri Maharaja Gopuram illuminated at twilight"
-          className="hero-bg-img absolute inset-0 w-full h-full object-cover object-center scale-102"
+          alt="Sri Lakshmi Narasimha Swamy Temple Yadadri Maharaja Gopuram"
+          className="hero-bg-img absolute inset-0 w-full h-full object-cover object-center"
           fetchPriority="high"
           decoding="async"
         />
         <div
           className="absolute inset-0 z-[1]"
-          style={{
-            background:
-              'linear-gradient(100deg, rgba(4,10,26,0.92) 0%, rgba(8,22,54,0.68) 48%, rgba(4,10,26,0.28) 100%)',
-          }}
+          style={{ background: 'var(--hero-scrim)' }}
         />
         <HeroAuraCanvas paused={false} />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-14 sm:pt-16 pb-14 sm:pb-16 w-full">
           <div className="max-w-3xl space-y-6">
             <div className="hero-badge flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#040a1a]/70 backdrop-blur-md border border-[#e5b84b]/50 text-xs font-semibold photo-overlay-gold uppercase tracking-wider">
+              <span
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full backdrop-blur-md border text-xs font-semibold uppercase tracking-wider"
+                style={{
+                  background: 'var(--hero-chip-bg)',
+                  borderColor: 'var(--hero-chip-border)',
+                  color: 'var(--hero-gold-color)',
+                }}
+              >
                 <Sparkles className="w-3.5 h-3.5" />
                 {t.heroEyebrow}
               </span>
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#040a1a]/70 backdrop-blur-md border border-white/20 text-xs font-mono text-[#f5f7ff]">
-                <span className={`w-2 h-2 rounded-full ${live.isOpen ? 'bg-[#4ade80] pulse-dot' : 'bg-[#f3ce68]'}`} />
+              <span
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full backdrop-blur-md border text-xs font-mono"
+                style={{
+                  background: 'var(--hero-chip-bg)',
+                  borderColor: 'var(--hero-chip-border)',
+                  color: 'var(--hero-title-color)',
+                }}
+              >
+                <span className={`w-2 h-2 rounded-full ${live.isOpen ? 'bg-success pulse-dot' : 'bg-warning'}`} />
                 <span>{live.isOpen ? live.label : t.sanctumResting}</span>
               </span>
             </div>
 
-            <h1 className="hero-title font-display text-4xl sm:text-5xl lg:text-[60px] leading-[1.08] font-bold photo-overlay-text">
+            <h1
+              className="hero-title font-display text-4xl sm:text-5xl lg:text-[60px] leading-[1.08] font-bold gold-sheen-text"
+              style={{ color: 'var(--hero-title-color)' }}
+            >
               {t.heroTitle}
-              <span className="block font-headline italic font-semibold text-2xl sm:text-3xl lg:text-4xl photo-overlay-gold mt-2 tracking-wide">
+              <span
+                className="block font-headline italic font-semibold text-2xl sm:text-3xl lg:text-4xl mt-2 tracking-wide"
+                style={{ color: 'var(--hero-gold-color)' }}
+              >
                 {t.heroSubtitleLine}
               </span>
             </h1>
 
-            <p className="hero-sub text-base sm:text-lg photo-overlay-muted leading-relaxed max-w-2xl">
+            <p
+              className="hero-sub text-base sm:text-lg leading-relaxed max-w-2xl"
+              style={{ color: 'var(--hero-sub-color)' }}
+            >
               {t.heroSub}
             </p>
 
             <div className="hero-actions flex flex-wrap items-center gap-3.5 pt-2">
               <Link
                 to="/darshan"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-[#e5b84b] text-[#1f1400] font-bold text-sm sm:text-base hover:bg-[#f5d678] transition-colors shadow-xl shadow-black/30"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-temple-gold text-temple-on-gold font-bold text-sm sm:text-base hover:bg-temple-gold-bright transition-colors shadow-lg shadow-temple-gold/25"
               >
                 <span>{t.ctaBookDarshan}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -286,46 +220,63 @@ export const HomePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => scrollToSection('heritage')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-[#040a1a]/65 backdrop-blur-md border border-[#e5b84b]/55 photo-overlay-gold font-semibold text-sm sm:text-base hover:bg-[#e5b84b]/20 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md backdrop-blur-md border font-semibold text-sm sm:text-base transition-colors cursor-pointer"
+                style={{
+                  background: 'var(--hero-chip-bg)',
+                  borderColor: 'var(--hero-chip-border)',
+                  color: 'var(--hero-gold-color)',
+                }}
               >
                 <span>{t.heroSecondary}</span>
               </button>
               <Link
                 to="/timings"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-md bg-[#040a1a]/65 backdrop-blur-md border border-white/25 text-[#f5f7ff] font-semibold text-sm hover:border-[#e5b84b] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-md backdrop-blur-md border font-semibold text-sm transition-colors"
+                style={{
+                  background: 'var(--hero-chip-bg)',
+                  borderColor: 'var(--hero-metric-border)',
+                  color: 'var(--hero-title-color)',
+                }}
               >
-                <Clock className="w-4 h-4 text-[#e5b84b]" />
+                <Clock className="w-4 h-4" style={{ color: 'var(--hero-gold-color)' }} />
                 <span>Timings</span>
               </Link>
             </div>
           </div>
 
-          {/* Crisp Bottom Metrics Strip */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-14">
+          {/* Theme-Harmonious Bottom Metrics Strip */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-12">
             {[
-              { k: 'Live IST Time', v: live.istTime, s: live.detail, cls: 'photo-overlay-gold' },
-              { k: 'Sarva Darshan Wait', v: live.queueWait, s: 'Seeghra ₹150 cuts wait 50%', cls: 'text-[#4ade80]' },
-              { k: 'Architecture', v: '7 Gopurams', s: '83 ft Maharaja Tower • Zero steel', cls: 'photo-overlay-text' },
-              { k: 'Pilgrim Capacity', v: '481 Rooms', s: '294 Uphill • 187 Downhill', cls: 'photo-overlay-text' },
+              { k: 'Live IST Time', v: live.istTime, s: live.detail, color: 'var(--hero-gold-color)' },
+              { k: 'Sarva Darshan Wait', v: live.queueWait, s: 'Seeghra ₹150 cuts wait 50%', color: 'var(--t-success)' },
+              { k: 'Architecture', v: '7 Gopurams', s: '83 ft Maharaja Tower • Zero steel', color: 'var(--hero-title-color)' },
+              { k: 'Pilgrim Capacity', v: '481 Rooms', s: '294 Uphill • 187 Downhill', color: 'var(--hero-title-color)' },
             ].map((m) => (
-              <div key={m.k} className="rounded-xl p-4 bg-[#071636]/72 backdrop-blur-md border border-[#e5b84b]/28">
-                <p className="text-[11px] uppercase tracking-widest text-[#cbd6f6]">{m.k}</p>
-                <p className={`font-mono text-xl font-bold mt-1 tabular-nums ${m.cls}`}>{m.v}</p>
-                <p className="text-xs text-[#cbd6f6] mt-0.5 truncate">{m.s}</p>
+              <div
+                key={m.k}
+                className="rounded-xl p-4 backdrop-blur-md border"
+                style={{
+                  background: 'var(--hero-metric-bg)',
+                  borderColor: 'var(--hero-metric-border)',
+                }}
+              >
+                <p className="text-[11px] uppercase tracking-widest" style={{ color: 'var(--hero-sub-color)' }}>{m.k}</p>
+                <p className="font-mono text-xl font-bold mt-1 tabular-nums" style={{ color: m.color }}>{m.v}</p>
+                <p className="text-xs mt-0.5 truncate" style={{ color: 'var(--hero-sub-color)' }}>{m.s}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ==================== HORIZONTAL ANNOUNCEMENT TICKER ==================== */}
-      <div className="glass-nav border-y border-temple-gold/25 overflow-hidden relative">
-        <div className="max-w-7xl mx-auto flex items-center">
+      {/* ==================== HORIZONTAL ANNOUNCEMENT TICKER (Zero Text Bleed) ==================== */}
+      <div className="bg-temple-surface border-y border-temple-gold/25 overflow-hidden relative">
+        <div className="max-w-7xl mx-auto flex items-stretch">
           <div className="shrink-0 z-10 bg-temple-gold text-temple-on-gold px-4 py-2.5 text-[11px] font-bold uppercase tracking-widest flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Updates</span>
           </div>
-          <div className="flex-1 overflow-hidden whitespace-nowrap py-2.5">
+          <div className="flex-1 overflow-hidden whitespace-nowrap py-2.5 min-w-0">
             <div className={`inline-flex gap-10 px-6 ${tickerPaused ? '' : 'ticker-track'}`}>
               {[...ANNOUNCEMENTS_TICKER, ...ANNOUNCEMENTS_TICKER].map((msg, i) => (
                 <span key={i} className="text-xs font-mono text-temple-muted inline-flex items-center gap-3">
@@ -339,7 +290,7 @@ export const HomePage: React.FC = () => {
             type="button"
             onClick={() => setTickerPaused((p) => !p)}
             aria-label={tickerPaused ? 'Resume announcements ticker' : 'Pause announcements ticker'}
-            className="shrink-0 z-10 glass-panel border-l border-temple-outline-dim px-3.5 py-2.5 text-temple-gold hover:text-temple-gold-bright cursor-pointer"
+            className="shrink-0 z-10 bg-temple-surface border-l border-temple-outline-dim px-3.5 py-2.5 text-temple-gold hover:bg-temple-low transition-colors cursor-pointer"
           >
             {tickerPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
           </button>
@@ -348,7 +299,7 @@ export const HomePage: React.FC = () => {
 
       {/* ==================== QUICK SERVICES STRIP ==================== */}
       <section className="gsap-section max-w-7xl mx-auto px-4 sm:px-6 pt-12">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 gsap-stagger">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
           {[
             { label: 'Darshan Booking', desc: 'Sarva • Seeghra • VIP', to: '/darshan', icon: Calendar, color: 'text-temple-gold' },
             { label: 'Arjitha Sevas', desc: 'Abhishekam • Homam', to: '/sevas', icon: Sparkles, color: 'text-warning' },
@@ -360,7 +311,7 @@ export const HomePage: React.FC = () => {
             <Link
               key={svc.label}
               to={svc.to}
-              className="gsap-card group rounded-xl p-4 glass-card hover:-translate-y-0.5 transition-all duration-200 flex flex-col gap-2"
+              className="group rounded-xl p-4 glass-card hover:-translate-y-0.5 transition-all duration-200 flex flex-col gap-2"
             >
               <span className={`inline-flex items-center justify-center w-9 h-9 rounded-lg bg-temple-container/75 border border-temple-outline-dim/60 ${svc.color}`}>
                 <svc.icon className="w-4 h-4" />
@@ -374,11 +325,10 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* ==================== SACRED ARCHITECTURAL VOYAGE (Vertical on Mobile, Smooth GSAP Horizontal on Desktop) ==================== */}
+      {/* ==================== SACRED ARCHITECTURAL VOYAGE (Zero Pin Trap: Smooth Horizontal Controls on Desktop, Clean Vertical on Mobile) ==================== */}
       <section
         id="journey"
-        ref={journeyPinRef}
-        className="mt-20 py-12 bg-temple-inverse/35 backdrop-blur-sm border-y border-temple-gold/20 overflow-x-clip"
+        className="mt-20 py-12 border-y border-temple-gold/20 overflow-x-clip scroll-mt-24"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1.5">
@@ -389,32 +339,39 @@ export const HomePage: React.FC = () => {
               A Sacred Architectural Voyage
             </h2>
           </div>
-          <div className="flex flex-col items-start sm:items-end gap-2">
-            <span className="text-xs font-mono text-temple-muted hidden lg:inline">
-              Scroll down to glide through 6 chapters →
-            </span>
+          <div className="flex items-center gap-2.5">
             <span className="text-xs font-mono text-temple-muted lg:hidden">
-              Scroll vertically to view all 6 chapters ↓
+              All 6 chapters below ↓
             </span>
-            <div className="w-48 h-1 rounded-full bg-temple-container overflow-hidden hidden lg:block">
-              <div
-                ref={journeyProgressRef}
-                className="h-full bg-gradient-to-r from-temple-gold to-temple-crimson-soft origin-left scale-x-0"
-              />
-            </div>
+            <button
+              type="button"
+              onClick={() => scrollJourney(-1)}
+              aria-label="Scroll journey left"
+              className="hidden lg:inline-flex w-10 h-10 rounded-full glass-card items-center justify-center text-temple-text hover:text-temple-gold cursor-pointer"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollJourney(1)}
+              aria-label="Scroll journey right"
+              className="hidden lg:inline-flex w-10 h-10 rounded-full glass-card items-center justify-center text-temple-text hover:text-temple-gold cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
           </div>
         </div>
 
         <div
           ref={journeyTrackRef}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-nowrap gap-5 lg:gap-6 px-4 sm:px-6 max-w-7xl lg:max-w-none mx-auto lg:pl-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-nowrap gap-5 lg:gap-6 px-4 sm:px-6 max-w-7xl mx-auto lg:overflow-x-auto lg:snap-x lg:snap-mandatory lg:no-scrollbar lg:pb-2"
         >
           {HORIZONTAL_JOURNEY.map((card) => (
             <article
               key={card.id}
-              className="lg:shrink-0 w-full lg:w-[440px] rounded-2xl overflow-hidden glass-panel border gold-ceremonial-border flex flex-col group"
+              className="lg:snap-start lg:shrink-0 w-full lg:w-[400px] rounded-2xl overflow-hidden glass-panel border gold-ceremonial-border flex flex-col group"
             >
-              <div className="relative h-56 sm:h-60 overflow-hidden bg-[#040a1a]">
+              <div className="relative h-52 sm:h-56 overflow-hidden bg-temple-inverse">
                 <img
                   src={card.image}
                   alt={card.title}
@@ -422,19 +379,19 @@ export const HomePage: React.FC = () => {
                   decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#040a1a]/90 via-[#040a1a]/25 to-transparent" />
-                <span className="absolute top-4 left-4 font-mono text-xs font-bold px-2.5 py-1 rounded bg-[#040a1a]/80 backdrop-blur-sm border border-[#e5b84b]/45 photo-overlay-gold">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#040a1a]/88 via-[#040a1a]/25 to-transparent" />
+                <span className="absolute top-3.5 left-3.5 font-mono text-xs font-bold px-2.5 py-1 rounded bg-[#040a1a]/80 backdrop-blur-sm border border-[#e5b84b]/45 photo-overlay-gold">
                   {card.step} / 06
                 </span>
-                <div className="absolute bottom-3 right-4 text-right">
+                <div className="absolute bottom-3 right-3.5 text-right">
                   <p className="text-[10px] font-mono uppercase tracking-widest text-[#cbd6f6]">{card.statLabel}</p>
-                  <p className="font-mono text-lg font-bold photo-overlay-gold">{card.statValue}</p>
+                  <p className="font-mono text-base font-bold photo-overlay-gold">{card.statValue}</p>
                 </div>
               </div>
-              <div className="p-6 flex-1 flex flex-col justify-between gap-4">
-                <div className="space-y-2">
+              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+                <div className="space-y-1.5">
                   <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-temple-crimson-soft">{card.eyebrow}</p>
-                  <h3 className="font-headline text-2xl sm:text-3xl font-bold text-temple-text leading-tight">
+                  <h3 className="font-headline text-2xl sm:text-[26px] font-bold text-temple-text leading-tight">
                     {card.title}
                   </h3>
                   <p className="text-sm text-temple-muted leading-relaxed">{card.description}</p>
@@ -483,7 +440,7 @@ export const HomePage: React.FC = () => {
           <p className="text-sm sm:text-base text-temple-muted">{t.sectionPanchaSub}</p>
         </div>
 
-        <StackedDeck baseTop={84} stepOffset={12} gapClass="gap-6 md:gap-12">
+        <StackedDeck baseTop={92} stepOffset={8} gapClass="gap-6 md:gap-10">
           {SACRED_FORMS.map((form, idx) => {
             const formImages = [
               TEMPLE_IMAGES.sanctumGopuramDusk,
@@ -641,24 +598,34 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* ==================== PARALLAX ARCHITECTURAL BANNER ==================== */}
-      <section className="banner-parallax relative my-16 h-[320px] sm:h-[360px] overflow-hidden flex items-center justify-center bg-[#040a1a]">
+      {/* ==================== ARCHITECTURAL QUOTE BANNER ==================== */}
+      <section className="relative my-16 h-[300px] sm:h-[340px] overflow-hidden flex items-center justify-center bg-temple-surface">
         <img
           src={TEMPLE_IMAGES.sanctumDhwajaDusk}
-          alt="Dhwaja Stambham and Swarna Vimana at dusk"
+          alt="Dhwaja Stambham and Swarna Vimana"
           loading="lazy"
           decoding="async"
-          className="banner-parallax-img absolute inset-0 w-full h-[130%] object-cover object-center -top-[10%]"
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-[#040a1a]/72" />
+        <div className="absolute inset-0" style={{ background: 'var(--hero-scrim)' }} />
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-4">
-          <p className="text-xs font-mono uppercase tracking-[0.26em] photo-overlay-gold">Krishna Sila Craftsmanship</p>
-          <blockquote className="font-headline italic text-2xl sm:text-4xl font-semibold photo-overlay-text leading-snug">
+          <p className="text-xs font-mono uppercase tracking-[0.26em]" style={{ color: 'var(--hero-gold-color)' }}>
+            Krishna Sila Craftsmanship
+          </p>
+          <blockquote
+            className="font-headline italic text-2xl sm:text-4xl font-semibold leading-snug"
+            style={{ color: 'var(--hero-title-color)' }}
+          >
             “Carved in enduring black granite without steel, consecrated with ancient Agama devotion to stand for a thousand years.”
           </blockquote>
           <Link
             to="/history"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-md bg-[#040a1a]/65 backdrop-blur-md border border-[#e5b84b]/55 photo-overlay-gold text-sm font-semibold hover:bg-[#e5b84b]/20 transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-md backdrop-blur-md border text-sm font-semibold transition-colors"
+            style={{
+              background: 'var(--hero-chip-bg)',
+              borderColor: 'var(--hero-chip-border)',
+              color: 'var(--hero-gold-color)',
+            }}
           >
             <span>Explore Full Architecture Deep-Dive</span>
             <ArrowRight className="w-4 h-4" />
@@ -666,59 +633,12 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* ==================== UNIQUE 10-PHOTO GALLERY (Vertical Grid on Mobile, Opposing Ribbons on Desktop) ==================== */}
-      <section className="gallery-ribbon-wrap py-12 overflow-x-clip space-y-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
-            <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Yadadri Visual Archive • 10 Unique Views</p>
-            <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text mt-1">
-              {t.sectionGalleryTitle}
-            </h2>
-          </div>
-          <p className="text-xs text-temple-muted">Click any photograph to inspect full screen</p>
-        </div>
-
-        {/* Row 1: Photos 1-5 (Unique) */}
-        <div className="ribbon-left grid grid-cols-1 sm:grid-cols-2 md:flex gap-4 max-w-7xl md:max-w-none mx-auto md:w-max px-4">
-          {GALLERY_PHOTOS.slice(0, 5).map((photo) => (
-            <button
-              key={photo.id}
-              type="button"
-              onClick={() => setActivePhoto(photo)}
-              className="group relative w-full md:w-[320px] lg:w-[360px] h-52 sm:h-56 rounded-xl overflow-hidden border border-temple-outline-dim hover:border-temple-gold/70 shrink-0 text-left cursor-pointer bg-[#040a1a]"
-            >
-              <img src={photo.src} alt={photo.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#040a1a]/92 via-transparent to-transparent" />
-              <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#040a1a]/75 border border-[#e5b84b]/35 flex items-center justify-center text-[#e5b84b] opacity-0 group-hover:opacity-100 transition-opacity">
-                <Maximize2 className="w-4 h-4" />
-              </div>
-              <div className="absolute bottom-3 left-4 right-4">
-                <span className="text-[10px] font-mono uppercase tracking-widest photo-overlay-gold">{photo.category}</span>
-                <p className="font-headline text-lg font-bold photo-overlay-text">{photo.title}</p>
-              </div>
-            </button>
-          ))}
-        </div>
-
-        {/* Row 2: Photos 6-10 (Unique — Zero Duplicates) */}
-        <div className="ribbon-right grid grid-cols-1 sm:grid-cols-2 md:flex gap-4 max-w-7xl md:max-w-none mx-auto md:w-max px-4">
-          {GALLERY_PHOTOS.slice(5, 10).map((photo) => (
-            <button
-              key={photo.id}
-              type="button"
-              onClick={() => setActivePhoto(photo)}
-              className="group relative w-full md:w-[320px] lg:w-[360px] h-52 sm:h-56 rounded-xl overflow-hidden border border-temple-outline-dim hover:border-temple-gold/70 shrink-0 text-left cursor-pointer bg-[#040a1a]"
-            >
-              <img src={photo.src} alt={photo.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#040a1a]/92 via-transparent to-transparent" />
-              <div className="absolute bottom-3 left-4 right-4">
-                <span className="text-[10px] font-mono uppercase tracking-widest photo-overlay-gold">{photo.category}</span>
-                <p className="font-headline text-lg font-bold photo-overlay-text">{photo.title}</p>
-              </div>
-            </button>
-          ))}
-        </div>
-      </section>
+      {/* ==================== COMPLETE UNCROPPED NON-GRID GALLERY ==================== */}
+      <SacredGallery
+        photos={GALLERY_PHOTOS}
+        onExpand={setActivePhoto}
+        title={t.sectionGalleryTitle}
+      />
 
       {/* ==================== #festivals STACKED SPOTLIGHT ==================== */}
       <section id="festivals" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 scroll-mt-24">

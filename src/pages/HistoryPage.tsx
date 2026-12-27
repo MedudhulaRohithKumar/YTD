@@ -67,7 +67,7 @@ export const HistoryPage: React.FC = () => {
           <p className="text-xs text-temple-muted">Traditional Agama joinery without rebar or cement concrete</p>
         </div>
 
-        <StackedDeck baseTop={84} stepOffset={12} gapClass="gap-6 md:gap-12">
+        <StackedDeck baseTop={92} stepOffset={8} gapClass="gap-6 md:gap-10">
           {ARCHITECTURE_PILLARS.map((p, i) => (
             <article
               key={p.title}
@@ -172,7 +172,7 @@ export const HistoryPage: React.FC = () => {
           </p>
         </div>
 
-        <StackedDeck baseTop={84} stepOffset={12} gapClass="gap-6 md:gap-12">
+        <StackedDeck baseTop={92} stepOffset={8} gapClass="gap-6 md:gap-10">
           {CRAFT_TRADITIONS.map((c, i) => (
             <article
               key={c.dynasty}
@@ -235,7 +235,7 @@ export const HistoryPage: React.FC = () => {
           <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text">Through the Ages</h2>
         </div>
 
-        <StackedDeck baseTop={84} stepOffset={12} gapClass="gap-6 md:gap-12">
+        <StackedDeck baseTop={92} stepOffset={8} gapClass="gap-6 md:gap-10">
           {HISTORY_MILESTONES.map((m, idx) => (
             <article
               key={m.era}

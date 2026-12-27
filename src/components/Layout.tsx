@@ -314,7 +314,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                     className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[14px] font-semibold transition-all cursor-pointer ${
                       active
                         ? 'bg-temple-gold text-temple-on-gold shadow-md shadow-temple-gold/20'
-                        : 'text-temple-muted hover:text-temple-gold-bright hover:bg-white/5'
+                        : 'text-temple-muted hover:text-temple-gold-bright hover:bg-temple-gold/10'
                     }`}
                   >
                     {lnk.icon && <lnk.icon className="w-4 h-4" />}
@@ -431,7 +431,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                   </button>
                 ))}
                 {memberMore.items.map((item) => (
-                  <button key={item.label} type="button" onClick={() => handleNavClick(item.to, item.hash)} className="w-full text-left px-3 py-2 rounded-lg text-sm text-temple-muted hover:bg-white/5">
+                  <button key={item.label} type="button" onClick={() => handleNavClick(item.to, item.hash)} className="w-full text-left px-3 py-2 rounded-lg text-sm text-temple-muted hover:bg-temple-gold/10">
                     {item.label}
                   </button>
                 ))}
@@ -442,7 +442,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                   <div key={group.id} className="space-y-1">
                     <p className="text-xs font-semibold uppercase tracking-widest text-temple-gold px-2">{group.label}</p>
                     {group.items.map((item) => (
-                      <button key={item.label} type="button" onClick={() => handleNavClick(item.to, item.hash)} className="w-full text-left px-3 py-2 rounded text-sm text-temple-text hover:bg-white/5">
+                      <button key={item.label} type="button" onClick={() => handleNavClick(item.to, item.hash)} className="w-full text-left px-3 py-2 rounded text-sm text-temple-text hover:bg-temple-gold/10">
                         {item.label}
                       </button>
                     ))}

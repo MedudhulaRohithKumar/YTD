@@ -84,15 +84,25 @@ html[data-theme="dark"] {
   --glass-card-border: rgba(148, 178, 240, 0.20);
   --glass-card-hover-border: rgba(229, 184, 75, 0.50);
 
-  --glass-stack-bg: linear-gradient(140deg, rgba(14, 34, 82, 0.94) 0%, rgba(6, 16, 40, 0.96) 100%);
+  --glass-stack-bg: linear-gradient(140deg, rgba(13, 31, 74, 0.98) 0%, rgba(5, 13, 34, 0.99) 100%);
   --glass-stack-border: rgba(243, 206, 104, 0.30);
-  --glass-stack-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 22px 44px -20px rgba(0, 0, 0, 0.75);
+  --glass-stack-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 20px 42px -20px rgba(0, 0, 0, 0.78);
 
-  --glass-nav-bg: rgba(5, 14, 36, 0.80);
-  --glass-nav-auth-bg: linear-gradient(90deg, rgba(10, 26, 66, 0.88) 0%, rgba(18, 38, 88, 0.86) 50%, rgba(10, 26, 66, 0.88) 100%);
-  --glass-input-bg: rgba(4, 10, 26, 0.64);
+  --glass-nav-bg: rgba(5, 14, 36, 0.92);
+  --glass-nav-auth-bg: linear-gradient(90deg, rgba(10, 26, 66, 0.94) 0%, rgba(18, 38, 88, 0.94) 50%, rgba(10, 26, 66, 0.94) 100%);
+  --glass-input-bg: rgba(4, 10, 26, 0.72);
   --glass-input-border: rgba(110, 135, 196, 0.30);
   --text-shadow-gold: 0 2px 18px rgba(229, 184, 75, 0.38), 0 1px 2px rgba(4, 10, 26, 0.92);
+
+  --hero-scrim: linear-gradient(100deg, rgba(4, 10, 26, 0.92) 0%, rgba(8, 22, 54, 0.68) 50%, rgba(4, 10, 26, 0.28) 100%);
+  --hero-fade: linear-gradient(180deg, transparent 0%, rgba(6, 17, 43, 0.85) 75%, #06112b 100%);
+  --hero-metric-bg: rgba(7, 22, 54, 0.78);
+  --hero-metric-border: rgba(229, 184, 75, 0.28);
+  --hero-chip-bg: rgba(4, 10, 26, 0.72);
+  --hero-chip-border: rgba(229, 184, 75, 0.45);
+  --hero-title-color: #f5f7ff;
+  --hero-sub-color: #dce4f7;
+  --hero-gold-color: #f5d678;
 }
 
 html[data-theme="light"] {
@@ -117,7 +127,7 @@ html[data-theme="light"] {
   --t-highest: #d3c09c;
 
   --t-text: #1c160d;
-  --t-muted: #524532;
+  --t-muted: #4f4230;
   --t-outline: #9e8a66;
   --t-outline-dim: #d2c1a0;
 
@@ -129,24 +139,35 @@ html[data-theme="light"] {
     radial-gradient(ellipse 62% 40% at 18% 92%, rgba(29, 78, 216, 0.08), transparent 62%),
     linear-gradient(180deg, #fcf8f0 0%, #f7efe0 52%, #efe4cf 100%);
 
-  --glass-panel-bg: linear-gradient(145deg, rgba(255, 252, 245, 0.78) 0%, rgba(246, 237, 220, 0.82) 100%);
-  --glass-panel-border: rgba(154, 103, 8, 0.24);
-  --glass-panel-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 12px 30px -16px rgba(84, 58, 12, 0.18);
+  --glass-panel-bg: linear-gradient(145deg, rgba(255, 252, 245, 0.88) 0%, rgba(246, 237, 220, 0.90) 100%);
+  --glass-panel-border: rgba(154, 103, 8, 0.26);
+  --glass-panel-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 12px 28px -16px rgba(84, 58, 12, 0.18);
 
-  --glass-card-bg: linear-gradient(160deg, rgba(255, 253, 248, 0.72) 0%, rgba(244, 235, 216, 0.76) 100%);
-  --glass-card-hover-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.90) 0%, rgba(249, 240, 222, 0.88) 100%);
-  --glass-card-border: rgba(154, 103, 8, 0.20);
+  --glass-card-bg: linear-gradient(160deg, rgba(255, 253, 248, 0.84) 0%, rgba(244, 235, 216, 0.86) 100%);
+  --glass-card-hover-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.95) 0%, rgba(249, 240, 222, 0.94) 100%);
+  --glass-card-border: rgba(154, 103, 8, 0.22);
   --glass-card-hover-border: rgba(154, 103, 8, 0.55);
 
-  --glass-stack-bg: linear-gradient(140deg, rgba(255, 252, 245, 0.95) 0%, rgba(245, 235, 215, 0.97) 100%);
-  --glass-stack-border: rgba(154, 103, 8, 0.30);
-  --glass-stack-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 20px 38px -18px rgba(72, 48, 12, 0.22);
+  --glass-stack-bg: linear-gradient(140deg, rgba(255, 252, 245, 0.99) 0%, rgba(246, 238, 222, 0.99) 100%);
+  --glass-stack-border: rgba(154, 103, 8, 0.32);
+  --glass-stack-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 18px 36px -18px rgba(72, 48, 12, 0.24);
 
-  --glass-nav-bg: rgba(252, 247, 236, 0.86);
-  --glass-nav-auth-bg: linear-gradient(90deg, rgba(252, 246, 232, 0.92) 0%, rgba(246, 234, 208, 0.90) 50%, rgba(252, 246, 232, 0.92) 100%);
-  --glass-input-bg: rgba(255, 253, 248, 0.86);
+  --glass-nav-bg: rgba(252, 247, 236, 0.95);
+  --glass-nav-auth-bg: linear-gradient(90deg, rgba(252, 246, 232, 0.96) 0%, rgba(246, 234, 208, 0.96) 50%, rgba(252, 246, 232, 0.96) 100%);
+  --glass-input-bg: rgba(255, 253, 248, 0.92);
   --glass-input-border: rgba(158, 138, 102, 0.45);
   --text-shadow-gold: 0 1px 2px rgba(255, 250, 238, 0.9);
+
+  /* Cohesive warm Suprabhatam Daylight Hero (NO dark navy box!) */
+  --hero-scrim: linear-gradient(100deg, rgba(252, 247, 236, 0.94) 0%, rgba(248, 240, 222, 0.80) 48%, rgba(245, 232, 206, 0.36) 100%);
+  --hero-fade: linear-gradient(180deg, transparent 0%, rgba(250, 245, 234, 0.86) 72%, #faf5ea 100%);
+  --hero-metric-bg: rgba(255, 252, 245, 0.86);
+  --hero-metric-border: rgba(154, 103, 8, 0.30);
+  --hero-chip-bg: rgba(255, 252, 245, 0.88);
+  --hero-chip-border: rgba(154, 103, 8, 0.40);
+  --hero-title-color: #1c160d;
+  --hero-sub-color: #3d3121;
+  --hero-gold-color: #8c5905;
 }
 
 @layer base {

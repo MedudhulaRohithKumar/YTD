@@ -89,19 +89,17 @@ export const DashboardPage: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
-      {/* Welcome Hero Banner */}
+      {/* Welcome Hero Banner — Adapts harmoniously to Twilight & Daylight themes */}
       <section className="relative rounded-2xl overflow-hidden border gold-ceremonial-border">
         <img
           src={TEMPLE_IMAGES.sanctumGopuramDusk}
           alt="Yadadri Maharaja Gopuram illuminated at twilight"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div
           className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(100deg, rgba(4,10,26,0.95) 0%, rgba(8,22,54,0.84) 60%, rgba(8,22,54,0.58) 100%)',
-          }}
+          style={{ background: 'var(--hero-scrim)' }}
         />
         <div className="relative z-10 p-6 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-start sm:items-center gap-4">
@@ -110,16 +108,29 @@ export const DashboardPage: React.FC = () => {
             </span>
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-temple-inverse/75 border border-temple-gold/35 text-temple-gold-bright">
+                <span
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full backdrop-blur-sm border"
+                  style={{
+                    background: 'var(--hero-chip-bg)',
+                    borderColor: 'var(--hero-chip-border)',
+                    color: 'var(--hero-gold-color)',
+                  }}
+                >
                   <span className={`w-2 h-2 rounded-full ${live.isOpen ? 'bg-success pulse-dot' : 'bg-warning'}`} />
                   {live.label}
                 </span>
-                <span className="text-temple-muted">{live.istTime} IST</span>
+                <span style={{ color: 'var(--hero-sub-color)' }}>{live.istTime} IST</span>
               </div>
-              <h1 className="font-headline text-3xl sm:text-4xl font-bold text-temple-text gold-sheen-text">
+              <h1
+                className="font-headline text-3xl sm:text-4xl font-bold"
+                style={{ color: 'var(--hero-title-color)' }}
+              >
                 Om Namo Narasimhaya, {user.name.split(' ')[0]}
               </h1>
-              <p className="text-xs sm:text-sm text-temple-muted font-mono flex flex-wrap gap-x-4 gap-y-1">
+              <p
+                className="text-xs sm:text-sm font-mono flex flex-wrap gap-x-4 gap-y-1"
+                style={{ color: 'var(--hero-sub-color)' }}
+              >
                 <span>Gotram: {user.gotram || '—'}</span>
                 <span>Nakshatram: {user.nakshatram || '—'}</span>
                 <span>{user.city || 'Hyderabad'}</span>
@@ -147,7 +158,7 @@ export const DashboardPage: React.FC = () => {
             <button
               type="button"
               onClick={logout}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-temple-crimson-soft/45 bg-temple-crimson/20 text-temple-crimson-soft hover:bg-temple-crimson/35 text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-temple-crimson-soft/65 bg-temple-surface/92 backdrop-blur-md text-temple-crimson-soft hover:bg-temple-crimson hover:text-white text-xs font-semibold transition-colors cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" /> Sign Out
             </button>

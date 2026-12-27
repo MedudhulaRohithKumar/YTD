@@ -23,9 +23,9 @@ export interface StackedDeckProps {
  */
 export const StackedDeck: React.FC<StackedDeckProps> = ({
   children,
-  baseTop = 84,
-  stepOffset = 12,
-  gapClass = 'gap-6 md:gap-12',
+  baseTop = 92,
+  stepOffset = 8,
+  gapClass = 'gap-6 md:gap-10',
   className = '',
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
