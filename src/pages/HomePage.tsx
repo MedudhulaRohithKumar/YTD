@@ -22,6 +22,7 @@ import {
 import { HeroAuraCanvas } from '../components/HeroAuraCanvas';
 import { SacredQuest3D } from '../components/SacredQuest3D';
 import { ModalDialog } from '../components/ModalDialog';
+import { StackedDeck } from '../components/StackedDeck';
 import { useApp } from '../context/AppContext';
 import {
   TEMPLE_IMAGES,
@@ -51,7 +52,6 @@ export const HomePage: React.FC = () => {
   const [timingFilter, setTimingFilter] = useState<'all' | 'morning' | 'afternoon' | 'evening'>('all');
   const [festFilter, setFestFilter] = useState<'All' | 'Major' | 'Monthly' | 'Seasonal'>('All');
   const [activePhoto, setActivePhoto] = useState<GalleryPhoto | null>(null);
-  const [activeFormIdx, setActiveFormIdx] = useState(4);
   const live = getTempleLiveStatus();
 
   const filteredTimings =
@@ -444,78 +444,96 @@ export const HomePage: React.FC = () => {
 
       <div className="temple-divider max-w-6xl mx-auto my-12" />
 
-      {/* ==================== PANCHA NARASIMHA KSHETRAM ==================== */}
-      <section className="gsap-section max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      {/* ==================== PANCHA NARASIMHA STACKED SCROLLER ==================== */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
-          <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Pancha Narasimha Kshetram</p>
+          <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">
+            Scroll to Stack • Pancha Narasimha Kshetram
+          </p>
           <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text gold-sheen-text">
             {t.sectionPanchaTitle}
           </h2>
           <p className="text-sm sm:text-base text-temple-muted">{t.sectionPanchaSub}</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-5 space-y-2.5">
-            {SACRED_FORMS.map((form, idx) => (
-              <button
+        <StackedDeck baseTop={92} stepOffset={16} gapClass="gap-12 sm:gap-16">
+          {SACRED_FORMS.map((form, idx) => {
+            const formImages = [
+              TEMPLE_IMAGES.sanctumGopuramDusk,
+              TEMPLE_IMAGES.colonnade,
+              TEMPLE_IMAGES.vimanaElevation,
+              TEMPLE_IMAGES.sanctumDhwajaDusk,
+              TEMPLE_IMAGES.narasimhaIdol,
+            ];
+            return (
+              <article
                 key={form.id}
-                type="button"
-                onClick={() => setActiveFormIdx(idx)}
-                className={`w-full text-left p-4 rounded-xl border transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer ${
-                  activeFormIdx === idx
-                    ? 'bg-temple-low border-temple-gold/70 shadow-lg shadow-temple-gold/10'
-                    : 'bg-temple-lowest/70 border-temple-outline-dim hover:border-temple-outline'
-                }`}
+                className="rounded-2xl overflow-hidden border gold-ceremonial-border shadow-2xl shadow-black/75 grid grid-cols-1 lg:grid-cols-12"
+                style={{
+                  background:
+                    'linear-gradient(135deg, rgba(14, 34, 82, 0.98) 0%, rgba(5, 14, 36, 0.99) 100%)',
+                }}
               >
-                <div>
-                  <p className="font-headline text-xl font-bold text-temple-text">{form.name}</p>
-                  <p className="text-xs text-temple-muted mt-0.5">{form.epithet}</p>
+                <div className="lg:col-span-5 relative h-60 sm:h-72 lg:h-[340px] overflow-hidden">
+                  <img
+                    src={formImages[idx]}
+                    alt={form.name}
+                    className={`w-full h-full object-cover ${idx === 4 ? 'object-[50%_24%]' : 'object-center'}`}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-temple-lowest/75 hidden lg:block" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-temple-lowest via-transparent to-transparent lg:hidden" />
+                  <span className="absolute top-4 left-4 font-mono text-xs font-bold px-2.5 py-1 rounded bg-temple-inverse/90 border border-temple-gold/45 text-temple-gold-bright">
+                    0{idx + 1} / 05
+                  </span>
                 </div>
-                <span
-                  className="w-3 h-3 rounded-full shrink-0"
-                  style={{ backgroundColor: form.accent, boxShadow: `0 0 12px ${form.accent}` }}
-                />
-              </button>
-            ))}
-          </div>
 
-          <div className="lg:col-span-7 relative rounded-2xl overflow-hidden border gold-ceremonial-border surface-glass">
-            <div className="relative h-64 sm:h-72 overflow-hidden">
-              <img
-                src={TEMPLE_IMAGES.narasimhaIdol}
-                alt="Sri Lakshmi Narasimha Swamy sanctum idol"
-                className="w-full h-full object-cover object-[50%_26%]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-temple-lowest via-temple-lowest/35 to-transparent" />
-              <div className="absolute bottom-4 left-6 right-6">
-                <p className="text-xs font-mono tracking-widest text-temple-gold-bright">{SACRED_FORMS[activeFormIdx].sanskrit}</p>
-                <h3 className="font-headline text-3xl sm:text-4xl font-bold text-temple-text">
-                  {SACRED_FORMS[activeFormIdx].name}
-                </h3>
-              </div>
-            </div>
-            <div className="p-6 space-y-4">
-              <p className="text-temple-muted leading-relaxed">{SACRED_FORMS[activeFormIdx].description}</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-temple-outline-dim text-sm">
-                <div>
-                  <p className="text-[11px] uppercase tracking-widest text-temple-gold">Spiritual Aspect</p>
-                  <p className="font-semibold text-temple-text mt-0.5">{SACRED_FORMS[activeFormIdx].aspect}</p>
+                <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between gap-5">
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3">
+                      <span
+                        className="w-3 h-3 rounded-full shrink-0"
+                        style={{ backgroundColor: form.accent, boxShadow: `0 0 14px ${form.accent}` }}
+                      />
+                      <span className="text-xs font-mono tracking-widest text-temple-gold-bright">
+                        {form.sanskrit}
+                      </span>
+                    </div>
+                    <h3 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-bold text-temple-text leading-tight">
+                      {form.name}
+                    </h3>
+                    <p className="text-xs font-mono uppercase tracking-[0.2em] text-temple-crimson-soft">
+                      {form.epithet}
+                    </p>
+                    <p className="text-sm sm:text-base text-temple-muted leading-relaxed">
+                      {form.description}
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-temple-outline-dim text-sm">
+                    <div>
+                      <p className="text-[11px] uppercase tracking-widest text-temple-gold">Spiritual Aspect</p>
+                      <p className="font-semibold text-temple-text mt-0.5">{form.aspect}</p>
+                    </div>
+                    <div>
+                      <p className="text-[11px] uppercase tracking-widest text-temple-gold">Devotee Blessings</p>
+                      <p className="font-semibold text-temple-text mt-0.5">{form.blessings}</p>
+                    </div>
+                  </div>
+
+                  {idx === 4 && (
+                    <Link
+                      to="/history"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-temple-gold hover:text-temple-gold-bright pt-1"
+                    >
+                      <span>Explore complete Architecture &amp; Sthala Puranam</span>
+                      <ChevronRight className="w-4 h-4" />
+                    </Link>
+                  )}
                 </div>
-                <div>
-                  <p className="text-[11px] uppercase tracking-widest text-temple-gold">Devotee Blessings</p>
-                  <p className="font-semibold text-temple-text mt-0.5">{SACRED_FORMS[activeFormIdx].blessings}</p>
-                </div>
-              </div>
-              <Link
-                to="/history"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-temple-gold hover:text-temple-gold-bright pt-1"
-              >
-                <span>Explore complete Architecture &amp; Sthala Puranam</span>
-                <ChevronRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
+              </article>
+            );
+          })}
+        </StackedDeck>
       </section>
 
       <div className="temple-divider max-w-6xl mx-auto my-12" />
@@ -674,11 +692,13 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* ==================== #festivals ANNUAL CALENDAR ==================== */}
-      <section id="festivals" className="gsap-section max-w-7xl mx-auto px-4 sm:px-6 py-12 scroll-mt-24">
+      {/* ==================== #festivals STACKED SPOTLIGHT ==================== */}
+      <section id="festivals" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 scroll-mt-24">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">Utsavam Calendar</p>
+            <p className="text-xs font-mono uppercase tracking-[0.22em] text-temple-gold">
+              Scroll to Stack • Utsavam Calendar
+            </p>
             <h2 className="font-headline text-3xl sm:text-5xl font-bold text-temple-text mt-1">
               {t.sectionFestivalsTitle}
             </h2>
@@ -699,28 +719,37 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 gsap-stagger">
-          {filteredFestivals.map((fest) => (
+        <StackedDeck key={festFilter} baseTop={96} stepOffset={14} gapClass="gap-10 sm:gap-12">
+          {filteredFestivals.map((fest, i) => (
             <article
               key={fest.id}
-              className="gsap-card rounded-xl overflow-hidden border border-temple-outline-dim bg-temple-low/70 hover:border-temple-gold/60 transition-all flex flex-col"
+              className="rounded-2xl overflow-hidden border gold-ceremonial-border shadow-2xl shadow-black/75 grid grid-cols-1 md:grid-cols-12"
+              style={{
+                background:
+                  'linear-gradient(135deg, rgba(19, 43, 99, 0.98) 0%, rgba(5, 14, 36, 0.99) 100%)',
+              }}
             >
-              <div className="relative h-44 overflow-hidden">
+              <div className="md:col-span-5 relative h-52 md:h-[260px] overflow-hidden">
                 <img src={fest.image} alt={fest.name} loading="lazy" className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-temple-low via-transparent to-transparent" />
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-temple-inverse/85 border border-temple-gold/40 text-[11px] font-semibold text-temple-gold-bright">
-                  {fest.category}
+                <span className="absolute top-4 left-4 px-2.5 py-1 rounded bg-temple-inverse/90 border border-temple-gold/45 text-[11px] font-semibold text-temple-gold-bright">
+                  {fest.category} • {String(i + 1).padStart(2, '0')}
                 </span>
               </div>
-              <div className="p-5 flex-1 flex flex-col gap-2">
-                <p className="font-mono text-xs text-temple-gold">{fest.month} • {fest.duration}</p>
-                <h3 className="font-headline text-2xl font-bold text-temple-text">{fest.name}</h3>
-                <p className="text-xs font-semibold text-temple-crimson-soft">{fest.highlight}</p>
-                <p className="text-sm text-temple-muted leading-relaxed flex-1">{fest.description}</p>
+              <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center gap-2.5">
+                <p className="font-mono text-xs text-temple-gold">
+                  {fest.month} • {fest.duration}
+                </p>
+                <h3 className="font-headline text-2xl sm:text-4xl font-bold text-temple-text leading-tight">
+                  {fest.name}
+                </h3>
+                <p className="text-xs font-semibold uppercase tracking-wider text-temple-crimson-soft">
+                  {fest.highlight}
+                </p>
+                <p className="text-sm sm:text-base text-temple-muted leading-relaxed">{fest.description}</p>
               </div>
             </article>
           ))}
-        </div>
+        </StackedDeck>
       </section>
 
       <div className="temple-divider max-w-6xl mx-auto my-12" />
